@@ -17,6 +17,7 @@ describe("Academics page", () => {
     expect(
       screen.getByRole("heading", { name: /Bachelor of Science in Information Technology/i })
     ).toBeInTheDocument();
+    expect(screen.getAllByText(/No Tuition Fee for 1st Year/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Soon to Offer/i)).toBeInTheDocument();
     expect(screen.getByText(/Criminology/i)).toBeInTheDocument();
     expect(screen.getByText(/Year 1/i)).toBeInTheDocument();
@@ -30,16 +31,22 @@ describe("Admissions page and ARIA tabs", () => {
     const tabs = screen.getAllByRole("tab");
     expect(tabs).toHaveLength(3);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByText(/1 Long Envelope/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/SF10 \(Form 137\)/i).length).toBeGreaterThan(0);
 
     fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     const panel = screen.getByRole("tabpanel");
     expect(panel).toHaveTextContent(/Senior High/i);
+    expect(panel).toHaveTextContent(/Grade 10 completer from a DepEd public school/i);
     expect(panel.className).toContain("dcsa-panel-enter");
 
     fireEvent.keyDown(tabs[1], { key: "End" });
     expect(tabs[2]).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/BSIT/i);
+    const bsitPanel = screen.getByRole("tabpanel");
+    expect(bsitPanel).toHaveTextContent(/BSIT/i);
+    expect(bsitPanel).toHaveTextContent(/1 Long Envelope/i);
+    expect(bsitPanel).toHaveTextContent(/Copy of Grades/i);
 
     fireEvent.keyDown(tabs[2], { key: "Home" });
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
@@ -56,7 +63,11 @@ describe("Admissions page and ARIA tabs", () => {
   it("displays 2026 tuition perks, DepEd voucher benefits, and the official uniform guide", async () => {
     render(await AdmissionsPage());
     expect(screen.getByText(/2026 Open for Admission/i)).toBeInTheDocument();
-    expect(screen.getByText(/No Top-Up/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/No Top-Up/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/No Tuition Fee for 1st Year/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Free personal accident insurance/i)).toBeInTheDocument();
+    expect(screen.getByText(/ID with lace/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Early Bird Enrollment Discount/i).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("heading", { name: /Official Uniform Guide/i })
     ).toBeInTheDocument();

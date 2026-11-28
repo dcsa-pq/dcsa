@@ -25,6 +25,9 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
     expect(
       screen.getByRole("heading", { name: /Official Uniform Guide/i })
     ).toBeInTheDocument();
+    expect(screen.getByText(/National Nutrition Month/i)).toBeInTheDocument();
+    expect(screen.getByText(/Buwan ng Wikang Pambansa/i)).toBeInTheDocument();
+    expect(screen.getByText(/IT Week/i)).toBeInTheDocument();
   });
 
   it("filters news by category on /news-events and renders upcoming events", async () => {

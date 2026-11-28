@@ -59,6 +59,7 @@ export interface CampusInfo {
   uniformGuide: UniformGuide;
   campusLifeStrip: CampusLifeFrame[];
   facilities: CampusFacility[];
+  annualSchoolEvents: string[];
 }
 
 export const CAMPUS_INFO: CampusInfo = {
@@ -208,6 +209,18 @@ export const CAMPUS_INFO: CampusInfo = {
     ],
     note: "Uniform fitting and distribution guidelines are confirmed at the Parañaque campus desk upon enrollment.",
   },
+  annualSchoolEvents: [
+    "National Nutrition Month",
+    "Family Day",
+    "Career Guidance Week",
+    "United Nations Month",
+    "Buwan ng Wikang Pambansa",
+    "IT Week",
+    "Foundation Day",
+    "Acquaintance Party",
+    "Sports Fest",
+    "Film Fest",
+  ],
 };
 
 export interface StaffMember {

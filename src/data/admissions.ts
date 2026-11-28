@@ -32,12 +32,19 @@ export interface AdmissionPerks2026 {
     title: string;
     highlights: string[];
     items: string[];
+    terms: string[];
+  };
+  bsitOffer: {
+    level: string;
+    highlight: string;
+    detail: string;
   };
   referralPerk: {
     title: string;
     highlight: string;
     detail: string;
   };
+  earlyBirdDiscounts: string[];
   amenities: string[];
 }
 
@@ -46,23 +53,39 @@ export const ADMISSION_PERKS_2026: AdmissionPerks2026 = {
   basicEdOffer: {
     level: "Kindergarten to Junior High School",
     highlight: "Free Tuition Fee for 1 Year",
-    detail: "Pay Miscellaneous Fee Only",
+    detail: "Pay Miscellaneous Fee Only • No Tuition Fee Increase",
   },
   shsVoucher: {
     title: "Senior High School — DepEd Voucher Benefits",
-    highlights: ["No Top-Up", "No Tuition Fee Increase"],
+    highlights: ["No Top-Up", "No Tuition Fee Increase", "S.Y. 2026 Full Scholarship"],
     items: [
-      "Free Tuition and Miscellaneous Fee",
-      "Free Uniform",
+      "Full scholarship program for all DepEd voucher recipients of S.Y. 2026",
+      "Free 1 set of school uniform and ID with lace",
+      "Free personal accident insurance",
       "₱2,500 Allowance for the whole school year",
-      "₱500 Monthly Allowance from the City Government",
+      "₱500 Monthly Allowance from City Government (subject to terms & approval)",
     ],
+    terms: [
+      "Grade 10 completer from a DepEd public school",
+      "Complete School Requirements",
+      "Allowance subject for approval from the City Government of Parañaque",
+    ],
+  },
+  bsitOffer: {
+    level: "College — 4-Year BSIT",
+    highlight: "No Tuition Fee for 1st Year and 2nd Year",
+    detail: "Pay Miscellaneous Only • Early Bird Enrollment Discount Available",
   },
   referralPerk: {
     title: "Bring a Friend Program",
     highlight: "PHP 500 Reward",
     detail: "Bring in a friend and get PHP 500 reward for every enrolled friend.",
   },
+  earlyBirdDiscounts: [
+    "Early Bird Enrollment Discount for Kindergarten – Junior High School",
+    "Early Bird Enrollment Discount for Grade 11 Non-Voucher Holder",
+    "Early Bird Enrollment Discount for College (4-Year BSIT)",
+  ],
   amenities: ["Fully Air-Conditioned Rooms", "Free Campus WiFi Access"],
 };
 
@@ -91,29 +114,30 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
   {
     id: "k10",
     label: "Kinder – Grade 10",
-    subtitle: "Preschool, Elementary (Grades 1–6), and Junior High School (Grades 7–10)",
+    subtitle: "Kindergarten, Elementary (Grades 1–6), and Junior High School (Grades 7–10)",
     sections: [
       {
-        audience: "Incoming Kinder & Grade 1 Learners",
+        audience: "Kindergarten Requirements",
         documents: [
-          "PSA Birth Certificate (original for verification and clear photocopy)",
-          "Recent 2x2 ID photos (white background)",
-          "Completed student information record at the Parañaque campus desk",
-          "Medical / immunization record if requested during campus intake",
+          "Original PSA Birth Certificate",
+          "2pcs 2x2 Picture",
+          "1 Long Envelope",
         ],
       },
       {
-        audience: "Elementary & Junior High Transferees (Grades 2–10)",
+        audience: "Elementary & Junior High School Requirements (Grades 1–10)",
         documents: [
-          "Original Report Card (Form 138 / SF9) from previous school year",
-          "PSA Birth Certificate (photocopy + original for verification)",
-          "Certificate of Good Moral Character from previous school",
-          "Learner Reference Number (LRN) from prior school records",
+          "Original PSA Birth Certificate",
+          "Form 138 (School Card)",
+          "SF10 (Form 137)",
+          "Certificate of Good Moral Character",
+          "2pcs 2x2 Picture",
+          "1 Long Envelope",
         ],
       },
     ],
     notes:
-      "Kindergarten to Junior High School includes Free Tuition Fee for 1 Year (pay miscellaneous fee only). Parents or guardians should accompany learners during registration.",
+      "Kindergarten to Junior High School includes Free Tuition Fee for 1 Year (pay miscellaneous fee only), No Tuition Fee Increase, and an Early Bird Enrollment Discount for K–JHS. Parents or guardians should accompany learners during registration.",
   },
   {
     id: "shs",
@@ -124,24 +148,27 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
       {
         audience: "Incoming Grade 11 Applicants",
         documents: [
-          "Junior High School Report Card (Form 138 / SF9) showing completion of Grade 10",
-          "PSA Birth Certificate (photocopy + original for verification)",
+          "Form 138 (School Card) / SF9 showing completion of Grade 10",
+          "Original PSA Birth Certificate",
+          "SF10 (Form 137)",
           "Certificate of Good Moral Character from Junior High School",
-          "Junior High School Completion Certificate / ESC or QVR Voucher Certificate (for DepEd Voucher benefits)",
-          "Two (2) recent 2x2 ID photos",
+          "Junior High School Completion Certificate / DepEd Voucher Certificate (for voucher recipients)",
+          "2pcs 2x2 Picture",
+          "1 Long Envelope",
         ],
       },
       {
         audience: "Grade 11–12 Transferees",
         documents: [
-          "Latest Senior High School Report Card (SF9) and School Form 10 (SF10) transfer request",
+          "Latest Senior High School Report Card (Form 138 / SF9) and SF10 (Form 137)",
           "Certificate of Good Moral Character and Clearance from prior school",
-          "PSA Birth Certificate and 2x2 ID photos",
+          "Original PSA Birth Certificate",
+          "2pcs 2x2 Picture and 1 Long Envelope",
         ],
       },
     ],
     notes:
-      "DepEd Voucher qualifiers enjoy Free Tuition & Miscellaneous Fee, Free Uniform, No Top-Up, No Tuition Fee Increase, plus ₱2,500 yearly and ₱500 monthly city allowance.",
+      "DepEd Voucher recipients (S.Y. 2026) receive a Full Scholarship (No Top-Up, No Tuition Fee Increase), Free 1 set of school uniform and ID with lace, Free personal accident insurance, ₱2,500 whole-year allowance, and ₱500 monthly City Government allowance. Terms & Conditions: Grade 10 completer from a DepEd public school, Complete School Requirements, and allowance subject for approval from City Government of Parañaque. Grade 11 non-voucher holders enjoy an Early Bird Enrollment Discount.",
   },
   {
     id: "bsit",
@@ -149,36 +176,37 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
     subtitle: "Bachelor of Science in Information Technology — Freshmen & Transferees",
     sections: [
       {
-        audience: "Incoming BSIT Freshmen",
+        audience: "Incoming Freshman / New Student",
         documents: [
-          "Original Senior High School Report Card (Form 138 / SF9)",
-          "Certificate of Graduation / Senior High School Diploma",
+          "Original PSA Birth Certificate",
+          "Form 138 (School Card)",
+          "SF10 (Form 137)",
           "Certificate of Good Moral Character",
-          "PSA Birth Certificate (photocopy + original for inspection)",
-          "Recent 2x2 ID photos (white background)",
+          "2pcs 2x2 Picture",
+          "1 Long Envelope",
         ],
       },
       {
-        audience: "College Transferees into BSIT",
+        audience: "Additional for Transferee",
         documents: [
-          "Honorable Dismissal / Transfer Credential from previous college",
-          "Official Transcript of Records (TOR) or Certified True Copy of Grades for subject crediting evaluation",
+          "Honorable Dismissal",
+          "Copy of Grades (for evaluation)",
+          "Transcript of Record",
           "Certificate of Good Moral Character",
-          "PSA Birth Certificate and recent 2x2 ID photos",
         ],
       },
     ],
     notes:
-      "Currently, BS Information Technology (4-Year BSIT) is the active college degree offered at the Parañaque branch (with Criminology, Tourism, and Hospitality Management soon to offer).",
+      "Avail our No Tuition Fee for 1st Year and 2nd Year (pay miscellaneous only) plus the Early Bird Enrollment Discount for College. BS Information Technology (4-Year BSIT) is the active college degree offered at Parañaque (with Tourism, Criminology, and Hospitality Management soon to offer).",
   },
 ];
 
 export const ADMISSIONS_FAQS: FaqItem[] = [
   {
     id: "faq-vouchers",
-    question: "What tuition discounts or DepEd Voucher benefits are available for 2026?",
+    question: "What tuition discounts, scholarships, and DepEd Voucher benefits are available?",
     answer:
-      "Kindergarten to Junior High School offers Free Tuition Fee for 1 year (pay miscellaneous fee only). Senior High School DepEd Voucher qualifiers receive Free Tuition and Miscellaneous Fee, Free Uniform, No Top-Up, No Tuition Fee Increase, ₱2,500 allowance for the whole school year, and ₱500 monthly allowance from the City Government. You can also receive a PHP 500 reward per enrolled friend under Bring a Friend.",
+      "Kindergarten to Junior High School includes Free Tuition Fee for 1 year (pay miscellaneous fee only) and No Tuition Fee Increase. Senior High School DepEd Voucher recipients (S.Y. 2026) get a Full Scholarship (No Top-Up, No Tuition Fee Increase), Free 1 set of school uniform and ID with lace, Free personal accident insurance, ₱2,500 allowance for the whole school year, and ₱500 monthly allowance from the City Government (terms apply: Grade 10 completer from a DepEd public school, complete requirements, and City Government approval). College BSIT enrollees enjoy No Tuition Fee for 1st Year and 2nd Year (pay miscellaneous only). Early Bird Enrollment Discounts (K–JHS, Grade 11 Non-Voucher, College) and a PHP 500 Bring-a-Friend reward are also available.",
   },
   {
     id: "faq-online-enrollment",

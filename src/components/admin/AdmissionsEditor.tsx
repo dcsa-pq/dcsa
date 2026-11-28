@@ -261,6 +261,94 @@ export function AdmissionsEditor({ initialData }: { initialData: AdmissionsConfi
           ))}
         </div>
 
+        <FormField label="SHS DepEd Voucher Terms & Conditions (one per line)" required>
+          <textarea
+            rows={3}
+            value={data.perks2026.shsVoucher.terms.join("\n")}
+            onChange={(e) =>
+              setData({
+                ...data,
+                perks2026: {
+                  ...data.perks2026,
+                  shsVoucher: {
+                    ...data.perks2026.shsVoucher,
+                    terms: e.target.value.split("\n"),
+                  },
+                },
+              })
+            }
+            className={INPUT_CLASS}
+          />
+        </FormField>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <FormField label="College BSIT Offer Level" required>
+            <input
+              type="text"
+              value={data.perks2026.bsitOffer.level}
+              onChange={(e) =>
+                setData({
+                  ...data,
+                  perks2026: {
+                    ...data.perks2026,
+                    bsitOffer: { ...data.perks2026.bsitOffer, level: e.target.value },
+                  },
+                })
+              }
+              className={INPUT_CLASS}
+            />
+          </FormField>
+          <FormField label="College BSIT Highlight" required>
+            <input
+              type="text"
+              value={data.perks2026.bsitOffer.highlight}
+              onChange={(e) =>
+                setData({
+                  ...data,
+                  perks2026: {
+                    ...data.perks2026,
+                    bsitOffer: { ...data.perks2026.bsitOffer, highlight: e.target.value },
+                  },
+                })
+              }
+              className={INPUT_CLASS}
+            />
+          </FormField>
+          <FormField label="College BSIT Detail" required>
+            <input
+              type="text"
+              value={data.perks2026.bsitOffer.detail}
+              onChange={(e) =>
+                setData({
+                  ...data,
+                  perks2026: {
+                    ...data.perks2026,
+                    bsitOffer: { ...data.perks2026.bsitOffer, detail: e.target.value },
+                  },
+                })
+              }
+              className={INPUT_CLASS}
+            />
+          </FormField>
+        </div>
+
+        <FormField label="Early Bird Enrollment Discounts (one per line)" required>
+          <textarea
+            rows={3}
+            value={data.perks2026.earlyBirdDiscounts.join("\n")}
+            onChange={(e) =>
+              setData({
+                ...data,
+                perks2026: {
+                  ...data.perks2026,
+                  earlyBirdDiscounts: e.target.value.split("\n"),
+                },
+              })
+            }
+            className={INPUT_CLASS}
+          />
+        </FormField>
+
         <FormField label="Classroom Amenities (comma-separated)" required>
           <input
             type="text"

@@ -406,6 +406,30 @@ export function CampusLifeEditor({ initialData }: { initialData: CampusLifeConfi
         </FormField>
       </section>
 
+      {/* Annual School Events */}
+      <section className="space-y-4 border border-border-hairline bg-surface-white p-6">
+        <h2 className="border-b border-border-hairline pb-2 font-serif text-[20px] font-semibold text-brand-maroon">
+          Annual School Events &amp; Campus Traditions
+        </h2>
+        <FormField
+          label="Recurring School Events (one per line)"
+          hint="Displayed in the Annual School Events section on /campus-life."
+          required
+        >
+          <textarea
+            rows={6}
+            value={data.annualSchoolEvents.join("\n")}
+            onChange={(e) =>
+              setData({
+                ...data,
+                annualSchoolEvents: e.target.value.split("\n"),
+              })
+            }
+            className={INPUT_CLASS}
+          />
+        </FormField>
+      </section>
+
       <button
         type="submit"
         disabled={busy}

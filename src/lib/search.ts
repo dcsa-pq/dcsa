@@ -68,9 +68,9 @@ export function buildSearchIndex(snapshot: PublicSiteSnapshot): {
       id: "quick-admissions",
       title: "Walk-In Admission Requirements & 2026 Voucher Perks",
       category: "Admissions",
-      summary: `${perks2026.headline} checklists, ${perks2026.basicEdOffer.level} (${perks2026.basicEdOffer.highlight}), ${perks2026.shsVoucher.title}, and ${perks2026.referralPerk.title} (${perks2026.referralPerk.highlight}).`,
+      summary: `${perks2026.headline} checklists, ${perks2026.basicEdOffer.level} (${perks2026.basicEdOffer.highlight}), ${perks2026.bsitOffer?.highlight ?? "No Tuition Fee for 1st Year and 2nd Year"}, ${perks2026.shsVoucher.title}, and ${perks2026.referralPerk.title} (${perks2026.referralPerk.highlight}).`,
       href: "/admissions",
-      keywords: `admissions enroll requirements form 138 psa transfer deped voucher free tuition ${perks2026.headline} ${perks2026.referralPerk.highlight}`,
+      keywords: `admissions enroll requirements form 138 sf10 form 137 long envelope psa transfer deped voucher free tuition no tuition fee 1st year 2nd year personal accident insurance early bird ${perks2026.headline} ${perks2026.referralPerk.highlight}`,
     },
     {
       id: "quick-visit",
@@ -123,11 +123,11 @@ export function buildSearchIndex(snapshot: PublicSiteSnapshot): {
       : []),
     {
       id: "perks-2026",
-      title: `${perks2026.headline} — DepEd Voucher & Tuition Benefits`,
+      title: `${perks2026.headline} — Tuition Grants, BSIT Waiver & DepEd Voucher`,
       category: "Admissions Perks",
-      summary: `${perks2026.basicEdOffer.highlight} for K–JHS; ${perks2026.shsVoucher.items.join(", ")}.`,
+      summary: `${perks2026.basicEdOffer.highlight} (K–JHS); ${perks2026.bsitOffer?.highlight ?? "No Tuition Fee for 1st Year and 2nd Year"} (BSIT); ${perks2026.shsVoucher.items.join(", ")}.`,
       href: "/admissions#perks",
-      keywords: `deped voucher no top-up free uniform allowance ${perks2026.shsVoucher.items.join(" ")} ${perks2026.shsVoucher.highlights.join(" ")} ${perks2026.referralPerk.highlight} bring a friend`,
+      keywords: `deped voucher no top-up free uniform id lace personal accident insurance allowance ${perks2026.bsitOffer?.highlight ?? ""} ${perks2026.shsVoucher.items.join(" ")} ${perks2026.shsVoucher.highlights.join(" ")} ${(perks2026.earlyBirdDiscounts ?? []).join(" ")} ${perks2026.referralPerk.highlight} bring a friend`,
     },
     ...publishedNews.map((article) => ({
       id: `news-${article.slug}`,
@@ -161,6 +161,18 @@ export function buildSearchIndex(snapshot: PublicSiteSnapshot): {
       href: "/campus-life",
       keywords: `campus life facilities computer laboratories air-conditioned wifi student ${campusLifeConfig.facilities.map((f) => f.title).join(" ")} ${perks2026.amenities.join(" ")}`,
     },
+    ...((campusLifeConfig.annualSchoolEvents ?? []).length > 0
+      ? [
+          {
+            id: "school-events-traditions",
+            title: "Annual School Events & Campus Traditions",
+            category: "Campus Life",
+            summary: (campusLifeConfig.annualSchoolEvents ?? []).join(", "),
+            href: "/campus-life#school-events",
+            keywords: `school events traditions ${(campusLifeConfig.annualSchoolEvents ?? []).join(" ")}`,
+          },
+        ]
+      : []),
     {
       id: "uniform-guide",
       title: `${campusLifeConfig.uniformGuide.title} — Senior High & College`,

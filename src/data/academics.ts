@@ -50,8 +50,8 @@ export const ACADEMIC_PATHWAYS: AcademicPathwaySummary[] = [
       "A warm, structured K–10 journey building early literacy, numeracy, scientific curiosity, and strong study habits—with 1-year free tuition for eligible new enrollees.",
     highlights: [
       "Kinder early-learning readiness",
-      "Grades 1–6 Elementary core subjects",
-      "Grades 7–10 Junior High (Free Tuition 1st Year, Misc Fee Only)",
+      "Grades 1–6 Elementary & Grades 7–10 Junior High",
+      "Free Tuition 1 Year (Misc Only), No Tuition Increase & Early Bird Discount",
     ],
     href: "/academics#basic-ed",
   },
@@ -60,11 +60,11 @@ export const ACADEMIC_PATHWAYS: AcademicPathwaySummary[] = [
     title: "Senior High School (Grades 11 – 12)",
     levelLabel: "2026 Academic & TechPro Strands",
     summary:
-      "Updated 2026 Academic and TechPro strands preparing Parañaque youth for college and careers—with DepEd Voucher zero top-up benefits.",
+      "Updated 2026 Academic and TechPro strands preparing Parañaque youth for college and careers—with DepEd Voucher full scholarship benefits.",
     highlights: [
       "Academic Strand: Business & Entrepreneurship; Arts, Social Sciences & Humanities (ABM, HUMSS, GAS)",
       "TechPro Strand: ICT Support & Programming; Hospitality & Tourism (ICT, HE)",
-      "DepEd Voucher: Free Tuition, Free Uniform & Student Allowances",
+      "DepEd Voucher: Uniform & ID w/ Lace, Accident Insurance & Allowances",
     ],
     href: "/academics#senior-high",
   },
@@ -73,9 +73,9 @@ export const ACADEMIC_PATHWAYS: AcademicPathwaySummary[] = [
     title: "College: 4-Year BSIT",
     levelLabel: "Bachelor of Science in Information Technology",
     summary:
-      "Our active 4-year college degree at the Parañaque campus—centered on software development, networks, systems, and IT capstones.",
+      "Our active 4-year college degree at the Parañaque campus—with No Tuition Fee for 1st Year & 2nd Year (pay miscellaneous only).",
     highlights: [
-      "4-year undergraduate IT curriculum",
+      "No Tuition Fee for 1st Year & 2nd Year (Misc Only) + Early Bird Discount",
       "Software, database & network lab training",
       "Capstone project & industry practicum (OJT)",
     ],
@@ -170,7 +170,7 @@ export const BSIT_PROGRAM: BsitProgram = {
   tagline:
     "Parañaque's active 4-year college degree preparing graduates to design, secure, and maintain real-world computing systems.",
   overview:
-    "As the active undergraduate degree currently offered at Datamex College of Saint Adeline – Parañaque, our 4-year BSIT program pairs structured computer science foundations with hands-on laboratory practice, collaborative software builds, and mentored industry practicum.",
+    "As the active undergraduate degree currently offered at Datamex College of Saint Adeline – Parañaque, our 4-year BSIT program pairs structured computer science foundations with hands-on laboratory practice, collaborative software builds, and mentored industry practicum—with No Tuition Fee for 1st Year and 2nd Year (pay miscellaneous only) and Early Bird Enrollment Discounts.",
   coreCompetencies: [
     "Application & Web Systems Development",
     "Database Architecture & Information Management",

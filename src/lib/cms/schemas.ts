@@ -205,12 +205,24 @@ export const admissionsConfigSchema = z.object({
       title: nonEmptyString,
       highlights: z.array(nonEmptyString).min(1),
       items: z.array(nonEmptyString).min(1),
+      terms: z.array(nonEmptyString).min(1).default(ADMISSION_PERKS_2026.shsVoucher.terms),
     }),
+    bsitOffer: z
+      .object({
+        level: nonEmptyString,
+        highlight: nonEmptyString,
+        detail: nonEmptyString,
+      })
+      .default(ADMISSION_PERKS_2026.bsitOffer),
     referralPerk: z.object({
       title: nonEmptyString,
       highlight: nonEmptyString,
       detail: nonEmptyString,
     }),
+    earlyBirdDiscounts: z
+      .array(nonEmptyString)
+      .min(1)
+      .default(ADMISSION_PERKS_2026.earlyBirdDiscounts),
     amenities: z.array(nonEmptyString).min(1),
   }),
   enrollmentSteps: z
@@ -355,6 +367,10 @@ export const campusLifeConfigSchema = z.object({
       .min(1),
     note: nonEmptyString,
   }),
+  annualSchoolEvents: z
+    .array(nonEmptyString)
+    .min(1)
+    .default(CAMPUS_INFO.annualSchoolEvents),
 });
 
 export type CampusLifeConfigPayload = z.infer<typeof campusLifeConfigSchema>;
@@ -436,6 +452,7 @@ export function getDefaultCampusLifeConfig(): CampusLifeConfigPayload {
     facilities: CAMPUS_INFO.facilities,
     campusLifeStrip: CAMPUS_INFO.campusLifeStrip,
     uniformGuide: CAMPUS_INFO.uniformGuide,
+    annualSchoolEvents: CAMPUS_INFO.annualSchoolEvents,
   });
 }
 

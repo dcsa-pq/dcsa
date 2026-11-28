@@ -194,6 +194,18 @@ export default async function AcademicsPage() {
                 {bsitProgram.overview}
               </p>
 
+              <div className="mt-5 border border-brand-maroon/25 bg-[#FDF8F8] px-5 py-4">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                  2026 BSIT Tuition Benefit
+                </p>
+                <p className="mt-1 font-serif text-[19px] font-semibold text-text-primary">
+                  No Tuition Fee for 1st Year and 2nd Year — Pay Miscellaneous Only
+                </p>
+                <p className="mt-0.5 text-[14px] text-text-secondary">
+                  Early Bird Enrollment Discount and PHP 500 Bring-a-Friend reward also available for incoming College enrollees.
+                </p>
+              </div>
+
               <div className="mt-6 border border-border-hairline bg-surface-stone p-5">
                 <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                   Core Technical Focus Areas

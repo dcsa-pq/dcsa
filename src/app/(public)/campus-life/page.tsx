@@ -24,7 +24,7 @@ export default async function CampusLifePage() {
     getAdmissionsConfig(),
   ]);
 
-  const { facilities, campusLifeStrip, uniformGuide } = campusLifeConfig;
+  const { facilities, campusLifeStrip, uniformGuide, annualSchoolEvents = [] } = campusLifeConfig;
   const amenities = admissionsConfig.perks2026.amenities;
 
   return (
@@ -168,6 +168,51 @@ export default async function CampusLifePage() {
         actionLabel="See Walk-In Enrollment Guide"
         uniformGuide={uniformGuide}
       />
+
+      {/* Annual School Events & Campus Traditions */}
+      <section
+        id="school-events"
+        className="border-t border-border-hairline bg-surface-stone py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Student Traditions &amp; Activities
+              </p>
+              <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[34px]">
+                Annual School Events
+              </h2>
+              <p className="mt-2 max-w-2xl text-[16px] text-text-secondary">
+                Signature student celebrations held throughout the academic year at DCSA Parañaque, and many more campus-led activities.
+              </p>
+            </div>
+            <Link
+              href="/news-events#events"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-brand-blue px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
+            >
+              See Scheduled Dates
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {annualSchoolEvents.map((eventName, idx) => (
+              <div
+                key={eventName}
+                className="border border-border-hairline bg-surface-white p-5"
+              >
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                  {String(idx + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-1.5 font-serif text-[17px] font-semibold text-text-primary">
+                  {eventName}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
