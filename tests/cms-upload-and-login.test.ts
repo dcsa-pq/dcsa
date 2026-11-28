@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UnauthorizedError } from "@/lib/cms/auth";
 
@@ -79,6 +79,8 @@ import AdminAcademicsPage from "@/app/admin/(dashboard)/academics/page";
 import AdminCampusLifePage from "@/app/admin/(dashboard)/campus-life/page";
 import AdminLeadershipPage from "@/app/admin/(dashboard)/leadership/page";
 import AdminAccountsPage from "@/app/admin/(dashboard)/accounts/page";
+import AdminDashboardLoading from "@/app/admin/(dashboard)/loading";
+import { ImagePickerField } from "@/components/admin/AdminFormPrimitives";
 
 describe("validateImageUpload", () => {
   it("rejects non-image, svg, oversized, and empty files", () => {
@@ -226,5 +228,59 @@ describe("AdminLoginPage & AdminDashboardLayout access control", () => {
     await expect(AdminCampusLifePage()).resolves.toBeNull();
     await expect(AdminLeadershipPage()).resolves.toBeNull();
     await expect(AdminAccountsPage()).resolves.toBeNull();
+  });
+
+  it("renders accessible admin dashboard skeleton while server data loads", () => {
+    const { container } = render(createElement(AdminDashboardLoading));
+    expect(container.querySelector('[role="status"][aria-busy="true"]')).toBeInTheDocument();
+    expect(container.querySelectorAll(".dcsa-skeleton").length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("shows a skeleton preview placeholder in ImagePickerField while a photo upload runs in the background", async () => {
+    requireVerifiedAdminMock.mockResolvedValueOnce({
+      userId: "admin-1",
+      email: "admin@dcsa.edu.ph",
+      displayName: null,
+    });
+
+    let resolveUpload!: (value: { data: { path: string }; error: null }) => void;
+    const uploadPromise = new Promise<{ data: { path: string }; error: null }>((resolve) => {
+      resolveUpload = resolve;
+    });
+
+    createSupabaseServerClientMock.mockResolvedValueOnce({
+      storage: {
+        from: () => ({
+          upload: () => uploadPromise,
+          getPublicUrl: () => ({
+            data: { publicUrl: "https://example.supabase.co/storage/v1/object/public/campus-media/cms/done.jpg" },
+          }),
+        }),
+      },
+    });
+
+    const onChangeMock = vi.fn();
+    const { container } = render(
+      createElement(ImagePickerField, {
+        label: "Hero Banner",
+        value: "",
+        onChange: onChangeMock,
+      })
+    );
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(fileInput, {
+      target: { files: [new File(["jpeg"], "campus.jpg", { type: "image/jpeg" })] },
+    });
+
+    expect(await screen.findByText(/Uploading\.\.\./i)).toBeInTheDocument();
+    expect(container.querySelector(".dcsa-skeleton")).toBeInTheDocument();
+
+    resolveUpload({ data: { path: "cms/done.jpg" }, error: null });
+    await waitFor(() => {
+      expect(onChangeMock).toHaveBeenCalledWith(
+        "https://example.supabase.co/storage/v1/object/public/campus-media/cms/done.jpg"
+      );
+    });
   });
 });

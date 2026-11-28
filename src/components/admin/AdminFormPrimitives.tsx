@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2, Image as ImageIcon, Upload } from "lucide-react";
 import { LOCAL_IMAGE_PRESETS, validateImageUpload } from "@/lib/cms/upload";
 import { uploadMediaAction } from "@/app/admin/actions/media";
+import { Skeleton } from "@/components/Skeleton";
 
 export function AdminPageHeader({
   eyebrow,
@@ -162,7 +163,16 @@ export function ImagePickerField({
 
       <div className="grid gap-3 sm:grid-cols-[120px_1fr]">
         <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-border-hairline bg-surface-white">
-          {value ? (
+          {uploading ? (
+            <div
+              role="status"
+              aria-busy="true"
+              aria-label="Uploading image preview"
+              className="h-full w-full"
+            >
+              <Skeleton className="h-full w-full" />
+            </div>
+          ) : value ? (
             <img src={value} alt="Selected preview" className="h-full w-full object-cover" />
           ) : (
             <span className="text-[12px] text-text-muted">No image</span>

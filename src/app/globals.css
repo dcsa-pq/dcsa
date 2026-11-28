@@ -78,6 +78,32 @@
   animation: dcsa-panel-enter 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+@keyframes dcsa-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.dcsa-skeleton {
+  background: linear-gradient(90deg, #e7e7e7 25%, #f4f4f4 50%, #e7e7e7 75%);
+  background-size: 200% 100%;
+  animation: dcsa-shimmer 1.4s ease-in-out infinite;
+}
+
+.dcsa-skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: dcsa-shimmer 1.4s ease-in-out infinite;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

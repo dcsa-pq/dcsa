@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import PublicTemplate from "@/app/(public)/template";
+import PublicLoading from "@/app/(public)/loading";
+import NewsArticleLoading from "@/app/(public)/news-events/[slug]/loading";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/academics",
@@ -169,5 +171,19 @@ describe("SiteFooter", () => {
     expect(screen.getByText(/Custom Scholarship Entry/i)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "dynamic" } });
     expect(screen.getByText(/Custom Dynamic Announcement/i)).toBeInTheDocument();
+  });
+});
+
+describe("Public route streaming loading skeletons", () => {
+  it("renders accessible skeleton placeholders for public routes and article detail pages", () => {
+    const { container: publicContainer } = render(<PublicLoading />);
+    const publicStatus = publicContainer.querySelector('[role="status"][aria-busy="true"]');
+    expect(publicStatus).toBeInTheDocument();
+    expect(publicContainer.querySelectorAll(".dcsa-skeleton, .dcsa-skeleton-dark").length).toBeGreaterThanOrEqual(6);
+
+    const { container: articleContainer } = render(<NewsArticleLoading />);
+    const articleStatus = articleContainer.querySelector('[role="status"][aria-busy="true"]');
+    expect(articleStatus).toBeInTheDocument();
+    expect(articleContainer.querySelectorAll(".dcsa-skeleton, .dcsa-skeleton-dark").length).toBeGreaterThanOrEqual(5);
   });
 });
