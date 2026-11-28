@@ -261,6 +261,7 @@ describe("CMS public fallback queries & draft exclusion", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    createClientMock.mockReset();
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
     delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   });
@@ -476,6 +477,26 @@ describe("CMS public fallback queries & draft exclusion", () => {
     await expect(getPublicNews()).resolves.toHaveLength(NEWS_ARTICLES.length);
     await expect(getPublicEvents()).resolves.toHaveLength(CAMPUS_EVENTS.length);
     await expect(getPublicLeadership()).resolves.toEqual(CAMPUS_LEADERSHIP);
+  });
+
+  it("falls back safely to static defaults when NEXT_PUBLIC_SUPABASE_URL is malformed", async () => {
+    const actualSupabase = await vi.importActual<typeof import("@supabase/supabase-js")>(
+      "@supabase/supabase-js"
+    );
+    createClientMock.mockImplementation(actualSupabase.createClient);
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
+
+    for (const badUrl of ["localhost:54321", "not-a-url"]) {
+      process.env.NEXT_PUBLIC_SUPABASE_URL = badUrl;
+      await expect(getPublicNews()).resolves.toHaveLength(NEWS_ARTICLES.length);
+      await expect(getPublicEvents()).resolves.toHaveLength(CAMPUS_EVENTS.length);
+      await expect(getPublicLeadership()).resolves.toEqual(CAMPUS_LEADERSHIP);
+      await expect(getCampusProfile()).resolves.toEqual(getDefaultCampusProfile());
+      await expect(getPublicSiteSnapshot()).resolves.toMatchObject({
+        campusProfile: getDefaultCampusProfile(),
+        leadership: CAMPUS_LEADERSHIP,
+      });
+    }
   });
 });
 

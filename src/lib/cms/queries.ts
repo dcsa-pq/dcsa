@@ -36,12 +36,16 @@ function createAnonPublicClient(): SupabaseClient | null {
     return null;
   }
 
-  return createClient(url, publishableKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+  try {
+    return createClient(url, publishableKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+  } catch {
+    return null;
+  }
 }
 
 function withCmsCache<Args extends unknown[], Result>(
