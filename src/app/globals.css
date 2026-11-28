@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand-maroon: #800000;
+  --color-brand-maroon-dark: #5E0000;
+  --color-brand-slate: #002A3A;
+  --color-surface-canvas: #FAFAFA;
+  --color-surface-white: #FFFFFF;
+  --color-surface-stone: #F3F3F3;
+  --color-surface-charcoal: #404040;
+  --color-text-primary: #2B2B2B;
+  --color-text-secondary: #4D4D4D;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: #E2E5E8;
+  --color-border-hairline: #D9D9D9;
+  --color-border-strong: #800000;
+
+  --radius-none: 0px;
+  --font-serif: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans-3), system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-brand-maroon: var(--color-brand-maroon);
+  --color-brand-maroon-dark: var(--color-brand-maroon-dark);
+  --color-brand-slate: var(--color-brand-slate);
+  --color-surface-canvas: var(--color-surface-canvas);
+  --color-surface-white: var(--color-surface-white);
+  --color-surface-stone: var(--color-surface-stone);
+  --color-surface-charcoal: var(--color-surface-charcoal);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-inverse-muted: var(--color-text-inverse-muted);
+  --color-border-hairline: var(--color-border-hairline);
+  --color-border-strong: var(--color-border-strong);
+
+  --font-serif: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans-3), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-brand-maroon);
+    outline-offset: 2px;
+  }
+}
+
+.dcsa-shield-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
