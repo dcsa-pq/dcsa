@@ -1,0 +1,214 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Clock, Compass, ExternalLink, MapPin } from "lucide-react";
+import { PageHeader } from "@/components/PageHeader";
+import { CAMPUS_INFO } from "@/data/campus";
+
+export const metadata: Metadata = {
+  title: "About & Visit Parañaque",
+  description:
+    "Learn about Datamex College of Saint Adeline – Parañaque, our mission and vision, and directions to our campus at 8167 – Datamex Compound, Dr. A. Santos Ave., Sucat.",
+};
+
+export default function AboutPage() {
+  return (
+    <div>
+      <PageHeader
+        eyebrow={`${CAMPUS_INFO.institutionType} • Est. ${CAMPUS_INFO.establishedYear}`}
+        title={`About ${CAMPUS_INFO.shortName}`}
+        description={`Guided by our commitment that "${CAMPUS_INFO.motto}", Datamex College of Saint Adeline – Parañaque serves families and aspiring IT professionals in southern Metro Manila.`}
+        breadcrumbs={[{ label: "About & Visit" }]}
+      />
+
+      {/* Institutional Story */}
+      <section className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+          <div>
+            <h2 className="font-serif text-[30px] font-semibold text-brand-maroon lg:text-[36px]">
+              {CAMPUS_INFO.storyTitle}
+            </h2>
+            <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-text-primary">
+              {CAMPUS_INFO.storyParagraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className="border border-border-hairline bg-surface-stone p-8 text-center">
+            <img
+              src="/images/dcsa-crest.png"
+              alt="Datamex College of Saint Adeline Crest"
+              className="mx-auto h-32 w-32 object-contain"
+            />
+            <p className="mt-4 font-serif text-[22px] font-semibold text-brand-maroon">
+              {CAMPUS_INFO.name}
+            </p>
+            <p className="mt-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+              {CAMPUS_INFO.institutionType} • Est. {CAMPUS_INFO.establishedYear}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission, Vision, Core Values */}
+      <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="border border-border-hairline bg-surface-white p-8">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Our Mission
+              </p>
+              <h2 className="mt-2 font-serif text-[26px] font-semibold text-text-primary">
+                Purposeful Education for Every Learner
+              </h2>
+              <p className="mt-3 text-[16px] leading-[1.7] text-text-primary">
+                {CAMPUS_INFO.mission}
+              </p>
+            </article>
+
+            <article className="border border-border-hairline bg-surface-white p-8">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Our Vision
+              </p>
+              <h2 className="mt-2 font-serif text-[26px] font-semibold text-text-primary">
+                Confidence for College &amp; Career
+              </h2>
+              <p className="mt-3 text-[16px] leading-[1.7] text-text-primary">
+                {CAMPUS_INFO.vision}
+              </p>
+            </article>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {CAMPUS_INFO.coreValues.map((value) => (
+              <article
+                key={value.title}
+                className="border border-border-hairline bg-surface-white p-6"
+              >
+                <h3 className="font-serif text-[20px] font-semibold text-brand-maroon">
+                  {value.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-[1.65] text-text-secondary">
+                  {value.summary}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Visit Parañaque Campus */}
+      <section id="visit" className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+              Location &amp; Contact Channels
+            </p>
+            <h2 className="mt-2 font-serif text-[30px] font-semibold text-text-primary lg:text-[36px]">
+              Visit Our Parañaque Campus
+            </h2>
+            <p className="mt-3 text-[17px] leading-[1.7] text-text-secondary">
+              Walk-in visitors and prospective families are welcome during campus office hours.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="border border-border-hairline bg-surface-stone p-7 lg:p-8">
+              <h3 className="font-serif text-[22px] font-semibold text-brand-maroon">
+                Campus Address &amp; Office Hours
+              </h3>
+
+              <div className="mt-5 space-y-4 text-[16px] text-text-primary">
+                <p className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-brand-maroon" aria-hidden="true" />
+                  <span>
+                    <strong className="block">{CAMPUS_INFO.address}</strong>
+                    <span className="text-[15px] text-text-secondary">
+                      {CAMPUS_INFO.cityProvince}
+                    </span>
+                  </span>
+                </p>
+
+                <p className="flex items-start gap-3">
+                  <Clock className="mt-1 h-5 w-5 shrink-0 text-brand-maroon" aria-hidden="true" />
+                  <span>
+                    <strong className="block">{CAMPUS_INFO.officeHours.weekdays}</strong>
+                    <span className="block text-[15px] text-text-secondary">
+                      {CAMPUS_INFO.officeHours.saturday}
+                    </span>
+                    <span className="mt-1 block text-[14px] text-text-secondary">
+                      {CAMPUS_INFO.officeHours.note}
+                    </span>
+                  </span>
+                </p>
+
+                {CAMPUS_INFO.phone && (
+                  <p>
+                    <a href={`tel:${CAMPUS_INFO.phone}`} className="font-semibold text-brand-maroon hover:underline">
+                      {CAMPUS_INFO.phone}
+                    </a>
+                  </p>
+                )}
+
+                {CAMPUS_INFO.email && (
+                  <p>
+                    <a href={`mailto:${CAMPUS_INFO.email}`} className="font-semibold text-brand-maroon hover:underline">
+                      {CAMPUS_INFO.email}
+                    </a>
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={CAMPUS_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-brand-maroon bg-brand-maroon px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
+                >
+                  Open in Google Maps
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={CAMPUS_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-brand-maroon bg-surface-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+                >
+                  Official Facebook Page
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="border border-border-hairline bg-surface-white p-7 lg:p-8">
+              <h3 className="flex items-center gap-2 font-serif text-[22px] font-semibold text-brand-maroon">
+                <Compass className="h-5 w-5" aria-hidden="true" />
+                Commuting &amp; Landmarks
+              </h3>
+              <ul className="mt-5 space-y-3 text-[16px] leading-[1.65] text-text-primary">
+                {CAMPUS_INFO.commuteLandmarks.map((tip) => (
+                  <li key={tip} className="border-l-2 border-border-hairline pl-4">
+                    {tip}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 border-t border-border-hairline pt-6">
+                <p className="text-[15px] text-text-secondary">
+                  Planning to enroll a learner or transfer college units?
+                </p>
+                <Link
+                  href="/admissions"
+                  className="mt-2 inline-block text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                >
+                  Review Walk-In Requirements First
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

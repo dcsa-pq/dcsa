@@ -1,0 +1,60 @@
+import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import CampusLifePage from "@/app/campus-life/page";
+import NewsEventsPage from "@/app/news-events/page";
+import NewsArticlePage, { generateStaticParams } from "@/app/news-events/[slug]/page";
+import AboutPage from "@/app/about/page";
+import { NEWS_ARTICLES } from "@/data/news";
+
+const notFoundMock = vi.fn(() => {
+  throw new Error("NEXT_NOT_FOUND");
+});
+
+vi.mock("next/navigation", () => ({
+  notFound: () => notFoundMock(),
+}));
+
+describe("Campus Life, News & Events, Article Detail, and About pages", () => {
+  it("renders Campus Life facilities and community gallery", () => {
+    render(<CampusLifePage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Campus Life/i);
+    expect(screen.getByText(/Computer Laboratories/i)).toBeInTheDocument();
+  });
+
+  it("filters news by category on /news-events and renders upcoming events", () => {
+    render(<NewsEventsPage />);
+    const bsitBtn = screen.getByRole("button", { name: /^BSIT$/i });
+    fireEvent.click(bsitBtn);
+    expect(bsitBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: /Upcoming Events/i })).toBeInTheDocument();
+  });
+
+  it("generates static params and triggers notFound() for unknown article slugs", async () => {
+    const params = generateStaticParams();
+    expect(params).toHaveLength(NEWS_ARTICLES.length);
+
+    const ValidArticle = await NewsArticlePage({
+      params: Promise.resolve({ slug: NEWS_ARTICLES[0].slug }),
+    });
+    render(ValidArticle);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      NEWS_ARTICLES[0].title
+    );
+
+    await expect(
+      NewsArticlePage({ params: Promise.resolve({ slug: "unknown-slug-xyz" }) })
+    ).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(notFoundMock).toHaveBeenCalled();
+  });
+
+  it("renders About & Visit page with verified Sucat address, Google Maps, Facebook, and no null contact text", () => {
+    render(<AboutPage />);
+    expect(screen.getByText(/8167 – Datamex Compound/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Official Facebook/i })).toHaveAttribute(
+      "href",
+      "https://www.facebook.com/CollegeofStAdelineParanaque"
+    );
+    expect(screen.getByRole("link", { name: /Open in Google Maps/i })).toBeInTheDocument();
+    expect(screen.queryByText(/\bnull\b/i)).not.toBeInTheDocument();
+  });
+});
