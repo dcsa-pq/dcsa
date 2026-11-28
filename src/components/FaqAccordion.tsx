@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   {item.question}
                 </span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-brand-maroon transition-transform duration-150 ${
+                  className={`h-5 w-5 shrink-0 text-brand-maroon transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
@@ -45,7 +45,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="border-t border-border-hairline bg-surface-stone px-6 py-5 text-[16px] leading-[1.7] text-text-primary"
+                className="dcsa-panel-enter border-t border-border-hairline bg-surface-stone px-6 py-5 text-[16px] leading-[1.7] text-text-primary"
               >
                 {item.answer}
               </div>

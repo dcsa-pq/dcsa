@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import PublicTemplate from "@/app/(public)/template";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/academics",
@@ -37,6 +38,7 @@ describe("SiteHeader and SearchDrawer", () => {
 
     const dialog = screen.getByRole("dialog", { name: /Search Datamex Parañaque/i });
     expect(dialog.className).toContain("z-50");
+    expect(dialog.className).toContain("dcsa-drawer-enter");
 
     const input = screen.getByRole("searchbox");
     expect(document.activeElement).toBe(input);
@@ -67,9 +69,23 @@ describe("SiteHeader and SearchDrawer", () => {
     const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("dialog", { name: /Mobile campus navigation/i }).className
+    ).toContain("dcsa-drawer-enter");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(document.activeElement).toBe(toggle);
+  });
+
+  it("wraps public routes in PublicTemplate with route transition bar and container", () => {
+    const { container } = render(
+      <PublicTemplate>
+        <div>Route Content</div>
+      </PublicTemplate>
+    );
+    expect(screen.getByText("Route Content")).toBeInTheDocument();
+    expect(container.querySelector("[data-page-transition]")).toBeInTheDocument();
+    expect(container.querySelector("[data-route-bar]")).toBeInTheDocument();
   });
 });
 

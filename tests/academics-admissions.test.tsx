@@ -33,7 +33,9 @@ describe("Admissions page and ARIA tabs", () => {
 
     fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/Senior High/i);
+    const panel = screen.getByRole("tabpanel");
+    expect(panel).toHaveTextContent(/Senior High/i);
+    expect(panel.className).toContain("dcsa-panel-enter");
 
     fireEvent.keyDown(tabs[1], { key: "End" });
     expect(tabs[2]).toHaveAttribute("aria-selected", "true");
@@ -48,6 +50,7 @@ describe("Admissions page and ARIA tabs", () => {
     const firstFaq = screen.getAllByRole("button", { expanded: false })[0];
     fireEvent.click(firstFaq);
     expect(firstFaq).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("region").className).toContain("dcsa-panel-enter");
   });
 
   it("displays 2026 tuition perks, DepEd voucher benefits, and the official uniform guide", async () => {

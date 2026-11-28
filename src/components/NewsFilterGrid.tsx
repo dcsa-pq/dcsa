@@ -59,7 +59,7 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div key={selectedCategory} className="dcsa-panel-enter mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleArticles.map((article) => (
             <article key={article.slug} className="group flex flex-col bg-brand-blue">
               <Link

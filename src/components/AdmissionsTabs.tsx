@@ -70,11 +70,12 @@ export function AdmissionsTabs({ groups }: AdmissionsTabsProps) {
       </div>
 
       <div
+        key={activeGroup.id}
         id={`panel-${activeGroup.id}`}
         role="tabpanel"
         aria-labelledby={`tab-${activeGroup.id}`}
         tabIndex={0}
-        className="border border-t-0 border-border-hairline bg-surface-white p-6 lg:p-8"
+        className="dcsa-panel-enter border border-t-0 border-border-hairline bg-surface-white p-6 lg:p-8"
       >
         <div className="border-b border-border-hairline pb-4">
           <h3 className="font-serif text-[26px] font-semibold text-brand-maroon">

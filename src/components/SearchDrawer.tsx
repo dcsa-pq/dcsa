@@ -97,7 +97,7 @@ export function SearchDrawer({
       aria-modal="true"
       aria-label="Search Datamex Parañaque"
       onKeyDown={handleDialogKeyDown}
-      className="relative z-50 border-b-2 border-brand-maroon bg-surface-white shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
+      className="dcsa-drawer-enter relative z-50 border-b-2 border-brand-maroon bg-surface-white shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
     >
       <div className="mx-auto max-w-[1328px] px-4 py-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">

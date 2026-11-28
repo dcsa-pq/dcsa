@@ -47,6 +47,37 @@
   clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
 }
 
+@keyframes dcsa-drawer-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, -10px, 0) scaleY(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes dcsa-panel-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dcsa-drawer-enter {
+  transform-origin: top center;
+  animation: dcsa-drawer-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dcsa-panel-enter {
+  animation: dcsa-panel-enter 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

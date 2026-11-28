@@ -291,7 +291,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
           aria-modal="true"
           aria-label="Mobile campus navigation"
           onKeyDown={handleMobileDrawerKeyDown}
-          className="relative z-50 border-b-2 border-brand-maroon bg-surface-white lg:hidden"
+          className="dcsa-drawer-enter relative z-50 border-b-2 border-brand-maroon bg-surface-white lg:hidden"
         >
           <div className="mx-auto max-w-[1328px] px-4 py-4">
             <ul className="flex flex-col divide-y divide-border-hairline">
