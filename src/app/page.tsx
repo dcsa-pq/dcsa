@@ -34,7 +34,10 @@ export default function HomePage() {
       </section>
 
       {/* 2. Solid Maroon 3-Button Action Strip */}
-      <section aria-label="Primary campus actions" className="bg-brand-maroon py-5 lg:py-6">
+      <section
+        aria-label="Primary campus actions"
+        className="border-b-[3px] border-brand-blue bg-brand-maroon py-5 lg:py-6"
+      >
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-center gap-4 px-4 lg:gap-6 lg:px-8">
           <Link
             href="/academics"
@@ -76,7 +79,7 @@ export default function HomePage() {
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
               >
                 <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {pathway.levelLabel}
                   </p>
                   <h3 className="mt-2 font-serif text-[24px] font-semibold leading-snug text-brand-maroon">
@@ -113,8 +116,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Flagship 4-Year BSIT Spotlight Band */}
-      <section className="bg-surface-charcoal py-16 text-text-inverse lg:py-20">
+      {/* 4. Flagship 4-Year BSIT Spotlight Band (DCSA Crest Blue) */}
+      <section className="bg-brand-blue py-16 text-text-inverse lg:py-20">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
@@ -143,7 +146,7 @@ export default function HomePage() {
             <div className="mt-8">
               <Link
                 href="/academics#college-bsit"
-                className="inline-flex items-center gap-2 border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="inline-flex items-center gap-2 border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue"
               >
                 Explore 4-Year BSIT Curriculum
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -170,7 +173,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {NEWS_ARTICLES.slice(0, 4).map((article) => (
-              <article key={article.slug} className="group flex flex-col bg-brand-slate">
+              <article key={article.slug} className="group flex flex-col bg-brand-blue">
                 <Link
                   href={`/news-events/${article.slug}`}
                   className="flex h-full flex-col"
@@ -331,8 +334,8 @@ export default function HomePage() {
 
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {ENROLLMENT_STEPS.map((item) => (
-                <div key={item.step} className="bg-surface-white p-5 border border-border-hairline">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <div key={item.step} className="border border-border-hairline bg-surface-white p-5">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {item.step}
                   </p>
                   <h3 className="mt-1 font-serif text-[19px] font-semibold text-text-primary">
@@ -389,7 +392,7 @@ export default function HomePage() {
             <div className="mt-10 text-center">
               <Link
                 href="/news-events#events"
-                className="inline-block border border-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+                className="inline-block border border-brand-blue px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
               >
                 See Full Campus Calendar
               </Link>

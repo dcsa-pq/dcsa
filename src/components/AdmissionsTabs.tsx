@@ -111,7 +111,7 @@ export function AdmissionsTabs({ groups }: AdmissionsTabsProps) {
           <p className="text-[15px] text-text-secondary">{activeGroup.notes}</p>
           <Link
             href="/about#visit"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue hover:underline"
           >
             See Campus Directions
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

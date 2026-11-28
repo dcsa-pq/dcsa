@@ -61,7 +61,7 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleArticles.map((article) => (
-            <article key={article.slug} className="group flex flex-col bg-brand-slate">
+            <article key={article.slug} className="group flex flex-col bg-brand-blue">
               <Link
                 href={`/news-events/${article.slug}`}
                 className="flex h-full flex-col"

@@ -48,7 +48,7 @@ export default function AcademicsPage() {
           </a>
           <a
             href="#college-bsit"
-            className="border border-brand-maroon bg-brand-maroon px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
+            className="border border-brand-blue bg-brand-blue px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-brand-blue-dark"
           >
             College: 4-Year BSIT
           </a>
@@ -126,6 +126,7 @@ export default function AcademicsPage() {
           <div className="mt-10 space-y-12">
             {SHS_TRACKS.map((track) => {
               const strandsInTrack = SHS_STRANDS.filter((s) => s.track === track);
+              const isTvl = track === "TVL Track";
               return (
                 <div key={track}>
                   <h3 className="border-b border-border-hairline pb-3 text-[15px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
@@ -138,7 +139,13 @@ export default function AcademicsPage() {
                         className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6"
                       >
                         <div>
-                          <span className="inline-block border border-brand-maroon px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                          <span
+                            className={`inline-block border px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] ${
+                              isTvl
+                                ? "border-brand-blue text-brand-blue"
+                                : "border-brand-maroon text-brand-maroon"
+                            }`}
+                          >
                             {strand.code}
                           </span>
                           <h4 className="mt-3 font-serif text-[21px] font-semibold leading-snug text-text-primary">
@@ -150,7 +157,13 @@ export default function AcademicsPage() {
                         </div>
 
                         <p className="mt-5 border-t border-border-hairline pt-4 text-[14px] text-text-primary">
-                          <span className="font-semibold text-brand-maroon">Best suited for: </span>
+                          <span
+                            className={`font-semibold ${
+                              isTvl ? "text-brand-blue" : "text-brand-maroon"
+                            }`}
+                          >
+                            Best suited for:{" "}
+                          </span>
                           {strand.idealFor}
                         </p>
                       </article>
@@ -168,7 +181,7 @@ export default function AcademicsPage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                 College Department • {BSIT_PROGRAM.durationYears}-Year Degree Program
               </p>
               <h2 className="mt-2 font-serif text-[32px] font-semibold leading-[1.15] text-text-primary lg:text-[40px]">
@@ -179,7 +192,7 @@ export default function AcademicsPage() {
               </p>
 
               <div className="mt-6 border border-border-hairline bg-surface-stone p-5">
-                <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                   Core Technical Focus Areas
                 </h3>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -189,7 +202,7 @@ export default function AcademicsPage() {
                       className="flex items-start gap-2 text-[15px] text-text-primary"
                     >
                       <ChevronRight
-                        className="mt-1 h-4 w-4 shrink-0 text-brand-maroon"
+                        className="mt-1 h-4 w-4 shrink-0 text-brand-blue"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -206,14 +219,14 @@ export default function AcademicsPage() {
                 className="aspect-[16/10] w-full object-cover"
               />
               <div className="border-t border-border-hairline p-5">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                   Graduate Pathways
                 </p>
                 <ul className="mt-2 space-y-1.5 text-[15px] text-text-secondary">
                   {BSIT_PROGRAM.careers.map((career) => (
                     <li key={career} className="flex items-center gap-2">
                       <Check
-                        className="h-4 w-4 shrink-0 text-brand-maroon"
+                        className="h-4 w-4 shrink-0 text-brand-blue"
                         aria-hidden="true"
                       />
                       <span>{career}</span>
@@ -235,7 +248,7 @@ export default function AcademicsPage() {
                   key={stage.year}
                   className="border border-border-hairline bg-surface-stone p-6"
                 >
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {stage.year}
                   </p>
                   <h4 className="mt-1.5 font-serif text-[20px] font-semibold leading-snug text-text-primary">

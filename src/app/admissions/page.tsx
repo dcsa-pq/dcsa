@@ -53,7 +53,7 @@ export default function AdmissionsPage() {
                 key={item.step}
                 className="border border-border-hairline bg-surface-stone p-6"
               >
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                   {item.step}
                 </p>
                 <h3 className="mt-2 font-serif text-[22px] font-semibold text-text-primary">
@@ -99,7 +99,7 @@ export default function AdmissionsPage() {
           <FaqAccordion items={ADMISSIONS_FAQS} />
 
           {/* Facebook & Visit Callout */}
-          <div className="mt-12 flex flex-col justify-between gap-6 border border-border-hairline bg-surface-charcoal p-8 text-text-inverse lg:flex-row lg:items-center">
+          <div className="mt-12 flex flex-col justify-between gap-6 border border-border-hairline bg-brand-blue p-8 text-text-inverse lg:flex-row lg:items-center">
             <div>
               <h3 className="font-serif text-[24px] font-semibold text-text-inverse">
                 Have a Question About Schedules or Transferee Crediting?
@@ -113,14 +113,14 @@ export default function AdmissionsPage() {
                 href={CAMPUS_INFO.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="inline-flex items-center gap-2 border border-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue"
               >
                 Official Facebook
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
                 href="/about#visit"
-                className="border border-white/60 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="border border-white/60 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue"
               >
                 Visit Campus
               </Link>

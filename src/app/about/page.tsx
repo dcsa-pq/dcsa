@@ -67,7 +67,7 @@ export default function AboutPage() {
             </article>
 
             <article className="border border-border-hairline bg-surface-white p-8">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                 Our Vision
               </p>
               <h2 className="mt-2 font-serif text-[26px] font-semibold text-text-primary">
@@ -173,7 +173,7 @@ export default function AboutPage() {
                   href={CAMPUS_INFO.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-brand-maroon bg-surface-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+                  className="inline-flex items-center gap-2 border border-brand-blue bg-surface-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
                 >
                   Official Facebook Page
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function AboutPage() {
             </div>
 
             <div className="border border-border-hairline bg-surface-white p-7 lg:p-8">
-              <h3 className="flex items-center gap-2 font-serif text-[22px] font-semibold text-brand-maroon">
+              <h3 className="flex items-center gap-2 font-serif text-[22px] font-semibold text-brand-blue">
                 <Compass className="h-5 w-5" aria-hidden="true" />
                 Commuting &amp; Landmarks
               </h3>

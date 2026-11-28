@@ -4,7 +4,7 @@ import { CAMPUS_INFO } from "@/data/campus";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface-charcoal text-text-inverse">
+    <footer className="border-t-4 border-brand-blue bg-surface-charcoal text-text-inverse">
       <div className="mx-auto max-w-[1328px] px-4 py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           {/* Campus Brand & Verified Address */}

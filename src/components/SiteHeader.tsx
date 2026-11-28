@@ -114,7 +114,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-40 w-full bg-surface-white">
       {/* Tier 1: Institutional Maroon Utility Bar */}
-      <div className="bg-brand-maroon text-text-inverse">
+      <div className="border-b-[3px] border-brand-blue bg-brand-maroon text-text-inverse">
         <div className="mx-auto flex min-h-[38px] max-w-[1328px] items-center justify-between gap-4 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] lg:px-8">
           <div className="flex items-center gap-5">
             <Link href="/news-events" className="hover:underline">
@@ -208,7 +208,7 @@ export function SiteHeader() {
                 <span className="font-serif text-[14px] font-bold tracking-tight text-brand-maroon sm:text-[16px]">
                   Datamex College of Saint Adeline
                 </span>
-                <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-brand-blue">
                   Parañaque Campus
                 </span>
               </span>

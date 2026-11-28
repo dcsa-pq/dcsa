@@ -3,6 +3,8 @@
 :root {
   --color-brand-maroon: #800000;
   --color-brand-maroon-dark: #5E0000;
+  --color-brand-blue: #2C2062;
+  --color-brand-blue-dark: #1E1647;
   --color-brand-slate: #002A3A;
   --color-surface-canvas: #FAFAFA;
   --color-surface-white: #FFFFFF;
@@ -23,6 +25,8 @@
 @theme inline {
   --color-brand-maroon: var(--color-brand-maroon);
   --color-brand-maroon-dark: var(--color-brand-maroon-dark);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-blue-dark: var(--color-brand-blue-dark);
   --color-brand-slate: var(--color-brand-slate);
   --color-surface-canvas: var(--color-surface-canvas);
   --color-surface-white: var(--color-surface-white);

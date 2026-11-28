@@ -73,7 +73,7 @@ export default function NewsEventsPage() {
                       {evt.day}
                     </span>
                   </div>
-                  <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.06em] text-brand-maroon">
+                  <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
                     {evt.category}
                   </p>
                   <h3 className="mt-1 font-serif text-[19px] font-semibold leading-snug text-text-primary">

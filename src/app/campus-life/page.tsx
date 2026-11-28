@@ -109,7 +109,7 @@ export default function CampusLifePage() {
             </Link>
             <Link
               href="/about#visit"
-              className="border border-brand-maroon bg-surface-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+              className="border border-brand-blue bg-surface-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
             >
               Schedule a Campus Visit
             </Link>

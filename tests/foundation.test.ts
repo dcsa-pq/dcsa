@@ -26,9 +26,10 @@ describe("foundation tokens and assets", () => {
     }
   });
 
-  it("defines required UChicago-aligned design tokens, @utility shield clip, and reduced-motion rules", () => {
+  it("defines required UChicago-aligned maroon, DCSA crest blue, and reduced-motion rules", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
     expect(css).toContain("--color-brand-maroon: #800000");
+    expect(css).toContain("--color-brand-blue: #2C2062");
     expect(css).toContain("--color-brand-slate: #002A3A");
     expect(css).toContain("--color-surface-charcoal: #404040");
     expect(css).toContain("--color-surface-stone: #F3F3F3");

@@ -35,7 +35,7 @@ export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHea
           ))}
         </nav>
 
-        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
           {eyebrow}
         </p>
         <h1 className="mt-2 max-w-4xl font-serif text-[32px] font-semibold leading-[1.15] text-text-primary lg:text-[44px]">
