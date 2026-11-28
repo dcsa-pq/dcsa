@@ -6,6 +6,7 @@ import { revalidateCmsContent } from "@/lib/cms/revalidate";
 import {
   academicsConfigSchema,
   admissionsConfigSchema,
+  campusLifeConfigSchema,
   campusProfileSchema,
   type SiteSectionKey,
 } from "@/lib/cms/schemas";
@@ -93,5 +94,15 @@ export async function saveAcademicsConfigAction(input: unknown): Promise<Section
     input,
     tags: ["cms:academics_config"],
     paths: ["/academics"],
+  });
+}
+
+export async function saveCampusLifeConfigAction(input: unknown): Promise<SectionActionResult> {
+  return saveValidatedSiteSection({
+    sectionKey: "campus_life_config",
+    schema: campusLifeConfigSchema,
+    input,
+    tags: ["cms:campus_life_config"],
+    paths: ["/campus-life", "/admissions"],
   });
 }
