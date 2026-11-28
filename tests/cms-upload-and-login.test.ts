@@ -57,13 +57,28 @@ vi.mock("@/lib/cms/revalidate", () => ({
 
 vi.mock("@/lib/cms/admin-queries", () => ({
   getAdminOverviewStats: getAdminOverviewStatsMock,
+  getAllAdminNews: vi.fn().mockRejectedValue(new UnauthorizedError()),
+  getAllAdminEvents: vi.fn().mockRejectedValue(new UnauthorizedError()),
+  getAdminSectionData: vi.fn().mockRejectedValue(new UnauthorizedError()),
+  getAllAdminStaff: vi.fn().mockRejectedValue(new UnauthorizedError()),
+  getAdminUsersList: vi.fn().mockRejectedValue(new UnauthorizedError()),
 }));
 
+import nextConfig from "../next.config";
 import { validateImageUpload } from "@/lib/cms/upload";
 import { uploadMediaAction } from "@/app/admin/actions/media";
 import { seedCmsAction } from "@/app/admin/actions/seed";
 import AdminLoginPage from "@/app/admin/login/page";
 import AdminDashboardLayout from "@/app/admin/(dashboard)/layout";
+import AdminOverviewPage from "@/app/admin/(dashboard)/page";
+import AdminNewsPage from "@/app/admin/(dashboard)/news/page";
+import AdminEventsPage from "@/app/admin/(dashboard)/events/page";
+import AdminProfilePage from "@/app/admin/(dashboard)/profile/page";
+import AdminAdmissionsPage from "@/app/admin/(dashboard)/admissions/page";
+import AdminAcademicsPage from "@/app/admin/(dashboard)/academics/page";
+import AdminCampusLifePage from "@/app/admin/(dashboard)/campus-life/page";
+import AdminLeadershipPage from "@/app/admin/(dashboard)/leadership/page";
+import AdminAccountsPage from "@/app/admin/(dashboard)/accounts/page";
 
 describe("validateImageUpload", () => {
   it("rejects non-image, svg, oversized, and empty files", () => {
@@ -192,5 +207,24 @@ describe("AdminLoginPage & AdminDashboardLayout access control", () => {
     expect(screen.getByText(/Not Authorized for DCSA Admin/i)).toBeInTheDocument();
     expect(screen.queryByText(/Secret Dashboard/i)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Sign Out/i })).toBeInTheDocument();
+  });
+
+  it("allows up to 6mb Server Action payloads in next.config.ts for 5 MB campus photo uploads", () => {
+    expect(nextConfig.experimental?.serverActions?.bodySizeLimit).toBe("6mb");
+  });
+
+  it("returns null cleanly from all dashboard pages when getCurrentAdmin() is null so layout Not Authorized UI renders without 500s", async () => {
+    getCurrentAdminMock.mockResolvedValue(null);
+    getAdminOverviewStatsMock.mockRejectedValue(new UnauthorizedError());
+
+    await expect(AdminOverviewPage()).resolves.toBeNull();
+    await expect(AdminNewsPage()).resolves.toBeNull();
+    await expect(AdminEventsPage()).resolves.toBeNull();
+    await expect(AdminProfilePage()).resolves.toBeNull();
+    await expect(AdminAdmissionsPage()).resolves.toBeNull();
+    await expect(AdminAcademicsPage()).resolves.toBeNull();
+    await expect(AdminCampusLifePage()).resolves.toBeNull();
+    await expect(AdminLeadershipPage()).resolves.toBeNull();
+    await expect(AdminAccountsPage()).resolves.toBeNull();
   });
 });

@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "Staff Admin Sign In",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminLoginPage({
   searchParams = Promise.resolve({}),
 }: {

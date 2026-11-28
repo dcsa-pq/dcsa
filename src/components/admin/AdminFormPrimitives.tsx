@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2, Image as ImageIcon, Upload } from "lucide-react";
-import { LOCAL_IMAGE_PRESETS } from "@/lib/cms/upload";
+import { LOCAL_IMAGE_PRESETS, validateImageUpload } from "@/lib/cms/upload";
 import { uploadMediaAction } from "@/app/admin/actions/media";
 
 export function AdminPageHeader({
@@ -110,6 +110,16 @@ export function ImagePickerField({
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+
+    const precheck = validateImageUpload({
+      name: file.name,
+      type: file.type,
+      size: file.size,
+    });
+    if ("error" in precheck) {
+      setUploadError(precheck.error);
+      return;
+    }
 
     setUploading(true);
     setUploadError(null);

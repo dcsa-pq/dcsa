@@ -1,13 +1,15 @@
 import { AdminPageHeader } from "@/components/admin/AdminFormPrimitives";
 import { AccountsManager } from "@/components/admin/AccountsManager";
 import { getAdminUsersList } from "@/lib/cms/admin-queries";
-import { requireVerifiedAdmin } from "@/lib/cms/auth";
+import { getCurrentAdmin } from "@/lib/cms/auth";
 
 export default async function AdminAccountsPage() {
-  const [currentAdmin, admins] = await Promise.all([
-    requireVerifiedAdmin(),
-    getAdminUsersList(),
-  ]);
+  const currentAdmin = await getCurrentAdmin();
+  if (!currentAdmin) {
+    return null;
+  }
+
+  const admins = await getAdminUsersList();
 
   return (
     <div>

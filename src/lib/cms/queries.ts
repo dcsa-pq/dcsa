@@ -116,7 +116,7 @@ function mapNewsRow(row: NewsRow) {
     slug: row.slug,
     title: row.title,
     category: row.category,
-    status: row.status ?? "published",
+    status: row.status,
     publishedLabel: row.published_label,
     sortOrder: typeof row.sort_order === "number" ? row.sort_order : 0,
     summary: row.summary,
@@ -139,7 +139,7 @@ function mapEventRow(row: EventRow) {
     time: row.time_label,
     location: row.location,
     category: row.category,
-    status: row.status ?? "published",
+    status: row.status,
     sortOrder: typeof row.sort_order === "number" ? row.sort_order : 0,
     isSample: Boolean(row.is_sample),
   };
@@ -152,31 +152,48 @@ function mapStaffRow(row: StaffRow) {
     role: row.role,
     groupType: row.group_type,
     sortOrder: typeof row.sort_order === "number" ? row.sort_order : 0,
-    isActive: row.is_active !== false,
+    isActive: row.is_active,
   };
 }
 
-function resolvePublishedRows<
+async function hasSeededSiteSections(client: SupabaseClient): Promise<boolean> {
+  try {
+    const { data, error } = await client
+      .from("site_sections")
+      .select("section_key")
+      .limit(1);
+    return !error && Array.isArray(data) && data.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+async function resolvePublishedRows<
   TRaw extends { status?: unknown },
   TParsed extends { status: "published" | "draft" },
 >(
+  client: SupabaseClient,
   rows: TRaw[] | null,
   error: unknown,
   mapRow: (row: TRaw) => unknown,
   schema: z.ZodType<TParsed>,
   getDefaults: () => TParsed[]
-): TParsed[] {
-  if (error || !Array.isArray(rows) || rows.length === 0) {
+): Promise<TParsed[]> {
+  if (error || !Array.isArray(rows)) {
     return getDefaults();
   }
 
-  const nonDraftRows = rows.filter((row) => row.status !== "draft");
-  if (nonDraftRows.length === 0) {
+  if (rows.length === 0) {
+    return (await hasSeededSiteSections(client)) ? [] : getDefaults();
+  }
+
+  const publishedCandidates = rows.filter((row) => row.status === "published");
+  if (publishedCandidates.length === 0) {
     return [];
   }
 
   const parsedRows: TParsed[] = [];
-  for (const row of nonDraftRows) {
+  for (const row of publishedCandidates) {
     const parsed = schema.safeParse(mapRow(row));
     if (parsed.success && parsed.data.status === "published") {
       parsedRows.push(parsed.data);
@@ -203,6 +220,7 @@ async function fetchPublicNewsUncached(): Promise<NewsArticleRecord[]> {
       .order("created_at", { ascending: false });
 
     return resolvePublishedRows(
+      client,
       data as NewsRow[] | null,
       error,
       mapNewsRow,
@@ -227,9 +245,11 @@ async function fetchPublicEventsUncached(): Promise<CampusEventRecord[]> {
         "id, slug_key, month, day, title, time_label, location, category, status, sort_order, is_sample"
       )
       .eq("status", "published")
-      .order("sort_order", { ascending: true });
+      .order("sort_order", { ascending: true })
+      .order("id", { ascending: true });
 
     return resolvePublishedRows(
+      client,
       data as EventRow[] | null,
       error,
       mapEventRow,
@@ -255,13 +275,17 @@ async function fetchPublicLeadershipUncached(): Promise<CampusLeadership> {
       .order("sort_order", { ascending: true })
       .order("id", { ascending: true });
 
-    if (error || !Array.isArray(data) || data.length === 0) {
+    if (error || !Array.isArray(data)) {
       return getDefaultCampusLeadership();
     }
 
-    const activeCandidates = (data as StaffRow[]).filter(
-      (row) => row.is_active !== false
-    );
+    if (data.length === 0) {
+      return (await hasSeededSiteSections(client))
+        ? { administration: [], coordinators: [], faculty: [] }
+        : getDefaultCampusLeadership();
+    }
+
+    const activeCandidates = (data as StaffRow[]).filter((row) => row.is_active === true);
     if (activeCandidates.length === 0) {
       return { administration: [], coordinators: [], faculty: [] };
     }

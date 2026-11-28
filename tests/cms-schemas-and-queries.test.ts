@@ -117,8 +117,15 @@ function createMockSupabase(handlers: {
             requestedKey = val;
             return builder;
           },
+          limit: () => builder,
           maybeSingle: async () =>
             handlers.sections?.[requestedKey] ?? { data: null, error: null },
+          then: (resolve: (val: unknown) => void) => {
+            const rows = Object.entries(handlers.sections ?? {})
+              .filter(([, entry]) => entry.data != null && !entry.error)
+              .map(([section_key]) => ({ section_key }));
+            resolve({ data: rows, error: null });
+          },
         };
         return builder;
       }
@@ -436,6 +443,94 @@ describe("CMS public fallback queries & draft exclusion", () => {
       { name: "Active School Head", role: "School Head" },
     ]);
     expect(leadership.faculty).toEqual([]);
+  });
+
+  it("fails closed on null/missing status or is_active and preserves empty lists on a seeded site", async () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
+
+    createClientMock.mockReturnValue(
+      createMockSupabase({
+        news: {
+          data: [
+            {
+              id: 201,
+              slug: "missing-status-story",
+              title: "Missing Status Story",
+              category: "BSIT",
+              status: null,
+              published_label: "November 28, 2026",
+              sort_order: 1,
+              summary: "Must not coerce to published.",
+              image_url: "/images/bsit-lab.jpg",
+              image_alt: "BSIT lab",
+              image_contain: false,
+              source_url: null,
+              paragraphs: ["Paragraph."],
+              is_sample: false,
+            },
+          ],
+          error: null,
+        },
+        events: {
+          data: [
+            {
+              id: 202,
+              slug_key: "evt-missing-status",
+              month: "Dec",
+              day: "10",
+              title: "Missing Status Event",
+              time_label: "9:00 AM",
+              location: "Main Hall",
+              category: "All Levels",
+              sort_order: 1,
+              is_sample: false,
+            },
+          ],
+          error: null,
+        },
+        staff: {
+          data: [
+            {
+              id: 203,
+              name: "Null Active Staff",
+              role: "Coordinator",
+              group_type: "coordinators",
+              sort_order: 1,
+              is_active: null,
+            },
+          ],
+          error: null,
+        },
+      })
+    );
+
+    await expect(getPublicNews()).resolves.toEqual([]);
+    await expect(getPublicEvents()).resolves.toEqual([]);
+    await expect(getPublicLeadership()).resolves.toEqual({
+      administration: [],
+      coordinators: [],
+      faculty: [],
+    });
+
+    createClientMock.mockReturnValue(
+      createMockSupabase({
+        news: { data: [], error: null },
+        events: { data: [], error: null },
+        staff: { data: [], error: null },
+        sections: {
+          campus_profile: { data: { data: getDefaultCampusProfile() }, error: null },
+        },
+      })
+    );
+
+    await expect(getPublicNews()).resolves.toEqual([]);
+    await expect(getPublicEvents()).resolves.toEqual([]);
+    await expect(getPublicLeadership()).resolves.toEqual({
+      administration: [],
+      coordinators: [],
+      faculty: [],
+    });
   });
 
   it("falls back safely to typed defaults on malformed site_sections JSONB or network errors", async () => {

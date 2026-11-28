@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { AdminPageHeader, StatusBanner } from "@/components/admin/AdminFormPrimitives";
 import { SeedDatabaseButton } from "@/components/admin/SeedDatabaseButton";
 import { getAdminOverviewStats } from "@/lib/cms/admin-queries";
+import { getCurrentAdmin } from "@/lib/cms/auth";
 
 const SECTION_LINKS = [
   {
@@ -48,6 +49,11 @@ const SECTION_LINKS = [
 ] as const;
 
 export default async function AdminOverviewPage() {
+  const admin = await getCurrentAdmin();
+  if (!admin) {
+    return null;
+  }
+
   const stats = await getAdminOverviewStats();
 
   return (

@@ -127,10 +127,14 @@ describe("Campus Life & Leadership Admin Actions", () => {
 });
 
 describe("Zero-SMTP Admin Accounts & Password Actions", () => {
+  const SELF_ADMIN_ID = "11111111-1111-4111-8111-111111111111";
+  const OTHER_ADMIN_ID = "22222222-2222-4222-8222-222222222222";
+  const NEW_ADMIN_ID = "33333333-3333-4333-8333-333333333333";
+
   beforeEach(() => {
     vi.clearAllMocks();
     requireVerifiedAdminMock.mockResolvedValue({
-      userId: "admin-self",
+      userId: SELF_ADMIN_ID,
       email: "owner@dcsa.edu.ph",
       displayName: "Campus Owner",
     });
@@ -150,7 +154,7 @@ describe("Zero-SMTP Admin Accounts & Password Actions", () => {
     expect(createAdminServiceClientMock).not.toHaveBeenCalled();
   });
 
-  it("validates email/password length and creates auto-confirmed admin user + allowlist row", async () => {
+  it("validates email/password length, creates auto-confirmed admin user + allowlist row, rolls back on upsert failure, and re-enables orphan Auth accounts", async () => {
     const bad = await createAdminAccountAction({
       email: "not-an-email",
       password: "123",
@@ -160,13 +164,14 @@ describe("Zero-SMTP Admin Accounts & Password Actions", () => {
     expect(createAdminServiceClientMock).not.toHaveBeenCalled();
 
     const createUserMock = vi.fn().mockResolvedValue({
-      data: { user: { id: "new-admin-uuid", email: "staff@dcsa.edu.ph" } },
+      data: { user: { id: NEW_ADMIN_ID, email: "staff@dcsa.edu.ph" } },
       error: null,
     });
+    const deleteUserMock = vi.fn().mockResolvedValue({ data: { user: null }, error: null });
     const upsertMock = vi.fn().mockResolvedValue({ error: null });
 
     createAdminServiceClientMock.mockReturnValueOnce({
-      auth: { admin: { createUser: createUserMock } },
+      auth: { admin: { createUser: createUserMock, deleteUser: deleteUserMock } },
       from: (table: string) => {
         expect(table).toBe("admin_users");
         return { upsert: upsertMock };
@@ -187,44 +192,131 @@ describe("Zero-SMTP Admin Accounts & Password Actions", () => {
     });
     expect(upsertMock).toHaveBeenCalledWith(
       {
-        user_id: "new-admin-uuid",
+        user_id: NEW_ADMIN_ID,
         email: "staff@dcsa.edu.ph",
         display_name: "Registrar Staff",
       },
       { onConflict: "user_id" }
     );
+
+    // Upsert failure rolls back Auth user creation so no orphan remains
+    createAdminServiceClientMock.mockReturnValueOnce({
+      auth: {
+        admin: {
+          createUser: vi.fn().mockResolvedValue({
+            data: { user: { id: NEW_ADMIN_ID, email: "rollback@dcsa.edu.ph" } },
+            error: null,
+          }),
+          deleteUser: deleteUserMock,
+        },
+      },
+      from: () => ({
+        upsert: vi.fn().mockResolvedValue({ error: { message: "db write rejected" } }),
+      }),
+    });
+
+    const rolledBack = await createAdminAccountAction({
+      email: "rollback@dcsa.edu.ph",
+      password: "CampusPassword2026!",
+    });
+    expect(rolledBack.ok).toBe(false);
+    expect(deleteUserMock).toHaveBeenCalledWith(NEW_ADMIN_ID);
+
+    // Previously un-allowlisted Auth email can be re-provisioned cleanly
+    const updateByIdMock = vi.fn().mockResolvedValue({ error: null });
+    const repromoteUpsertMock = vi.fn().mockResolvedValue({ error: null });
+    createAdminServiceClientMock.mockReturnValueOnce({
+      auth: {
+        admin: {
+          createUser: vi.fn().mockResolvedValue({
+            data: { user: null },
+            error: { message: "User already registered" },
+          }),
+          listUsers: vi.fn().mockResolvedValue({
+            data: { users: [{ id: OTHER_ADMIN_ID, email: "revoked@dcsa.edu.ph" }] },
+            error: null,
+          }),
+          updateUserById: updateByIdMock,
+        },
+      },
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+          }),
+        }),
+        upsert: repromoteUpsertMock,
+      }),
+    });
+
+    const reprovisioned = await createAdminAccountAction({
+      email: "revoked@dcsa.edu.ph",
+      password: "ReprovisionPass2026!",
+      displayName: "Returning Staff",
+    });
+    expect(reprovisioned.ok).toBe(true);
+    expect(updateByIdMock).toHaveBeenCalledWith(OTHER_ADMIN_ID, {
+      password: "ReprovisionPass2026!",
+      email_confirm: true,
+    });
+    expect(repromoteUpsertMock).toHaveBeenCalledWith(
+      {
+        user_id: OTHER_ADMIN_ID,
+        email: "revoked@dcsa.edu.ph",
+        display_name: "Returning Staff",
+      },
+      { onConflict: "user_id" }
+    );
   });
 
-  it("blocks self-revocation cleanly while allowing revocation of other admins", async () => {
-    const selfRevoke = await revokeAdminAccessAction("admin-self");
+  it("blocks self-revocation regardless of UUID case/whitespace, validates UUIDs, and deletes both allowlist + Auth user for colleagues", async () => {
+    const selfRevoke = await revokeAdminAccessAction(SELF_ADMIN_ID);
     expect(selfRevoke).toEqual({
       ok: false,
       error: "Cannot remove your own admin access.",
     });
+
+    const selfRevokeUpperWhitespace = await revokeAdminAccessAction(
+      `  ${SELF_ADMIN_ID.toUpperCase()}  `
+    );
+    expect(selfRevokeUpperWhitespace).toEqual({
+      ok: false,
+      error: "Cannot remove your own admin access.",
+    });
+
+    const badUuidRevoke = await revokeAdminAccessAction("not-a-valid-uuid");
+    expect(badUuidRevoke.ok).toBe(false);
     expect(createAdminServiceClientMock).not.toHaveBeenCalled();
 
     const deleteEqMock = vi.fn().mockResolvedValue({ error: null });
+    const deleteUserMock = vi.fn().mockResolvedValue({ data: { user: null }, error: null });
     createAdminServiceClientMock.mockReturnValueOnce({
+      auth: { admin: { deleteUser: deleteUserMock } },
       from: (table: string) => {
         expect(table).toBe("admin_users");
         return { delete: () => ({ eq: deleteEqMock }) };
       },
     });
 
-    const otherRevoke = await revokeAdminAccessAction("other-admin-uuid");
+    const otherRevoke = await revokeAdminAccessAction(OTHER_ADMIN_ID);
     expect(otherRevoke.ok).toBe(true);
-    expect(deleteEqMock).toHaveBeenCalledWith("user_id", "other-admin-uuid");
+    expect(deleteEqMock).toHaveBeenCalledWith("user_id", OTHER_ADMIN_ID);
+    expect(deleteUserMock).toHaveBeenCalledWith(OTHER_ADMIN_ID);
   });
 
-  it("supports resetting another admin password via updateUserById and changing own password via updateUser", async () => {
+  it("validates UUIDs and supports resetting another admin password via updateUserById and changing own password via updateUser", async () => {
+    const badReset = await resetAdminPasswordAction("not-a-uuid", "NewTempPass2026!");
+    expect(badReset.ok).toBe(false);
+    expect(createAdminServiceClientMock).not.toHaveBeenCalled();
+
     const updateByIdMock = vi.fn().mockResolvedValue({ error: null });
     createAdminServiceClientMock.mockReturnValueOnce({
       auth: { admin: { updateUserById: updateByIdMock } },
     });
 
-    const resetRes = await resetAdminPasswordAction("other-admin-uuid", "NewTempPass2026!");
+    const resetRes = await resetAdminPasswordAction(` ${OTHER_ADMIN_ID.toUpperCase()} `, "NewTempPass2026!");
     expect(resetRes.ok).toBe(true);
-    expect(updateByIdMock).toHaveBeenCalledWith("other-admin-uuid", {
+    expect(updateByIdMock).toHaveBeenCalledWith(OTHER_ADMIN_ID, {
       password: "NewTempPass2026!",
     });
 

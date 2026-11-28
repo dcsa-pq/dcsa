@@ -6,6 +6,8 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { getCurrentAdmin } from "@/lib/cms/auth";
 import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboardLayout({
   children,
 }: Readonly<{

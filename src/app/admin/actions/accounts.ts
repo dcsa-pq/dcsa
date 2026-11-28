@@ -12,6 +12,7 @@ const createAccountSchema = z.object({
 });
 
 const passwordSchema = z.string().min(8, "Password must be at least 8 characters.");
+const targetUserIdSchema = z.string().trim().pipe(z.uuid("Invalid target user ID format."));
 
 export interface AccountActionResult {
   ok: boolean;
@@ -44,31 +45,84 @@ export async function createAdminAccountAction(input: unknown): Promise<AccountA
       email_confirm: true,
     });
 
-    if (error || !data?.user) {
-      return {
-        ok: false,
-        error: error?.message ?? "Failed to create Auth account for admin.",
-      };
+    if (!error && data?.user) {
+      const { error: upsertError } = await serviceClient.from("admin_users").upsert(
+        {
+          user_id: data.user.id,
+          email: data.user.email ?? parsed.data.email,
+          display_name: parsed.data.displayName || null,
+        },
+        { onConflict: "user_id" }
+      );
+
+      if (upsertError) {
+        try {
+          await serviceClient.auth.admin.deleteUser?.(data.user.id);
+        } catch {
+          // Best-effort rollback of Auth user when allowlist insert fails.
+        }
+        return {
+          ok: false,
+          error: `Account creation rolled back — failed to allowlist in admin_users: ${upsertError.message}`,
+        };
+      }
+
+      revalidatePath("/admin/accounts");
+      return { ok: true };
     }
 
-    const { error: upsertError } = await serviceClient.from("admin_users").upsert(
-      {
-        user_id: data.user.id,
-        email: data.user.email ?? parsed.data.email,
-        display_name: parsed.data.displayName || null,
-      },
-      { onConflict: "user_id" }
-    );
+    if (error && /already.*(registered|exists)/i.test(error.message)) {
+      const { data: listed } = await serviceClient.auth.admin.listUsers({
+        page: 1,
+        perPage: 1000,
+      });
+      const existingAuthUser = listed?.users?.find(
+        (user) => user.email?.toLowerCase() === parsed.data.email.toLowerCase()
+      );
 
-    if (upsertError) {
-      return {
-        ok: false,
-        error: `Account created, but failed to allowlist in admin_users: ${upsertError.message}`,
-      };
+      if (existingAuthUser) {
+        const { data: existingAdmin } = await serviceClient
+          .from("admin_users")
+          .select("user_id")
+          .eq("user_id", existingAuthUser.id)
+          .maybeSingle();
+
+        if (existingAdmin) {
+          return { ok: false, error: "An admin account with this email already exists." };
+        }
+
+        const { error: updateAuthError } = await serviceClient.auth.admin.updateUserById(
+          existingAuthUser.id,
+          { password: parsed.data.password, email_confirm: true }
+        );
+        if (updateAuthError) {
+          return { ok: false, error: `Failed to restore Auth account: ${updateAuthError.message}` };
+        }
+
+        const { error: repromoteError } = await serviceClient.from("admin_users").upsert(
+          {
+            user_id: existingAuthUser.id,
+            email: existingAuthUser.email ?? parsed.data.email,
+            display_name: parsed.data.displayName || null,
+          },
+          { onConflict: "user_id" }
+        );
+        if (repromoteError) {
+          return {
+            ok: false,
+            error: `Updated Auth password, but failed to allowlist in admin_users: ${repromoteError.message}`,
+          };
+        }
+
+        revalidatePath("/admin/accounts");
+        return { ok: true };
+      }
     }
 
-    revalidatePath("/admin/accounts");
-    return { ok: true };
+    return {
+      ok: false,
+      error: error?.message ?? "Failed to create Auth account for admin.",
+    };
   } catch (err) {
     return {
       ok: false,
@@ -90,6 +144,14 @@ export async function resetAdminPasswordAction(
     };
   }
 
+  const parsedTarget = targetUserIdSchema.safeParse(targetUserId);
+  if (!parsedTarget.success) {
+    return {
+      ok: false,
+      error: parsedTarget.error.issues[0]?.message ?? "Valid target user ID is required.",
+    };
+  }
+
   const parsedPass = passwordSchema.safeParse(newPassword);
   if (!parsedPass.success) {
     return {
@@ -98,13 +160,10 @@ export async function resetAdminPasswordAction(
     };
   }
 
-  if (!targetUserId.trim()) {
-    return { ok: false, error: "Target user ID is required." };
-  }
-
   try {
+    const normalizedTargetId = parsedTarget.data.toLowerCase();
     const serviceClient = createAdminServiceClient();
-    const { error } = await serviceClient.auth.admin.updateUserById(targetUserId, {
+    const { error } = await serviceClient.auth.admin.updateUserById(normalizedTargetId, {
       password: parsedPass.data,
     });
 
@@ -165,7 +224,16 @@ export async function revokeAdminAccessAction(
     };
   }
 
-  if (caller.userId === targetUserId) {
+  const parsedTarget = targetUserIdSchema.safeParse(targetUserId);
+  if (!parsedTarget.success) {
+    return {
+      ok: false,
+      error: parsedTarget.error.issues[0]?.message ?? "Valid target user ID is required.",
+    };
+  }
+
+  const normalizedTargetId = parsedTarget.data.toLowerCase();
+  if (caller.userId.toLowerCase() === normalizedTargetId) {
     return { ok: false, error: "Cannot remove your own admin access." };
   }
 
@@ -174,10 +242,22 @@ export async function revokeAdminAccessAction(
     const { error } = await serviceClient
       .from("admin_users")
       .delete()
-      .eq("user_id", targetUserId);
+      .eq("user_id", normalizedTargetId);
 
     if (error) {
       return { ok: false, error: `Failed to revoke admin access: ${error.message}` };
+    }
+
+    if (serviceClient.auth?.admin?.deleteUser) {
+      const { error: deleteAuthError } = await serviceClient.auth.admin.deleteUser(
+        normalizedTargetId
+      );
+      if (deleteAuthError && !/not found/i.test(deleteAuthError.message)) {
+        return {
+          ok: false,
+          error: `Allowlist revoked, but failed to delete Auth account: ${deleteAuthError.message}`,
+        };
+      }
     }
 
     revalidatePath("/admin/accounts");

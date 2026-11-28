@@ -43,7 +43,7 @@ export async function getCurrentAdmin(): Promise<VerifiedAdmin | null> {
       return null;
     }
 
-    if (typeof adminRow.user_id === "string" && adminRow.user_id !== user.id) {
+    if (adminRow.user_id !== user.id) {
       return null;
     }
 

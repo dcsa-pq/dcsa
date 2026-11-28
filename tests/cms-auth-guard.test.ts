@@ -265,6 +265,32 @@ describe("CMS admin allowlist auth guards (getCurrentAdmin & requireVerifiedAdmi
     await expect(getCurrentAdmin()).resolves.toEqual(expected);
     await expect(requireVerifiedAdmin()).resolves.toEqual(expected);
   });
+
+  it("fails closed when adminRow.user_id is null, missing, or mismatched", async () => {
+    for (const badRow of [
+      { user_id: null, email: "principal@dcsa.edu.ph", display_name: null },
+      { email: "principal@dcsa.edu.ph", display_name: null },
+      { user_id: "different-uid", email: "principal@dcsa.edu.ph", display_name: null },
+    ]) {
+      createServerClientMock.mockReturnValueOnce({
+        auth: {
+          getUser: vi.fn().mockResolvedValue({
+            data: { user: { id: "admin-uid-1", email: "principal@dcsa.edu.ph" } },
+            error: null,
+          }),
+        },
+        from: vi.fn().mockReturnValue({
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({ data: badRow, error: null }),
+            }),
+          }),
+        }),
+      });
+
+      await expect(getCurrentAdmin()).resolves.toBeNull();
+    }
+  });
 });
 
 describe("Uncached admin queries (admin-queries.ts)", () => {
