@@ -12,7 +12,7 @@ export interface NewsArticle {
   summary: string;
   image: string;
   imageAlt: string;
-  /** Marked true for initial sample copy ready to be replaced with live school announcements. */
+  sourceUrl?: string;
   isSample: boolean;
   paragraphs: string[];
 }
@@ -26,70 +26,77 @@ export const NEWS_CATEGORIES: Array<"All" | NewsCategory> = [
 ];
 
 /**
- * Editable Parañaque campus announcements and feature stories.
- * Replace entries marked `isSample: true` with verified school updates as needed.
+ * Verified Parañaque campus announcements and recent events sourced from
+ * https://www.facebook.com/CollegeofStAdelineParanaque
  */
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
-    slug: "paranaque-campus-walk-in-enrollment-guide",
-    title: "Walk-In Admissions Desk Open for K–10, Senior High, and 4-Year BSIT",
+    slug: "bonifacio-day-advisory-november-30-2026",
+    title: "No Classes and Office Work on November 30, 2026 (Bonifacio Day)",
     category: "Campus Notices",
-    publishedLabel: "Campus Advisory",
+    publishedLabel: "November 27, 2026",
     summary:
-      "Families and incoming college freshmen can visit 8167 – Datamex Compound along Dr. A. Santos Ave. with verified requirements ready.",
+      "Campus classes and office operations at DCSA Parañaque are suspended on Monday, November 30, 2026, and resume Tuesday, December 1, 2026.",
     image: "/images/news-enrollment.jpg",
-    imageAlt: "Registrar staff assisting incoming students and parents at the campus admissions desk",
-    isSample: true,
+    imageAlt: "Datamex College of Saint Adeline – Parañaque campus admissions and administrative office",
+    sourceUrl:
+      "https://www.facebook.com/CollegeofStAdelineParanaque/posts/pfbid029xquCPGonu6NHydpKGxLqCtWy99CH64WnE1zPp5RjQCBxRgF3WiEnQzJnSPDcgdfl",
+    isSample: false,
     paragraphs: [
-      "Datamex College of Saint Adeline – Parañaque welcomes parents, incoming Senior High School learners, and college IT applicants for walk-in credential review and enrollment guidance at our Sucat Road campus.",
-      "To help families prepare before visiting 8167 – Datamex Compound, our website now lists complete documentary requirements across Basic Education (Kinder to Grade 10), Senior High School (ABM, HUMSS, GAS, ICT, and HE), and our 4-year Bachelor of Science in Information Technology degree.",
-      "Applicants with pending credentials or questions about class schedules are encouraged to message our Official Facebook Page before visiting.",
+      "Please be advised that there will be no classes and office work at Datamex College of Saint Adeline – Parañaque on Monday, November 30, 2026, in observance of Bonifacio Day (Regular Holiday).",
+      "On this day, the campus community honors the birth and legacy of Andres Bonifacio, whose courage and dedication to the nation continue to inspire Filipino learners.",
+      "Regular classes across Basic Education, Senior High School, and BSIT, as well as campus office operations, will resume on Tuesday, December 1, 2026.",
     ],
   },
   {
-    slug: "bsit-capstone-and-systems-showcase",
-    title: "4-Year BSIT Students Spotlight Practical Web, Database, and Network Projects",
-    category: "BSIT",
-    publishedLabel: "College Feature",
-    summary:
-      "Senior BSIT cohorts demonstrate full-stack campus and local business solutions built during their capstone and laboratory coursework.",
-    image: "/images/news-capstone.jpg",
-    imageAlt: "BSIT college students presenting a software system on a large monitor to faculty",
-    isSample: true,
-    paragraphs: [
-      "As the flagship undergraduate program of Datamex College of Saint Adeline – Parañaque, the 4-year Bachelor of Science in Information Technology places steady emphasis on hands-on software engineering, database reliability, and system administration.",
-      "Throughout Years 3 and 4, student teams move beyond isolated coding exercises to architect end-to-end applications—spanning inventory tools, community portals, and network security setups—reviewed directly by faculty panels.",
-      "Prospective college students interested in seeing how our computer laboratories support four years of guided technical growth can explore the full BSIT roadmap on our Academics page.",
-    ],
-  },
-  {
-    slug: "senior-high-five-strands-readiness",
-    title: "Senior High School Highlights Five Pathways: ICT, ABM, HUMSS, GAS, and HE",
+    slug: "tech-for-tomorrow-senior-high-ai-digital-skills",
+    title: "Tech For Tomorrow: Senior High Learners Explore AI and Digital Skills",
     category: "Senior High",
-    publishedLabel: "Senior High",
+    publishedLabel: "October 26, 2026",
     summary:
-      "Academic and TVL students collaborate across classroom research, business planning, coding labs, and practical kitchen workshops.",
+      "Grade 11 and Grade 12 Senior High School students joined interactive sessions on AI technology, modern digital tools, and live Q&A.",
     image: "/images/news-shs.jpg",
-    imageAlt: "Senior High School students collaborating in a bright daytime classroom",
-    isSample: true,
+    imageAlt: "Datamex Senior High School students engaged in a digital skills classroom seminar",
+    sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
+    isSample: false,
     paragraphs: [
-      "Grades 11 and 12 mark a decisive bridge between Junior High foundations and college or career readiness. At DCSA Parañaque, learners choose from five focused strands: ABM, HUMSS, and GAS under the Academic Track, alongside ICT and Home Economics (HE) under the TVL Track.",
-      "Small seminar discussions, applied lab sessions, and attentive faculty mentoring allow students to explore real strengths—whether preparing for our 4-year BSIT program or pursuing business, humanities, and hospitality tracks.",
+      "Datamex College of Saint Adeline – Parañaque welcomed Grade 11 and Grade 12 learners to \"Tech For Tomorrow: Empowering the Next Generation Through Innovation, AI, and Digital Skills.\"",
+      "Organized alongside the Tech For Tomorrow DCSA BSIT Seminar team, the event featured practical discussions on artificial intelligence, workplace digital literacy, interactive Q&A exchanges, and student participation prizes.",
+      "Faculty and administrators commended Senior High School participants for their enthusiasm in building practical skills for college and emerging tech careers.",
     ],
   },
   {
-    slug: "basic-education-reading-and-science-discovery",
-    title: "Building Early Curiosity Across Kinder to Grade 10 Basic Education",
+    slug: "basic-education-safety-drill-with-pnp-paranaque",
+    title: "Basic Education Conducts Campus Safety Drill with PNP Parañaque",
     category: "Basic Education",
-    publishedLabel: "Basic Education",
+    publishedLabel: "October 19, 2026",
     summary:
-      "Hands-on science inquiry, guided reading corners, and steady math mentorship anchor our K–10 classrooms in San Dionisio.",
+      "In partnership with the PNP – Parañaque City Police Station, students, teachers, and staff practiced emergency response and campus safety protocols.",
     image: "/images/news-basiced.jpg",
-    imageAlt: "Elementary and junior high learners exploring plants and illustrated science books with a teacher",
-    isSample: true,
+    imageAlt: "Basic Education learners and faculty participating in guided campus instruction",
+    sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
+    isSample: false,
     paragraphs: [
-      "Living out our commitment that every student matters begins in Kindergarten and continues steadily through Elementary and Junior High School.",
-      "Across Grades 1 through 10, teachers combine foundational literacy and mathematics with interactive group work so younger learners enter Senior High School confident in both expression and problem-solving.",
+      "To maintain a secure and prepared campus for every learner, the Basic Education Department of Datamex College of Saint Adeline – Parañaque conducted an Active Attack / Emergency Preparedness Drill in active partnership with the Philippine National Police (PNP) – Parañaque City Police Station.",
+      "Primary, Junior High School, and Senior High School students, together with teachers and campus personnel, walked through rapid emergency response protocols and situational awareness procedures.",
+      "The school extends its sincere gratitude to the officers of the PNP Parañaque City Police Station for guiding students and staff in strengthening campus readiness.",
+    ],
+  },
+  {
+    slug: "bsit-shs-basic-life-support-paranaque-drrmo",
+    title: "1st-Year BSIT & Grade 11 Students Train in Basic Life Support with Parañaque DRRMO",
+    category: "BSIT",
+    publishedLabel: "October 15, 2026",
+    summary:
+      "DCSA NSTP-CWTS and the Parañaque City DRRMO led hands-on CPR, first aid, and typhoon preparedness seminars for college and SHS students.",
+    image: "/images/news-capstone.jpg",
+    imageAlt: "College BSIT students and mentors collaborating during a campus training seminar",
+    sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
+    isSample: false,
+    paragraphs: [
+      "Through the Datamex NSTP-CWTS Department and the Parañaque City Disaster Risk Reduction and Management Office (DRRMO), 1st-Year BS Information Technology (BSIT) and Grade 11 Senior High School students completed two days of Basic Life Support and First Aid Orientation alongside the Ready and Resilient: Typhoon & Flood Awareness Seminar.",
+      "Participants practiced hands-on CPR techniques, immediate emergency first aid steps, and community flood-preparedness strategies tailored for Metro Manila.",
+      "The initiative reflects DCSA Parañaque's commitment to pairing technical IT and senior high education with real civic readiness and community service.",
     ],
   },
 ];

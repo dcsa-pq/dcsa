@@ -33,9 +33,12 @@ describe("Parañaque campus data invariants", () => {
     expect(serialized).not.toMatch(/TESDA|Hospitality Management|Fairview|Valenzuela|Caloocan/i);
   });
 
-  it("provides unique news slugs and lookup helper", () => {
+  it("provides unique news slugs, real campus stories, and lookup helper", () => {
     const slugs = NEWS_ARTICLES.map((a) => a.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+    expect(NEWS_ARTICLES.every((a) => a.isSample === false)).toBe(true);
+    expect(NEWS_ARTICLES.map((a) => a.title).join(" ")).toMatch(/Bonifacio Day/i);
+    expect(NEWS_ARTICLES.map((a) => a.title).join(" ")).toMatch(/Tech For Tomorrow/i);
     expect(getNewsBySlug(slugs[0])?.title).toBe(NEWS_ARTICLES[0].title);
     expect(getNewsBySlug("does-not-exist")).toBeUndefined();
   });
