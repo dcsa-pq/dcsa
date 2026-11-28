@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { Calendar, Clock, ExternalLink } from "lucide-react";
 import { NewsFilterGrid } from "@/components/NewsFilterGrid";
 import { PageHeader } from "@/components/PageHeader";
-import { CAMPUS_INFO } from "@/data/campus";
-import { CAMPUS_EVENTS } from "@/data/events";
-import { NEWS_ARTICLES, NEWS_CATEGORIES } from "@/data/news";
+import { NEWS_CATEGORIES } from "@/data/news";
+import {
+  getCampusProfile,
+  getPublicEvents,
+  getPublicNews,
+} from "@/lib/cms/queries";
 
 export const metadata: Metadata = {
   title: "News & Events",
@@ -12,7 +15,13 @@ export const metadata: Metadata = {
     "Latest announcements, BSIT and Senior High highlights, and upcoming school calendar events at Datamex College of Saint Adeline – Parañaque.",
 };
 
-export default function NewsEventsPage() {
+export default async function NewsEventsPage() {
+  const [articles, events, campusInfo] = await Promise.all([
+    getPublicNews(),
+    getPublicEvents(),
+    getCampusProfile(),
+  ]);
+
   return (
     <div>
       <PageHeader
@@ -28,7 +37,7 @@ export default function NewsEventsPage() {
           <h2 className="mb-6 text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
             Campus News &amp; Advisories
           </h2>
-          <NewsFilterGrid articles={NEWS_ARTICLES} categories={NEWS_CATEGORIES} />
+          <NewsFilterGrid articles={articles} categories={NEWS_CATEGORIES} />
         </div>
       </section>
 
@@ -48,7 +57,7 @@ export default function NewsEventsPage() {
               </h2>
             </div>
             <a
-              href={CAMPUS_INFO.facebookUrl}
+              href={campusInfo.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
@@ -59,7 +68,7 @@ export default function NewsEventsPage() {
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {CAMPUS_EVENTS.map((evt) => (
+            {events.map((evt) => (
               <article
                 key={evt.id}
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6 text-center"

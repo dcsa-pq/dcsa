@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import HomePage from "@/app/page";
+import HomePage from "@/app/(public)/page";
 
 describe("Flagship Homepage", () => {
-  it("renders hero motto, 3-button maroon action strip, 3 academic pathways, and 4-year BSIT spotlight", () => {
-    render(<HomePage />);
+  it("renders hero motto, 3-button maroon action strip, 3 academic pathways, and 4-year BSIT spotlight", async () => {
+    render(await HomePage());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /Every Student Matters/i
     );
@@ -31,8 +31,8 @@ describe("Flagship Homepage", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("renders Latest Campus News linking to detail routes, Distinctly Datamex split, and Upcoming Events", () => {
-    render(<HomePage />);
+  it("renders Latest Campus News linking to detail routes, Distinctly Datamex split, and Upcoming Events", async () => {
+    render(await HomePage());
     expect(
       screen.getByRole("heading", { name: /Latest Campus News/i })
     ).toBeInTheDocument();

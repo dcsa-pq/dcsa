@@ -3,10 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { NEWS_ARTICLES, getNewsBySlug } from "@/data/news";
+import { getPublicNews, getPublicNewsBySlug } from "@/lib/cms/queries";
 
-export function generateStaticParams() {
-  return NEWS_ARTICLES.map((article) => ({
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const articles = await getPublicNews();
+  return articles.map((article) => ({
     slug: article.slug,
   }));
 }
@@ -17,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const article = await getPublicNewsBySlug(slug);
   if (!article) {
     return { title: "Announcement Not Found" };
   }
@@ -33,13 +36,16 @@ export default async function NewsArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const [article, allNews] = await Promise.all([
+    getPublicNewsBySlug(slug),
+    getPublicNews(),
+  ]);
 
   if (!article) {
     notFound();
   }
 
-  const related = NEWS_ARTICLES.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const related = allNews.filter((item) => item.slug !== article.slug).slice(0, 3);
 
   return (
     <div>

@@ -2,13 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import {
-  BASIC_ED_LEVELS,
-  BSIT_PROGRAM,
-  SHS_STRANDS,
-  SHS_TRACKS,
-  SOON_TO_OFFER_COLLEGE,
-} from "@/data/academics";
+import { getAcademicsConfig } from "@/lib/cms/queries";
 
 export const metadata: Metadata = {
   title: "Academics",
@@ -16,7 +10,10 @@ export const metadata: Metadata = {
     "Explore academic programs at Datamex College of Saint Adeline – Parañaque: Basic Education (K–10), Senior High School (Academic & TechPro Strands aligned with ABM, HUMSS, GAS, ICT, and HE), and 4-Year BS Information Technology.",
 };
 
-export default function AcademicsPage() {
+export default async function AcademicsPage() {
+  const { basicEdLevels, shsTracks, shsStrands, bsitProgram, soonToOfferCollege } =
+    await getAcademicsConfig();
+
   return (
     <div>
       <PageHeader
@@ -72,7 +69,7 @@ export default function AcademicsPage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {BASIC_ED_LEVELS.map((level) => (
+            {basicEdLevels.map((level) => (
               <article
                 key={level.id}
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
@@ -106,7 +103,7 @@ export default function AcademicsPage() {
         </div>
       </section>
 
-      {/* Section 2: Senior High School (5 Strands) */}
+      {/* Section 2: Senior High School */}
       <section
         id="senior-high"
         className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20"
@@ -125,8 +122,8 @@ export default function AcademicsPage() {
           </div>
 
           <div className="mt-10 space-y-12">
-            {SHS_TRACKS.map((track) => {
-              const strandsInTrack = SHS_STRANDS.filter((s) => s.track === track);
+            {shsTracks.map((track) => {
+              const strandsInTrack = shsStrands.filter((s) => s.track === track);
               const isTechPro = track === "TechPro Strand";
               return (
                 <div key={track}>
@@ -188,13 +185,13 @@ export default function AcademicsPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-                College Department • {BSIT_PROGRAM.durationYears}-Year Degree Program
+                College Department • {bsitProgram.durationYears}-Year Degree Program
               </p>
               <h2 className="mt-2 font-serif text-[32px] font-semibold leading-[1.15] text-text-primary lg:text-[40px]">
-                {BSIT_PROGRAM.title}
+                {bsitProgram.title}
               </h2>
               <p className="mt-4 text-[17px] leading-[1.7] text-text-primary">
-                {BSIT_PROGRAM.overview}
+                {bsitProgram.overview}
               </p>
 
               <div className="mt-6 border border-border-hairline bg-surface-stone p-5">
@@ -202,7 +199,7 @@ export default function AcademicsPage() {
                   Core Technical Focus Areas
                 </h3>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {BSIT_PROGRAM.coreCompetencies.map((item) => (
+                  {bsitProgram.coreCompetencies.map((item) => (
                     <li
                       key={item}
                       className="flex items-start gap-2 text-[15px] text-text-primary"
@@ -229,7 +226,7 @@ export default function AcademicsPage() {
                   Graduate Pathways
                 </p>
                 <ul className="mt-2 space-y-1.5 text-[15px] text-text-secondary">
-                  {BSIT_PROGRAM.careers.map((career) => (
+                  {bsitProgram.careers.map((career) => (
                     <li key={career} className="flex items-center gap-2">
                       <Check
                         className="h-4 w-4 shrink-0 text-brand-blue"
@@ -249,7 +246,7 @@ export default function AcademicsPage() {
               4-Year Study Progression
             </h3>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {BSIT_PROGRAM.years.map((stage) => (
+              {bsitProgram.years.map((stage) => (
                 <article
                   key={stage.year}
                   className="border border-border-hairline bg-surface-stone p-6"
@@ -269,36 +266,38 @@ export default function AcademicsPage() {
           </div>
 
           {/* Soon to Offer College Programs */}
-          <div id="soon-to-offer" className="mt-14 border border-border-hairline bg-surface-stone p-7 lg:p-8">
-            <div className="flex flex-col justify-between gap-2 border-b border-border-hairline pb-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-                  Upcoming Programs • Not Yet Open for Enrollment
-                </p>
-                <h3 className="mt-1 font-serif text-[24px] font-semibold text-text-primary">
-                  Soon to Offer
-                </h3>
-              </div>
-              <p className="text-[14px] text-text-secondary">
-                BSIT remains our sole active college degree while upcoming courses are prepared.
-              </p>
-            </div>
-            <div className="mt-5 grid gap-4 sm:grid-cols-3">
-              {SOON_TO_OFFER_COLLEGE.map((program) => (
-                <div
-                  key={program}
-                  className="border border-border-hairline bg-surface-white p-5"
-                >
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-muted">
-                    Planned Course
+          {soonToOfferCollege.length > 0 && (
+            <div id="soon-to-offer" className="mt-14 border border-border-hairline bg-surface-stone p-7 lg:p-8">
+              <div className="flex flex-col justify-between gap-2 border-b border-border-hairline pb-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                    Upcoming Programs • Not Yet Open for Enrollment
                   </p>
-                  <p className="mt-1.5 font-serif text-[20px] font-semibold text-text-primary">
-                    {program}
-                  </p>
+                  <h3 className="mt-1 font-serif text-[24px] font-semibold text-text-primary">
+                    Soon to Offer
+                  </h3>
                 </div>
-              ))}
+                <p className="text-[14px] text-text-secondary">
+                  BSIT remains our sole active college degree while upcoming courses are prepared.
+                </p>
+              </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                {soonToOfferCollege.map((program) => (
+                  <div
+                    key={program}
+                    className="border border-border-hairline bg-surface-white p-5"
+                  >
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-muted">
+                      Planned Course
+                    </p>
+                    <p className="mt-1.5 font-serif text-[20px] font-semibold text-text-primary">
+                      {program}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Admissions CTA */}
           <div className="mt-14 flex flex-col justify-between gap-6 bg-brand-maroon p-8 text-text-inverse lg:flex-row lg:items-center">

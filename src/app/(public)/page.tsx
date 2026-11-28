@@ -1,20 +1,44 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AdmissionPerksGrid } from "@/components/AdmissionPerksGrid";
-import { ACADEMIC_PATHWAYS, BSIT_PROGRAM } from "@/data/academics";
-import { ENROLLMENT_STEPS } from "@/data/admissions";
-import { CAMPUS_INFO } from "@/data/campus";
-import { CAMPUS_EVENTS } from "@/data/events";
-import { NEWS_ARTICLES } from "@/data/news";
+import {
+  getAcademicsConfig,
+  getAdmissionsConfig,
+  getCampusLifeConfig,
+  getCampusProfile,
+  getPublicEvents,
+  getPublicNews,
+} from "@/lib/cms/queries";
 
-export default function HomePage() {
+function getStripColsClass(count: number): string {
+  if (count <= 2) return "sm:grid-cols-2";
+  if (count === 3) return "sm:grid-cols-2 lg:grid-cols-3";
+  if (count === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+  return "sm:grid-cols-2 lg:grid-cols-5";
+}
+
+export default async function HomePage() {
+  const [campusInfo, admissionsConfig, academicsConfig, campusLifeConfig, newsArticles, campusEvents] =
+    await Promise.all([
+      getCampusProfile(),
+      getAdmissionsConfig(),
+      getAcademicsConfig(),
+      getCampusLifeConfig(),
+      getPublicNews(),
+      getPublicEvents(),
+    ]);
+
+  const { pathways, bsitProgram } = academicsConfig;
+  const { enrollmentSteps, perks2026 } = admissionsConfig;
+  const { campusLifeStrip } = campusLifeConfig;
+
   return (
     <div>
       {/* 1. Full-Bleed Campus Hero */}
       <section className="relative flex min-h-[460px] w-full items-end bg-[#131D20] lg:min-h-[560px]">
         <img
-          src="/images/hero-campus.jpg"
-          alt="Students walking across the sunlit courtyard of Datamex College of Saint Adeline – Parañaque"
+          src={campusInfo.heroImageUrl}
+          alt={campusInfo.heroImageAlt}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -23,13 +47,13 @@ export default function HomePage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-[1328px] px-4 py-12 lg:px-8 lg:py-16">
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-inverse-muted">
-            {CAMPUS_INFO.name} • {CAMPUS_INFO.institutionType}
+            {campusInfo.name} • {campusInfo.institutionType}
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-text-inverse sm:text-[44px] lg:text-[54px]">
-            {CAMPUS_INFO.motto}. From First Steps to IT Careers.
+            {campusInfo.heroTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-[17px] leading-[1.6] text-text-inverse-muted">
-            Serving Parañaque families along Dr. A. Santos Ave., Sucat with Kinder to Grade 10 Basic Education, Senior High School Academic and TechPro strands, and our 4-year BS Information Technology degree.
+            {campusInfo.heroSubtitle}
           </p>
         </div>
       </section>
@@ -74,7 +98,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {ACADEMIC_PATHWAYS.map((pathway) => (
+            {pathways.map((pathway) => (
               <article
                 key={pathway.id}
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
@@ -125,13 +149,13 @@ export default function HomePage() {
               Flagship 4-Year College Degree • Parañaque Branch
             </p>
             <h2 className="mt-3 font-serif text-[32px] font-semibold leading-[1.15] text-text-inverse lg:text-[42px]">
-              {BSIT_PROGRAM.title}
+              {bsitProgram.title}
             </h2>
             <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-text-inverse-muted">
-              {BSIT_PROGRAM.overview}
+              {bsitProgram.overview}
             </p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-              {BSIT_PROGRAM.coreCompetencies.map((comp) => (
+              {bsitProgram.coreCompetencies.map((comp) => (
                 <li
                   key={comp}
                   className="flex items-start gap-2 text-[15px] text-text-inverse"
@@ -173,7 +197,7 @@ export default function HomePage() {
           </h2>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {NEWS_ARTICLES.slice(0, 4).map((article) => (
+            {newsArticles.slice(0, 4).map((article) => (
               <article key={article.slug} className="group flex flex-col bg-brand-blue">
                 <Link
                   href={`/news-events/${article.slug}`}
@@ -222,7 +246,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Distinctly Datamex Parañaque + 5-Column Campus Life Strip */}
+      {/* 6. Distinctly Datamex Parañaque + Campus Life Strip */}
       <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -231,7 +255,7 @@ export default function HomePage() {
                 Distinctly Datamex Parañaque
               </h2>
               <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-text-primary">
-                {CAMPUS_INFO.storyParagraphs.map((para) => (
+                {campusInfo.storyParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
@@ -255,24 +279,24 @@ export default function HomePage() {
                 />
                 <div>
                   <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                    {CAMPUS_INFO.institutionType} • Est. {CAMPUS_INFO.establishedYear}
+                    {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
                   </p>
                   <p className="mt-1 font-serif text-[22px] font-semibold text-text-primary">
-                    {CAMPUS_INFO.name}
+                    {campusInfo.name}
                   </p>
                   <p className="mt-2 flex items-start gap-2 text-[14px] text-text-secondary">
                     <MapPin
                       className="mt-0.5 h-4 w-4 shrink-0 text-brand-maroon"
                       aria-hidden="true"
                     />
-                    <span>{CAMPUS_INFO.address}</span>
+                    <span>{campusInfo.address}</span>
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* 5-Column Portrait Strip */}
+          {/* Portrait Strip */}
           <div className="mt-14">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
               <h3 className="text-[15px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
@@ -287,8 +311,8 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {CAMPUS_INFO.campusLifeStrip.map((frame) => (
+            <div className={`grid gap-4 ${getStripColsClass(campusLifeStrip.length)}`}>
+              {campusLifeStrip.map((frame) => (
                 <Link
                   key={frame.id}
                   href="/campus-life"
@@ -319,12 +343,11 @@ export default function HomePage() {
       {/* 7. Walk-In Enrollment Guide + Upcoming Events */}
       <section className="bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-          {/* 3-Step Walk-In Enrollment Overview */}
           <div className="border border-border-hairline bg-surface-stone p-7 lg:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                  2026 Open for Admission • Walk-In Campus Enrollment
+                  {perks2026.headline} • Walk-In Campus Enrollment
                 </p>
                 <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[32px]">
                   How to Enroll at DCSA Parañaque
@@ -340,7 +363,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {ENROLLMENT_STEPS.map((item) => (
+              {enrollmentSteps.map((item) => (
                 <div key={item.step} className="border border-border-hairline bg-surface-white p-5">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {item.step}
@@ -368,7 +391,7 @@ export default function HomePage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <AdmissionPerksGrid />
+              <AdmissionPerksGrid perks={perks2026} />
             </div>
           </div>
 
@@ -379,7 +402,7 @@ export default function HomePage() {
             </h2>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {CAMPUS_EVENTS.slice(0, 4).map((evt) => (
+              {campusEvents.slice(0, 4).map((evt) => (
                 <article
                   key={evt.id}
                   className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6 text-center"

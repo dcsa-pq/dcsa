@@ -6,6 +6,16 @@ import { usePathname } from "next/navigation";
 import { ExternalLink, MapPin, Menu, Search, X } from "lucide-react";
 import { CAMPUS_INFO } from "@/data/campus";
 import { SearchDrawer } from "@/components/SearchDrawer";
+import type { CampusProfilePayload } from "@/lib/cms/schemas";
+import type { SearchResult } from "@/lib/search";
+
+interface SiteHeaderProps {
+  campusInfo?: Pick<CampusProfilePayload, "shortName" | "facebookUrl">;
+  searchData?: {
+    quickLinks: SearchResult[];
+    entries: SearchResult[];
+  };
+}
 
 const LEFT_NAV = [
   { label: "About", href: "/about" },
@@ -21,7 +31,7 @@ const RIGHT_NAV = [
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function SiteHeader() {
+export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderProps = {}) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -131,7 +141,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-4 lg:gap-5">
             <a
-              href={CAMPUS_INFO.facebookUrl}
+              href={campusInfo.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden items-center gap-1 hover:underline sm:inline-flex"
@@ -312,7 +322,7 @@ export function SiteHeader() {
                 Visit Sucat Campus
               </Link>
               <a
-                href={CAMPUS_INFO.facebookUrl}
+                href={campusInfo.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 border border-border-hairline px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-primary"
@@ -330,6 +340,8 @@ export function SiteHeader() {
         isOpen={searchOpen}
         onClose={closeSearch}
         triggerRef={searchButtonRef}
+        quickLinks={searchData?.quickLinks}
+        searchEntries={searchData?.entries}
       />
     </header>
   );

@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Wifi, Wind } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { UniformGuideSection } from "@/components/UniformGuideSection";
-import { ADMISSION_PERKS_2026 } from "@/data/admissions";
-import { CAMPUS_INFO } from "@/data/campus";
+import { getAdmissionsConfig, getCampusLifeConfig } from "@/lib/cms/queries";
 
 export const metadata: Metadata = {
   title: "Campus Life",
@@ -12,7 +11,22 @@ export const metadata: Metadata = {
     "Explore classrooms, IT labs, practical training rooms, and student community life at Datamex College of Saint Adeline – Parañaque.",
 };
 
-export default function CampusLifePage() {
+function getStripColsClass(count: number): string {
+  if (count <= 2) return "sm:grid-cols-2";
+  if (count === 3) return "sm:grid-cols-2 lg:grid-cols-3";
+  if (count === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+  return "sm:grid-cols-2 lg:grid-cols-5";
+}
+
+export default async function CampusLifePage() {
+  const [campusLifeConfig, admissionsConfig] = await Promise.all([
+    getCampusLifeConfig(),
+    getAdmissionsConfig(),
+  ]);
+
+  const { facilities, campusLifeStrip, uniformGuide } = campusLifeConfig;
+  const amenities = admissionsConfig.perks2026.amenities;
+
   return (
     <div>
       <PageHeader
@@ -38,7 +52,7 @@ export default function CampusLifePage() {
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {CAMPUS_INFO.facilities.map((facility) => (
+            {facilities.map((facility) => (
               <article
                 key={facility.title}
                 className="flex flex-col border border-border-hairline bg-surface-white"
@@ -73,14 +87,18 @@ export default function CampusLifePage() {
                 </h3>
               </div>
               <div className="flex flex-wrap gap-6 text-[15px] font-semibold text-text-primary">
-                <span className="inline-flex items-center gap-2">
-                  <Wind className="h-4 w-4 text-brand-blue" aria-hidden="true" />
-                  {ADMISSION_PERKS_2026.amenities[0]}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Wifi className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
-                  {ADMISSION_PERKS_2026.amenities[1]}
-                </span>
+                {amenities[0] && (
+                  <span className="inline-flex items-center gap-2">
+                    <Wind className="h-4 w-4 text-brand-blue" aria-hidden="true" />
+                    {amenities[0]}
+                  </span>
+                )}
+                {amenities[1] && (
+                  <span className="inline-flex items-center gap-2">
+                    <Wifi className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
+                    {amenities[1]}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -99,8 +117,8 @@ export default function CampusLifePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {CAMPUS_INFO.campusLifeStrip.map((item) => (
+          <div className={`mt-10 grid gap-5 ${getStripColsClass(campusLifeStrip.length)}`}>
+            {campusLifeStrip.map((item) => (
               <figure
                 key={item.id}
                 className="border border-border-hairline bg-surface-white"
@@ -129,25 +147,26 @@ export default function CampusLifePage() {
               href="/academics"
               className="inline-flex items-center gap-2 border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
             >
-              Explore Academic Programs
+              Explore Programs
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/about#visit"
-              className="border border-brand-blue bg-surface-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
+              className="border border-brand-blue px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
             >
-              Schedule a Campus Visit
+              Visit Sucat Campus
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Official Senior High & College Uniform Guide */}
+      {/* Official Uniform Guide */}
       <UniformGuideSection
         id="uniform-guide"
         surface="white"
         actionHref="/admissions"
-        actionLabel="View Admissions Guide"
+        actionLabel="See Walk-In Enrollment Guide"
+        uniformGuide={uniformGuide}
       />
     </div>
   );

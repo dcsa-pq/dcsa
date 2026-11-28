@@ -87,5 +87,71 @@ describe("SiteFooter", () => {
     );
     expect(screen.queryByText(/\bnull\b/i)).not.toBeInTheDocument();
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(screen.getByRole("link", { name: /Staff Admin/i })).toHaveAttribute("href", "/admin");
+  });
+
+  it("renders dynamic CMS campus overrides across SiteHeader, SearchDrawer, and SiteFooter", () => {
+    render(
+      <>
+        <SiteHeader
+          campusInfo={{
+            shortName: "DCSA Sucat",
+            facebookUrl: "https://www.facebook.com/CustomTestPage",
+          }}
+          searchData={{
+            quickLinks: [
+              {
+                id: "custom-quick",
+                title: "Custom Scholarship Entry",
+                category: "Scholarships",
+                summary: "Custom summary from CMS",
+                href: "/admissions",
+                keywords: "custom scholarship",
+              },
+            ],
+            entries: [
+              {
+                id: "custom-entry",
+                title: "Custom Dynamic Announcement",
+                category: "News",
+                summary: "Live from CMS",
+                href: "/news-events/custom",
+                keywords: "dynamic cms custom",
+              },
+            ],
+          }}
+        />
+        <SiteFooter
+          campusInfo={{
+            name: "DCSA Test Campus",
+            institutionType: "Private Non-Sectarian School",
+            establishedYear: 2010,
+            address: "Custom Street, Parañaque",
+            officeHours: {
+              note: "Open",
+              weekdays: "Mon–Fri 9AM",
+              saturday: "Sat 9AM",
+            },
+            phone: "0999-000-1111",
+            email: "registrar@example.com",
+            facebookUrl: "https://www.facebook.com/CustomTestPage",
+            mapsUrl: "https://maps.google.com/?q=Custom",
+            motto: "Updated Motto",
+          }}
+        />
+      </>
+    );
+
+    expect(screen.getByText(/Custom Street, Parañaque/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /0999-000-1111/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /registrar@example\.com/i })).toHaveAttribute(
+      "href",
+      "mailto:registrar@example.com"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Search/i }));
+    expect(screen.getByText(/Custom Scholarship Entry/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "dynamic" } });
+    expect(screen.getByText(/Custom Dynamic Announcement/i)).toBeInTheDocument();
   });
 });

@@ -1,8 +1,25 @@
 import Link from "next/link";
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { CAMPUS_INFO } from "@/data/campus";
+import type { CampusProfilePayload } from "@/lib/cms/schemas";
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  campusInfo?: Pick<
+    CampusProfilePayload,
+    | "name"
+    | "institutionType"
+    | "establishedYear"
+    | "address"
+    | "officeHours"
+    | "phone"
+    | "email"
+    | "facebookUrl"
+    | "mapsUrl"
+    | "motto"
+  >;
+}
+
+export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
   return (
     <footer className="border-t-4 border-brand-blue bg-surface-charcoal text-text-inverse">
       <div className="mx-auto max-w-[1328px] px-4 py-14 lg:px-8">
@@ -17,10 +34,10 @@ export function SiteFooter() {
               />
               <div>
                 <p className="font-serif text-[20px] font-semibold leading-snug text-text-inverse">
-                  {CAMPUS_INFO.name}
+                  {campusInfo.name}
                 </p>
                 <p className="text-[13px] uppercase tracking-[0.08em] text-text-inverse-muted">
-                  {CAMPUS_INFO.institutionType} • Est. {CAMPUS_INFO.establishedYear}
+                  {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
                 </p>
               </div>
             </div>
@@ -28,29 +45,29 @@ export function SiteFooter() {
             <div className="space-y-2 text-[14px] text-text-inverse-muted">
               <p className="flex items-start gap-2">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
-                <span>{CAMPUS_INFO.address}</span>
+                <span>{campusInfo.address}</span>
               </p>
               <p className="flex items-start gap-2">
                 <Clock className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                 <span>
-                  {CAMPUS_INFO.officeHours.weekdays} • {CAMPUS_INFO.officeHours.saturday}
+                  {campusInfo.officeHours.weekdays} • {campusInfo.officeHours.saturday}
                 </span>
               </p>
-              {CAMPUS_INFO.phone && (
+              {campusInfo.phone && (
                 <p className="flex items-center gap-2">
                   <Phone className="h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                   <a
-                    href={`tel:${CAMPUS_INFO.phone.replace(/[^+\d]/g, "")}`}
+                    href={`tel:${campusInfo.phone.replace(/[^+\d]/g, "")}`}
                     className="hover:underline"
                   >
-                    {CAMPUS_INFO.phone}
+                    {campusInfo.phone}
                   </a>
                 </p>
               )}
-              {CAMPUS_INFO.email && (
+              {campusInfo.email && (
                 <p>
-                  <a href={`mailto:${CAMPUS_INFO.email}`} className="hover:underline">
-                    {CAMPUS_INFO.email}
+                  <a href={`mailto:${campusInfo.email}`} className="hover:underline">
+                    {campusInfo.email}
                   </a>
                 </p>
               )}
@@ -58,7 +75,7 @@ export function SiteFooter() {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href={CAMPUS_INFO.facebookUrl}
+                href={campusInfo.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
@@ -67,7 +84,7 @@ export function SiteFooter() {
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
-                href={CAMPUS_INFO.mapsUrl}
+                href={campusInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 border border-white/40 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
@@ -149,9 +166,14 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-[13px] text-text-inverse-muted md:flex-row md:items-center">
           <p className="italic">
-            &ldquo;{CAMPUS_INFO.motto}&rdquo; — Serving Parañaque City learners from Kinder through 4-Year BSIT.
+            &ldquo;{campusInfo.motto}&rdquo; — Serving Parañaque City learners from Kinder through 4-Year BSIT.
           </p>
-          <p>© 2026 {CAMPUS_INFO.name}</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/admin" className="text-text-inverse-muted/80 hover:text-text-inverse hover:underline">
+              Staff Admin
+            </Link>
+            <p>© 2026 {campusInfo.name}</p>
+          </div>
         </div>
       </div>
     </footer>

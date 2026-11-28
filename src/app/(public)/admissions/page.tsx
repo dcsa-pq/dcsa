@@ -6,8 +6,11 @@ import { AdmissionsTabs } from "@/components/AdmissionsTabs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageHeader } from "@/components/PageHeader";
 import { UniformGuideSection } from "@/components/UniformGuideSection";
-import { ADMISSIONS_FAQS, ENROLLMENT_STEPS, REQUIREMENT_GROUPS } from "@/data/admissions";
-import { CAMPUS_INFO } from "@/data/campus";
+import {
+  getAdmissionsConfig,
+  getCampusLifeConfig,
+  getCampusProfile,
+} from "@/lib/cms/queries";
 
 export const metadata: Metadata = {
   title: "Admissions Guide",
@@ -15,13 +18,19 @@ export const metadata: Metadata = {
     "Walk-in enrollment steps, documentary requirements for Kinder–Grade 10, Senior High School, and 4-Year BSIT, and campus hours for DCSA Parañaque.",
 };
 
-export default function AdmissionsPage() {
+export default async function AdmissionsPage() {
+  const [admissionsConfig, campusInfo, campusLifeConfig] = await Promise.all([
+    getAdmissionsConfig(),
+    getCampusProfile(),
+    getCampusLifeConfig(),
+  ]);
+
   return (
     <div>
       <PageHeader
         eyebrow="DCSA Parañaque Admissions"
         title="Walk-In Enrollment & Requirements Guide"
-        description="Prepare your documents before visiting our Parañaque admissions desk at 8167 – Datamex Compound along Dr. A. Santos Ave. (Sucat Road)."
+        description={`Prepare your documents before visiting our Parañaque admissions desk at ${campusInfo.address}.`}
         breadcrumbs={[{ label: "Admissions" }]}
       />
 
@@ -40,17 +49,17 @@ export default function AdmissionsPage() {
             <div className="flex flex-wrap gap-4 text-[14px] text-text-secondary">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
-                {CAMPUS_INFO.address}
+                {campusInfo.address}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
-                {CAMPUS_INFO.officeHours.weekdays}
+                {campusInfo.officeHours.weekdays}
               </span>
             </div>
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {ENROLLMENT_STEPS.map((item) => (
+            {admissionsConfig.enrollmentSteps.map((item) => (
               <article
                 key={item.step}
                 className="border border-border-hairline bg-surface-stone p-6"
@@ -75,7 +84,7 @@ export default function AdmissionsPage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              2026 Open for Admission
+              {admissionsConfig.perks2026.headline}
             </p>
             <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[34px]">
               Tuition Benefits, DepEd Voucher &amp; Referral Perks
@@ -85,7 +94,7 @@ export default function AdmissionsPage() {
             </p>
           </div>
 
-          <AdmissionPerksGrid />
+          <AdmissionPerksGrid perks={admissionsConfig.perks2026} />
         </div>
       </section>
 
@@ -101,7 +110,7 @@ export default function AdmissionsPage() {
             </p>
           </div>
 
-          <AdmissionsTabs groups={REQUIREMENT_GROUPS} />
+          <AdmissionsTabs groups={admissionsConfig.requirementGroups} />
         </div>
       </section>
 
@@ -111,6 +120,7 @@ export default function AdmissionsPage() {
         surface="stone"
         actionHref="/campus-life"
         actionLabel="Explore Campus Life"
+        uniformGuide={campusLifeConfig.uniformGuide}
       />
 
       {/* FAQ Section */}
@@ -125,7 +135,7 @@ export default function AdmissionsPage() {
             </p>
           </div>
 
-          <FaqAccordion items={ADMISSIONS_FAQS} />
+          <FaqAccordion items={admissionsConfig.faqs} />
 
           {/* Facebook & Visit Callout */}
           <div className="mt-12 flex flex-col justify-between gap-6 border border-border-hairline bg-brand-blue p-8 text-text-inverse lg:flex-row lg:items-center">
@@ -139,7 +149,7 @@ export default function AdmissionsPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <a
-                href={CAMPUS_INFO.facebookUrl}
+                href={campusInfo.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue"

@@ -1,9 +1,9 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import CampusLifePage from "@/app/campus-life/page";
-import NewsEventsPage from "@/app/news-events/page";
-import NewsArticlePage, { generateStaticParams } from "@/app/news-events/[slug]/page";
-import AboutPage from "@/app/about/page";
+import CampusLifePage from "@/app/(public)/campus-life/page";
+import NewsEventsPage from "@/app/(public)/news-events/page";
+import NewsArticlePage, { generateStaticParams } from "@/app/(public)/news-events/[slug]/page";
+import AboutPage from "@/app/(public)/about/page";
 import { NEWS_ARTICLES } from "@/data/news";
 
 const notFoundMock = vi.fn(() => {
@@ -15,8 +15,8 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Campus Life, News & Events, Article Detail, and About pages", () => {
-  it("renders Campus Life facilities, aircon/wifi amenities, uniform guide, and community gallery", () => {
-    render(<CampusLifePage />);
+  it("renders Campus Life facilities, aircon/wifi amenities, uniform guide, and community gallery", async () => {
+    render(await CampusLifePage());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Campus Life/i);
     expect(screen.getByText(/Computer Laboratories/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Air-Conditioned/i).length).toBeGreaterThan(0);
@@ -26,8 +26,8 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
     ).toBeInTheDocument();
   });
 
-  it("filters news by category on /news-events and renders upcoming events", () => {
-    render(<NewsEventsPage />);
+  it("filters news by category on /news-events and renders upcoming events", async () => {
+    render(await NewsEventsPage());
     const bsitBtn = screen.getByRole("button", { name: /^BSIT$/i });
     fireEvent.click(bsitBtn);
     expect(bsitBtn).toHaveAttribute("aria-pressed", "true");
@@ -35,7 +35,7 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
   });
 
   it("generates static params and triggers notFound() for unknown article slugs", async () => {
-    const params = generateStaticParams();
+    const params = await generateStaticParams();
     expect(params).toHaveLength(NEWS_ARTICLES.length);
 
     const ValidArticle = await NewsArticlePage({
@@ -52,8 +52,8 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
     expect(notFoundMock).toHaveBeenCalled();
   });
 
-  it("renders About & Visit page with leadership directory, verified Sucat address, phone, Google Maps, Facebook, and no null text", () => {
-    render(<AboutPage />);
+  it("renders About & Visit page with leadership directory, verified Sucat address, phone, Google Maps, Facebook, and no null text", async () => {
+    render(await AboutPage());
     expect(screen.getByText(/John Russell Benedict M\. Ibay, MBA/i)).toBeInTheDocument();
     expect(screen.getByText(/Eva Paula F\. Bhady/i)).toBeInTheDocument();
     expect(screen.getByText(/8167 – Datamex Compound/i)).toBeInTheDocument();

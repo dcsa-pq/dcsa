@@ -1,12 +1,16 @@
 import { Check, Sparkles, Wifi, Wind } from "lucide-react";
-import { ADMISSION_PERKS_2026 } from "@/data/admissions";
+import { ADMISSION_PERKS_2026, type AdmissionPerks2026 } from "@/data/admissions";
+
+interface AdmissionPerksGridProps {
+  perks?: AdmissionPerks2026;
+}
 
 /**
  * Shared 2026 Admission, DepEd Voucher, and Bring-a-Friend perks grid
  * displayed across the homepage enrollment band and /admissions.
  */
-export function AdmissionPerksGrid() {
-  const { basicEdOffer, shsVoucher, referralPerk, amenities } = ADMISSION_PERKS_2026;
+export function AdmissionPerksGrid({ perks = ADMISSION_PERKS_2026 }: AdmissionPerksGridProps = {}) {
+  const { basicEdOffer, shsVoucher, referralPerk, amenities } = perks;
 
   return (
     <div className="space-y-4">

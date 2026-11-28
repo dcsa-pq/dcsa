@@ -3,18 +3,31 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
-import { QUICK_SEARCH_LINKS, searchSite } from "@/lib/search";
+import {
+  filterSearchEntries,
+  QUICK_SEARCH_LINKS,
+  searchSite,
+  type SearchResult,
+} from "@/lib/search";
 
 interface SearchDrawerProps {
   isOpen: boolean;
   onClose: (options?: { restoreFocus?: boolean }) => void;
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
+  quickLinks?: SearchResult[];
+  searchEntries?: SearchResult[];
 }
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function SearchDrawer({ isOpen, onClose, triggerRef }: SearchDrawerProps) {
+export function SearchDrawer({
+  isOpen,
+  onClose,
+  triggerRef,
+  quickLinks,
+  searchEntries,
+}: SearchDrawerProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -71,7 +84,11 @@ export function SearchDrawer({ isOpen, onClose, triggerRef }: SearchDrawerProps)
   };
 
   const trimmed = query.trim();
-  const results = trimmed ? searchSite(trimmed) : QUICK_SEARCH_LINKS;
+  const results = trimmed
+    ? searchEntries
+      ? filterSearchEntries(trimmed, searchEntries)
+      : searchSite(trimmed)
+    : quickLinks ?? QUICK_SEARCH_LINKS;
 
   return (
     <div

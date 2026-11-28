@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { CAMPUS_INFO } from "@/data/campus";
+import { CAMPUS_INFO, type UniformGuide } from "@/data/campus";
 
 interface UniformGuideSectionProps {
   id?: string;
   surface?: "white" | "stone";
   actionHref?: string;
   actionLabel?: string;
+  uniformGuide?: UniformGuide;
 }
 
 /**
@@ -17,8 +18,8 @@ export function UniformGuideSection({
   surface = "white",
   actionHref,
   actionLabel,
+  uniformGuide = CAMPUS_INFO.uniformGuide,
 }: UniformGuideSectionProps) {
-  const { uniformGuide } = CAMPUS_INFO;
   const isStone = surface === "stone";
 
   return (
