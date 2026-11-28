@@ -256,17 +256,25 @@ export function ProfileEditor({ initialData }: { initialData: CampusProfilePaylo
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <FormField label="Mission Statement" required>
+          <FormField
+            label="Mission Statement"
+            hint="Use line breaks and • or - bullets; they render automatically as paragraphs and bulleted lists."
+            required
+          >
             <textarea
-              rows={3}
+              rows={7}
               value={data.mission}
               onChange={(e) => setData({ ...data, mission: e.target.value })}
               className={INPUT_CLASS}
             />
           </FormField>
-          <FormField label="Vision Statement" required>
+          <FormField
+            label="Vision Statement"
+            hint="Use line breaks and • or - bullets if needed."
+            required
+          >
             <textarea
-              rows={3}
+              rows={7}
               value={data.vision}
               onChange={(e) => setData({ ...data, vision: e.target.value })}
               className={INPUT_CLASS}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Compass, ExternalLink, MapPin, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { StructuredStatement } from "@/components/StructuredStatement";
 import { getCampusProfile, getPublicLeadership } from "@/lib/cms/queries";
 
 export const metadata: Metadata = {
@@ -56,7 +57,10 @@ export default async function AboutPage() {
       </section>
 
       {/* Mission, Vision, Core Values */}
-      <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
+      <section
+        id="mission-vision"
+        className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20"
+      >
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-2">
             <article className="border border-border-hairline bg-surface-white p-8">
@@ -66,9 +70,11 @@ export default async function AboutPage() {
               <h2 className="mt-2 font-serif text-[26px] font-semibold text-text-primary">
                 Purposeful Education for Every Learner
               </h2>
-              <p className="mt-3 text-[16px] leading-[1.7] text-text-primary">
-                {campusInfo.mission}
-              </p>
+              <StructuredStatement
+                text={campusInfo.mission}
+                accent="maroon"
+                className="mt-3"
+              />
             </article>
 
             <article className="border border-border-hairline bg-surface-white p-8">
@@ -78,9 +84,11 @@ export default async function AboutPage() {
               <h2 className="mt-2 font-serif text-[26px] font-semibold text-text-primary">
                 Confidence for College &amp; Career
               </h2>
-              <p className="mt-3 text-[16px] leading-[1.7] text-text-primary">
-                {campusInfo.vision}
-              </p>
+              <StructuredStatement
+                text={campusInfo.vision}
+                accent="blue"
+                className="mt-3"
+              />
             </article>
           </div>
 

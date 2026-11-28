@@ -4,6 +4,7 @@ import CampusLifePage from "@/app/(public)/campus-life/page";
 import NewsEventsPage from "@/app/(public)/news-events/page";
 import NewsArticlePage, { generateStaticParams } from "@/app/(public)/news-events/[slug]/page";
 import AboutPage from "@/app/(public)/about/page";
+import { StructuredStatement } from "@/components/StructuredStatement";
 import { NEWS_ARTICLES } from "@/data/news";
 
 const notFoundMock = vi.fn(() => {
@@ -67,5 +68,28 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
     );
     expect(screen.getByRole("link", { name: /Open in Google Maps/i })).toBeInTheDocument();
     expect(screen.queryByText(/\bnull\b/i)).not.toBeInTheDocument();
+  });
+
+  it("renders multi-line and bulleted Mission/Vision text as structured paragraphs and HTML list items", () => {
+    const pastedMission = `To continue its commitment in providing effective tools of learning so
+as to produce quality graduates that can go global in their chosen field
+of career.
+The school aims to:
+• Unfold the individual’s competency to increase talents.
+• Produce young professionals equipped with academic
+endowments that earn respect.
+- Encourage originality and innovation.`;
+
+    render(<StructuredStatement text={pastedMission} accent="maroon" />);
+
+    expect(
+      screen.getByText(/To continue its commitment in providing effective tools/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText("The school aims to:")).toBeInTheDocument();
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent(/^Unfold the individual’s competency/i);
+    expect(items[1]).toHaveTextContent(/academic endowments that earn respect\.$/i);
+    expect(items[2]).toHaveTextContent(/^Encourage originality/i);
   });
 });
