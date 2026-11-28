@@ -7,40 +7,80 @@ import { QUICK_SEARCH_LINKS, searchSite } from "@/lib/search";
 
 interface SearchDrawerProps {
   isOpen: boolean;
-  onClose: () => void;
+  onClose: (options?: { restoreFocus?: boolean }) => void;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
-export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function SearchDrawer({ isOpen, onClose, triggerRef }: SearchDrawerProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
     inputRef.current?.focus();
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleDocumentKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        event.preventDefault();
+        onClose({ restoreFocus: true });
       }
     };
 
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+    const handleMouseDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (dialogRef.current?.contains(target)) return;
+      if (triggerRef?.current?.contains(target)) return;
+      onClose({ restoreFocus: false });
+    };
+
+    document.addEventListener("keydown", handleDocumentKeyDown);
+    document.addEventListener("mousedown", handleMouseDown);
+    return () => {
+      document.removeEventListener("keydown", handleDocumentKeyDown);
+      document.removeEventListener("mousedown", handleMouseDown);
+    };
+  }, [isOpen, onClose, triggerRef]);
 
   if (!isOpen) {
     return null;
   }
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const focusables = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   const trimmed = query.trim();
   const results = trimmed ? searchSite(trimmed) : QUICK_SEARCH_LINKS;
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Search Datamex Parañaque"
-      className="border-b-2 border-brand-maroon bg-surface-white shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
+      onKeyDown={handleDialogKeyDown}
+      className="relative z-50 border-b-2 border-brand-maroon bg-surface-white shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
     >
       <div className="mx-auto max-w-[1328px] px-4 py-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
@@ -60,7 +100,10 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
           {trimmed && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
               className="border border-border-hairline px-3 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-secondary hover:border-brand-maroon hover:text-brand-maroon"
             >
               Clear
@@ -68,7 +111,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose({ restoreFocus: true })}
             aria-label="Close search"
             className="flex h-9 w-9 items-center justify-center border border-border-hairline text-text-primary hover:border-brand-maroon hover:text-brand-maroon"
           >
@@ -93,7 +136,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                 <span className="font-semibold">Admissions</span>, or browse our{" "}
                 <Link
                   href="/academics"
-                  onClick={onClose}
+                  onClick={() => onClose({ restoreFocus: false })}
                   className="font-semibold text-brand-maroon underline"
                 >
                   Academics overview
@@ -107,7 +150,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    onClick={onClose}
+                    onClick={() => onClose({ restoreFocus: false })}
                     className="group flex h-full flex-col justify-between border border-border-hairline bg-surface-white p-4 transition-colors duration-150 hover:border-brand-maroon hover:bg-surface-stone"
                   >
                     <div>

@@ -30,25 +30,46 @@ describe("SiteHeader and SearchDrawer", () => {
     );
   });
 
-  it("opens SearchDrawer, filters results, shows no-results state, and closes on Escape", () => {
+  it("opens SearchDrawer above crest, keeps focus on Clear, traps Tab, and restores focus on Escape", () => {
     render(<SiteHeader />);
-    fireEvent.click(screen.getByRole("button", { name: /Search/i }));
+    const searchBtn = screen.getByRole("button", { name: /Search/i });
+    fireEvent.click(searchBtn);
+
+    const dialog = screen.getByRole("dialog", { name: /Search Datamex Parañaque/i });
+    expect(dialog.className).toContain("z-50");
+
     const input = screen.getByRole("searchbox");
+    expect(document.activeElement).toBe(input);
+
     fireEvent.change(input, { target: { value: "BSIT" } });
     expect(screen.getByText(/Bachelor of Science in Information Technology/i)).toBeInTheDocument();
+
+    const clearBtn = screen.getByRole("button", { name: /^Clear$/i });
+    fireEvent.click(clearBtn);
+    expect(document.activeElement).toBe(input);
+
     fireEvent.change(input, { target: { value: "zzzz-no-match" } });
     expect(screen.getByText(/No matching pages or programs found/i)).toBeInTheDocument();
+
+    // Shift+Tab from first focusable element wraps to last inside dialog
+    input.focus();
+    fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(input);
+
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(searchBtn);
   });
 
-  it("opens mobile menu drawer and closes on Escape", () => {
+  it("opens mobile menu drawer and restores focus to toggle button on Escape", () => {
     render(<SiteHeader />);
     const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(document.activeElement).toBe(toggle);
   });
 });
 

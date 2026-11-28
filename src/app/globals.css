@@ -39,6 +39,10 @@
   --font-sans: var(--font-source-sans-3), system-ui, -apple-system, sans-serif;
 }
 
+@utility dcsa-shield-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -62,10 +66,6 @@
     outline: 2px solid var(--color-brand-maroon);
     outline-offset: 2px;
   }
-}
-
-.dcsa-shield-clip {
-  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
 }
 
 @media (prefers-reduced-motion: reduce) {

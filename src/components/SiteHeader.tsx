@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, MapPin, Menu, Search, X } from "lucide-react";
@@ -18,21 +18,91 @@ const RIGHT_NAV = [
   { label: "News & Events", href: "/news-events" },
 ];
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+
+  const restoreSearchFocusRef = useRef(false);
+  const restoreMobileFocusRef = useRef(false);
+  const prevSearchOpenRef = useRef(false);
+  const prevMobileOpenRef = useRef(false);
+
+  const closeSearch = useCallback((options?: { restoreFocus?: boolean }) => {
+    restoreSearchFocusRef.current = Boolean(options?.restoreFocus);
+    setSearchOpen(false);
+  }, []);
+
+  const closeMobile = useCallback((options?: { restoreFocus?: boolean }) => {
+    restoreMobileFocusRef.current = Boolean(options?.restoreFocus);
+    setMobileOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (prevSearchOpenRef.current && !searchOpen && restoreSearchFocusRef.current) {
+      searchButtonRef.current?.focus();
+    }
+    restoreSearchFocusRef.current = false;
+    prevSearchOpenRef.current = searchOpen;
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (prevMobileOpenRef.current && !mobileOpen && restoreMobileFocusRef.current) {
+      mobileToggleRef.current?.focus();
+    }
+    restoreMobileFocusRef.current = false;
+    prevMobileOpenRef.current = mobileOpen;
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMobileOpen(false);
+        event.preventDefault();
+        closeMobile({ restoreFocus: true });
       }
     };
+    const onMouseDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (mobileDrawerRef.current?.contains(target)) return;
+      if (mobileToggleRef.current?.contains(target)) return;
+      closeMobile({ restoreFocus: false });
+    };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
+  }, [mobileOpen, closeMobile]);
+
+  const handleMobileDrawerKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !mobileDrawerRef.current) return;
+    const focusables = Array.from(
+      mobileDrawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (event.shiftKey && (active === first || !mobileDrawerRef.current.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   const isActive = (href: string) => {
     if (href === "/news-events") {
@@ -73,10 +143,15 @@ export function SiteHeader() {
               Visit Campus
             </Link>
             <button
+              ref={searchButtonRef}
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                setSearchOpen((prev) => !prev);
+                if (searchOpen) {
+                  closeSearch({ restoreFocus: true });
+                } else {
+                  setSearchOpen(true);
+                }
               }}
               aria-expanded={searchOpen}
               aria-label="Search site"
@@ -118,25 +193,27 @@ export function SiteHeader() {
           </ul>
 
           {/* Centered Architectural Shield Crest */}
-          <Link
-            href="/"
-            aria-label="Datamex College of Saint Adeline – Parañaque Home"
-            className="relative z-30 flex items-center gap-3 justify-self-start py-2.5 lg:-mb-5 lg:justify-self-center lg:border-x lg:border-border-hairline lg:bg-surface-white lg:px-6 lg:pt-3 lg:pb-5 lg:dcsa-shield-clip lg:shadow-[0_6px_16px_rgba(0,0,0,0.08)]"
-          >
-            <img
-              src="/images/dcsa-crest.png"
-              alt="Datamex College of Saint Adeline – Parañaque Crest"
-              className="h-11 w-11 shrink-0 object-contain lg:h-12 lg:w-12"
-            />
-            <span className="flex flex-col leading-tight">
-              <span className="font-serif text-[14px] font-bold tracking-tight text-brand-maroon sm:text-[16px]">
-                Datamex College of Saint Adeline
+          <div className="relative z-30 justify-self-start lg:-mb-5 lg:justify-self-center lg:drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)]">
+            <Link
+              href="/"
+              aria-label="Datamex College of Saint Adeline – Parañaque Home"
+              className="flex items-center gap-3 py-2.5 lg:border-x lg:border-border-hairline lg:bg-surface-white lg:px-6 lg:pt-3 lg:pb-6 lg:dcsa-shield-clip"
+            >
+              <img
+                src="/images/dcsa-crest.png"
+                alt="Datamex College of Saint Adeline – Parañaque Crest"
+                className="h-11 w-11 shrink-0 object-contain lg:h-12 lg:w-12"
+              />
+              <span className="flex flex-col leading-tight">
+                <span className="font-serif text-[14px] font-bold tracking-tight text-brand-maroon sm:text-[16px]">
+                  Datamex College of Saint Adeline
+                </span>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
+                  Parañaque Campus
+                </span>
               </span>
-              <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
-                Parañaque Campus
-              </span>
-            </span>
-          </Link>
+            </Link>
+          </div>
 
           {/* Right Nav (Desktop) */}
           <div className="hidden items-center justify-end gap-7 lg:flex">
@@ -171,10 +248,15 @@ export function SiteHeader() {
           {/* Mobile Menu Toggle */}
           <div className="flex items-center justify-end lg:hidden">
             <button
+              ref={mobileToggleRef}
               type="button"
               onClick={() => {
                 setSearchOpen(false);
-                setMobileOpen((prev) => !prev);
+                if (mobileOpen) {
+                  closeMobile({ restoreFocus: true });
+                } else {
+                  setMobileOpen(true);
+                }
               }}
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
@@ -193,7 +275,14 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-b-2 border-brand-maroon bg-surface-white lg:hidden">
+        <div
+          ref={mobileDrawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile campus navigation"
+          onKeyDown={handleMobileDrawerKeyDown}
+          className="relative z-50 border-b-2 border-brand-maroon bg-surface-white lg:hidden"
+        >
           <div className="mx-auto max-w-[1328px] px-4 py-4">
             <ul className="flex flex-col divide-y divide-border-hairline">
               {[...LEFT_NAV, ...RIGHT_NAV].map((item) => {
@@ -202,7 +291,7 @@ export function SiteHeader() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => closeMobile({ restoreFocus: false })}
                       aria-current={active ? "page" : undefined}
                       className={`block py-3 text-[15px] font-semibold uppercase tracking-[0.06em] ${
                         active ? "text-brand-maroon" : "text-text-primary"
@@ -217,7 +306,7 @@ export function SiteHeader() {
             <div className="mt-4 flex flex-wrap gap-3 border-t border-border-hairline pt-4">
               <Link
                 href="/about#visit"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => closeMobile({ restoreFocus: false })}
                 className="border border-brand-maroon bg-brand-maroon px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse"
               >
                 Visit Sucat Campus
@@ -237,7 +326,11 @@ export function SiteHeader() {
       )}
 
       {/* Search Drawer */}
-      <SearchDrawer isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchDrawer
+        isOpen={searchOpen}
+        onClose={closeSearch}
+        triggerRef={searchButtonRef}
+      />
     </header>
   );
 }

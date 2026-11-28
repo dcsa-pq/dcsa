@@ -26,7 +26,7 @@ describe("foundation tokens and assets", () => {
     }
   });
 
-  it("defines required UChicago-aligned design tokens and 0px radius in globals.css", () => {
+  it("defines required UChicago-aligned design tokens, @utility shield clip, and reduced-motion rules", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
     expect(css).toContain("--color-brand-maroon: #800000");
     expect(css).toContain("--color-brand-slate: #002A3A");
@@ -34,6 +34,13 @@ describe("foundation tokens and assets", () => {
     expect(css).toContain("--color-surface-stone: #F3F3F3");
     expect(css).toContain("--color-text-primary: #2B2B2B");
     expect(css).toContain("@theme inline");
+    expect(css).toContain("@utility dcsa-shield-clip");
     expect(css).toContain("prefers-reduced-motion");
+  });
+
+  it("pins eslint-config-next compatible TypeScript 5 and ESLint 9 versions", () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8"));
+    expect(pkg.devDependencies.typescript).toMatch(/^\^5\./);
+    expect(pkg.devDependencies.eslint).toMatch(/^\^9\./);
   });
 });
