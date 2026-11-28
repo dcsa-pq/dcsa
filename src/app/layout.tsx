@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const sourceSerif = Source_Serif_4({
@@ -39,9 +41,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <SiteHeader />
         <main id="main-content" className="flex-1">
           {children}
         </main>
+        <SiteFooter />
       </body>
     </html>
   );

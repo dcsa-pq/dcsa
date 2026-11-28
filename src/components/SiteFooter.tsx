@@ -1,0 +1,157 @@
+import Link from "next/link";
+import { Clock, ExternalLink, MapPin } from "lucide-react";
+import { CAMPUS_INFO } from "@/data/campus";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-surface-charcoal text-text-inverse">
+      <div className="mx-auto max-w-[1328px] px-4 py-14 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          {/* Campus Brand & Verified Address */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-4">
+              <div className="bg-surface-white p-1.5 shrink-0">
+                <img
+                  src="/images/dcsa-crest.png"
+                  alt="Datamex College of Saint Adeline Crest"
+                  className="h-14 w-14 object-contain"
+                />
+              </div>
+              <div>
+                <p className="font-serif text-[20px] font-semibold leading-snug text-text-inverse">
+                  {CAMPUS_INFO.name}
+                </p>
+                <p className="text-[13px] uppercase tracking-[0.08em] text-text-inverse-muted">
+                  {CAMPUS_INFO.institutionType} • Est. {CAMPUS_INFO.establishedYear}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2 text-[14px] text-text-inverse-muted">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
+                <span>{CAMPUS_INFO.address}</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <Clock className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
+                <span>
+                  {CAMPUS_INFO.officeHours.weekdays} • {CAMPUS_INFO.officeHours.saturday}
+                </span>
+              </p>
+              {CAMPUS_INFO.phone && (
+                <p>
+                  <a href={`tel:${CAMPUS_INFO.phone}`} className="hover:underline">
+                    {CAMPUS_INFO.phone}
+                  </a>
+                </p>
+              )}
+              {CAMPUS_INFO.email && (
+                <p>
+                  <a href={`mailto:${CAMPUS_INFO.email}`} className="hover:underline">
+                    {CAMPUS_INFO.email}
+                  </a>
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={CAMPUS_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+              >
+                Official Facebook
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={CAMPUS_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-white/40 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+              >
+                Google Maps
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Academics & Admissions */}
+          <div>
+            <h2 className="border-b border-white/20 pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+              Academics &amp; Admissions
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-[14px] text-text-inverse-muted">
+              <li>
+                <Link href="/academics#basic-ed" className="hover:text-text-inverse hover:underline">
+                  Basic Education (Kinder – Grade 10)
+                </Link>
+              </li>
+              <li>
+                <Link href="/academics#senior-high" className="hover:text-text-inverse hover:underline">
+                  Senior High School (ICT, ABM, HUMSS, GAS, HE)
+                </Link>
+              </li>
+              <li>
+                <Link href="/academics#college-bsit" className="hover:text-text-inverse hover:underline">
+                  College: 4-Year BS Information Technology
+                </Link>
+              </li>
+              <li>
+                <Link href="/admissions" className="hover:text-text-inverse hover:underline">
+                  Walk-In Admission Requirements
+                </Link>
+              </li>
+              <li>
+                <Link href="/admissions#faq" className="hover:text-text-inverse hover:underline">
+                  Admissions FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Campus & Updates */}
+          <div>
+            <h2 className="border-b border-white/20 pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+              Parañaque Campus
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-[14px] text-text-inverse-muted">
+              <li>
+                <Link href="/campus-life" className="hover:text-text-inverse hover:underline">
+                  Campus Life &amp; Computer Laboratories
+                </Link>
+              </li>
+              <li>
+                <Link href="/news-events" className="hover:text-text-inverse hover:underline">
+                  Campus News &amp; Advisories
+                </Link>
+              </li>
+              <li>
+                <Link href="/news-events#events" className="hover:text-text-inverse hover:underline">
+                  Upcoming School Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-text-inverse hover:underline">
+                  About DCSA Parañaque
+                </Link>
+              </li>
+              <li>
+                <Link href="/about#visit" className="hover:text-text-inverse hover:underline">
+                  Visit &amp; Commute Guide
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-[13px] text-text-inverse-muted md:flex-row md:items-center">
+          <p className="italic">
+            &ldquo;{CAMPUS_INFO.motto}&rdquo; — Serving Parañaque City learners from Kinder through 4-Year BSIT.
+          </p>
+          <p>© 2026 {CAMPUS_INFO.name}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -15,11 +15,11 @@ export interface SearchResult {
 export const QUICK_SEARCH_LINKS: SearchResult[] = [
   {
     id: "quick-bsit",
-    title: "Bachelor of Science in Information Technology (4-Year BSIT)",
+    title: `${BSIT_PROGRAM.title} (4-Year ${BSIT_PROGRAM.code})`,
     category: "College Program",
     summary: "Parañaque's 4-year undergraduate IT curriculum, Year 1–4 roadmap, and career pathways.",
     href: "/academics#college-bsit",
-    keywords: "bsit college 4 years it computer programming",
+    keywords: `${BSIT_PROGRAM.code} ${BSIT_PROGRAM.title} college 4 years it computer programming ${BSIT_PROGRAM.coreCompetencies.join(" ")} ${BSIT_PROGRAM.careers.join(" ")}`,
   },
   {
     id: "quick-shs",
@@ -73,14 +73,6 @@ const SEARCH_INDEX: SearchResult[] = [
     href: "/academics#senior-high",
     keywords: `${strand.code} ${strand.name} ${strand.track} ${strand.idealFor} senior high`,
   })),
-  {
-    id: "bsit-details",
-    title: `${BSIT_PROGRAM.title} (${BSIT_PROGRAM.code})`,
-    category: "College (4-Year Degree)",
-    summary: BSIT_PROGRAM.overview,
-    href: "/academics#college-bsit",
-    keywords: `${BSIT_PROGRAM.code} ${BSIT_PROGRAM.title} ${BSIT_PROGRAM.coreCompetencies.join(" ")} ${BSIT_PROGRAM.careers.join(" ")}`,
-  },
   ...NEWS_ARTICLES.map((article) => ({
     id: `news-${article.slug}`,
     title: article.title,
