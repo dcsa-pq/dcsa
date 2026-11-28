@@ -152,14 +152,14 @@ export const CAMPUS_INFO: CampusInfo = {
     {
       title: "Computer Laboratories",
       description:
-        "Dedicated desktop workstations equipped for programming, networking exercises, database management, and SHS ICT practical sessions.",
+        "Fully air-conditioned desktop workstation rooms equipped for programming, networking exercises, database management, and SHS ICT practical sessions.",
       image: "/images/bsit-lab.jpg",
       imageAlt: "DCSA Parañaque computer laboratory with dual-monitor workstations",
     },
     {
-      title: "Basic Education & SHS Classrooms",
+      title: "Fully Air-Conditioned Classrooms & Free Campus WiFi",
       description:
-        "Well-lit instructional rooms tailored for Kinder through Grade 10 foundational learning and Senior High School seminar discussions.",
+        "Comfortable, well-lit, air-conditioned instructional rooms with free campus WiFi access supporting Kinder through Grade 10 and Senior High seminar discussions.",
       image: "/images/news-shs.jpg",
       imageAlt: "Senior High School classroom discussion in natural daylight",
     },
@@ -208,4 +208,38 @@ export const CAMPUS_INFO: CampusInfo = {
     ],
     note: "Uniform fitting and distribution guidelines are confirmed at the Parañaque campus desk upon enrollment.",
   },
+};
+
+export interface StaffMember {
+  name: string;
+  role: string;
+}
+
+export interface CampusLeadership {
+  administration: StaffMember[];
+  coordinators: StaffMember[];
+  faculty: StaffMember[];
+}
+
+export const CAMPUS_LEADERSHIP: CampusLeadership = {
+  administration: [
+    { name: "John Russell Benedict M. Ibay, MBA", role: "School Head" },
+    { name: "Liza O. Fernandez, DCed., DHums", role: "School Administrator" },
+    { name: "Benjar T. Balbuena", role: "School Registrar / Coordinator" },
+    { name: "Eva Paula F. Bhady", role: "OIC / Principal" },
+  ],
+  coordinators: [
+    { name: "Lolita V. Ramos", role: "Basic Education Coordinator" },
+    { name: "Maria Gemma Sañosa", role: "Senior High School Coordinator & Basic Ed Faculty" },
+  ],
+  faculty: [
+    { name: "Jannelle A. Barrantes, LPT", role: "Basic Education & Senior High School" },
+    { name: "Maricoh Dianne Mclean, LPT", role: "Basic Education & Senior High School" },
+    { name: "Jorvin O. Eltagonde", role: "Basic Education & Senior High School" },
+    { name: "Melvin F. Libunao, LPT", role: "Basic Education & Senior High School" },
+    { name: "Joseph D. Hiponia", role: "Senior High School" },
+    { name: "Glenda Dy Dela Marquez, PhD, EDMGT", role: "Senior High School" },
+    { name: "Randy S. Villanueva", role: "Senior High School" },
+    { name: "Mary Jean B. Roxas", role: "Basic Education" },
+  ],
 };

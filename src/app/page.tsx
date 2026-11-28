@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
+import { AdmissionPerksGrid } from "@/components/AdmissionPerksGrid";
 import { ACADEMIC_PATHWAYS, BSIT_PROGRAM } from "@/data/academics";
 import { ENROLLMENT_STEPS } from "@/data/admissions";
 import { CAMPUS_INFO } from "@/data/campus";
@@ -28,7 +29,7 @@ export default function HomePage() {
             {CAMPUS_INFO.motto}. From First Steps to IT Careers.
           </h1>
           <p className="mt-4 max-w-2xl text-[17px] leading-[1.6] text-text-inverse-muted">
-            Serving Parañaque families along Dr. A. Santos Ave., Sucat with Kinder to Grade 10 Basic Education, five Senior High School strands, and our 4-year BS Information Technology degree.
+            Serving Parañaque families along Dr. A. Santos Ave., Sucat with Kinder to Grade 10 Basic Education, Senior High School Academic and TechPro strands, and our 4-year BS Information Technology degree.
           </p>
         </div>
       </section>
@@ -323,7 +324,7 @@ export default function HomePage() {
             <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                  Walk-In Campus Enrollment
+                  2026 Open for Admission • Walk-In Campus Enrollment
                 </p>
                 <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[32px]">
                   How to Enroll at DCSA Parañaque
@@ -352,6 +353,22 @@ export default function HomePage() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8 border-t border-border-hairline pt-7">
+              <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <h3 className="font-serif text-[21px] font-semibold text-text-primary">
+                  2026 Tuition, DepEd Voucher &amp; Referral Perks
+                </h3>
+                <Link
+                  href="/admissions#perks"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                >
+                  Full Benefits Guide
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <AdmissionPerksGrid />
             </div>
           </div>
 

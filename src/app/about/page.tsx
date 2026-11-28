@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Compass, ExternalLink, MapPin, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { CAMPUS_INFO } from "@/data/campus";
+import { CAMPUS_INFO, CAMPUS_LEADERSHIP } from "@/data/campus";
 
 export const metadata: Metadata = {
   title: "About & Visit Parañaque",
@@ -97,8 +97,90 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* School Leadership & Faculty */}
+      <section id="leadership" className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+              Basic Education &amp; Senior High School
+            </p>
+            <h2 className="mt-2 font-serif text-[30px] font-semibold text-text-primary lg:text-[36px]">
+              School Leadership &amp; Faculty
+            </h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-text-secondary">
+              Meet the campus administrators, coordinators, and teaching faculty guiding learners at Datamex College of Saint Adeline – Parañaque.
+            </p>
+          </div>
+
+          <div className="mt-10 space-y-10">
+            <div>
+              <h3 className="border-b border-border-hairline pb-2.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Campus Administration
+              </h3>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {CAMPUS_LEADERSHIP.administration.map((member) => (
+                  <article
+                    key={`${member.name}-${member.role}`}
+                    className="border border-border-hairline bg-surface-stone p-5"
+                  >
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                      {member.role}
+                    </p>
+                    <h4 className="mt-1.5 font-serif text-[18px] font-semibold leading-snug text-text-primary">
+                      {member.name}
+                    </h4>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="border-b border-border-hairline pb-2.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Academic Coordinators
+              </h3>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                {CAMPUS_LEADERSHIP.coordinators.map((member) => (
+                  <article
+                    key={`${member.name}-${member.role}`}
+                    className="border border-border-hairline bg-surface-stone p-5"
+                  >
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                      {member.role}
+                    </p>
+                    <h4 className="mt-1.5 font-serif text-[18px] font-semibold leading-snug text-text-primary">
+                      {member.name}
+                    </h4>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="border-b border-border-hairline pb-2.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                Basic Education &amp; Senior High School Faculty
+              </h3>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CAMPUS_LEADERSHIP.faculty.map((member) => (
+                  <article
+                    key={`${member.name}-${member.role}`}
+                    className="border border-border-hairline bg-surface-white p-5"
+                  >
+                    <h4 className="font-serif text-[17px] font-semibold leading-snug text-text-primary">
+                      {member.name}
+                    </h4>
+                    <p className="mt-1.5 text-[13px] text-text-secondary">
+                      {member.role}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Visit Parañaque Campus */}
-      <section id="visit" className="bg-surface-white py-16 lg:py-20">
+      <section id="visit" className="border-t border-border-hairline bg-surface-stone py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
@@ -113,7 +195,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="border border-border-hairline bg-surface-stone p-7 lg:p-8">
+            <div className="border border-border-hairline bg-surface-white p-7 lg:p-8">
               <h3 className="font-serif text-[22px] font-semibold text-brand-maroon">
                 Campus Address &amp; Office Hours
               </h3>

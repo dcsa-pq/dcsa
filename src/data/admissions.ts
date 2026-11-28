@@ -21,6 +21,51 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface AdmissionPerks2026 {
+  headline: string;
+  basicEdOffer: {
+    level: string;
+    highlight: string;
+    detail: string;
+  };
+  shsVoucher: {
+    title: string;
+    highlights: string[];
+    items: string[];
+  };
+  referralPerk: {
+    title: string;
+    highlight: string;
+    detail: string;
+  };
+  amenities: string[];
+}
+
+export const ADMISSION_PERKS_2026: AdmissionPerks2026 = {
+  headline: "2026 Open for Admission",
+  basicEdOffer: {
+    level: "Kindergarten to Junior High School",
+    highlight: "Free Tuition Fee for 1 Year",
+    detail: "Pay Miscellaneous Fee Only",
+  },
+  shsVoucher: {
+    title: "Senior High School — DepEd Voucher Benefits",
+    highlights: ["No Top-Up", "No Tuition Fee Increase"],
+    items: [
+      "Free Tuition and Miscellaneous Fee",
+      "Free Uniform",
+      "₱2,500 Allowance for the whole school year",
+      "₱500 Monthly Allowance from the City Government",
+    ],
+  },
+  referralPerk: {
+    title: "Bring a Friend Program",
+    highlight: "PHP 500 Reward",
+    detail: "Bring in a friend and get PHP 500 reward for every enrolled friend.",
+  },
+  amenities: ["Fully Air-Conditioned Rooms", "Free Campus WiFi Access"],
+};
+
 export const ENROLLMENT_STEPS: EnrollmentStep[] = [
   {
     step: "Step 1",
@@ -68,12 +113,13 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
       },
     ],
     notes:
-      "Parents or legal guardians should accompany Basic Education learners during campus registration and orientation.",
+      "Kindergarten to Junior High School includes Free Tuition Fee for 1 Year (pay miscellaneous fee only). Parents or guardians should accompany learners during registration.",
   },
   {
     id: "shs",
     label: "Senior High School",
-    subtitle: "Grades 11 & 12 — ABM, HUMSS, GAS, ICT, and HE Strands",
+    subtitle:
+      "Grades 11 & 12 — Academic (Business & Entrepreneurship; Arts, Social Sciences & Humanities) & TechPro (ICT; Hospitality & Tourism)",
     sections: [
       {
         audience: "Incoming Grade 11 Applicants",
@@ -81,7 +127,7 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
           "Junior High School Report Card (Form 138 / SF9) showing completion of Grade 10",
           "PSA Birth Certificate (photocopy + original for verification)",
           "Certificate of Good Moral Character from Junior High School",
-          "Junior High School Completion Certificate / ESC or QVR Voucher Certificate (if applicable)",
+          "Junior High School Completion Certificate / ESC or QVR Voucher Certificate (for DepEd Voucher benefits)",
           "Two (2) recent 2x2 ID photos",
         ],
       },
@@ -95,7 +141,7 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
       },
     ],
     notes:
-      "Specify your preferred Senior High School strand (ABM, HUMSS, GAS, ICT, or HE) when meeting our admissions coordinator on campus.",
+      "DepEd Voucher qualifiers enjoy Free Tuition & Miscellaneous Fee, Free Uniform, No Top-Up, No Tuition Fee Increase, plus ₱2,500 yearly and ₱500 monthly city allowance.",
   },
   {
     id: "bsit",
@@ -123,22 +169,28 @@ export const REQUIREMENT_GROUPS: RequirementGroup[] = [
       },
     ],
     notes:
-      "Currently, BS Information Technology (4-Year BSIT) is the active college degree offered at the Parañaque branch.",
+      "Currently, BS Information Technology (4-Year BSIT) is the active college degree offered at the Parañaque branch (with Criminology, Tourism, and Hospitality Management soon to offer).",
   },
 ];
 
 export const ADMISSIONS_FAQS: FaqItem[] = [
   {
+    id: "faq-vouchers",
+    question: "What tuition discounts or DepEd Voucher benefits are available for 2026?",
+    answer:
+      "Kindergarten to Junior High School offers Free Tuition Fee for 1 year (pay miscellaneous fee only). Senior High School DepEd Voucher qualifiers receive Free Tuition and Miscellaneous Fee, Free Uniform, No Top-Up, No Tuition Fee Increase, ₱2,500 allowance for the whole school year, and ₱500 monthly allowance from the City Government. You can also receive a PHP 500 reward per enrolled friend under Bring a Friend.",
+  },
+  {
     id: "faq-online-enrollment",
     question: "Is online pre-enrollment open on this website?",
     answer:
-      "Not yet—admissions at DCSA Parañaque are currently handled directly at our campus admissions desk along Dr. A. Santos Ave. (Sucat Road). You can review all required documents here beforehand or message our Official Facebook Page for schedule updates.",
+      "Not yet—admissions at DCSA Parañaque are handled directly at our campus admissions desk along Dr. A. Santos Ave. (Sucat Road), or you may call 0926-315-0746 / message our Official Facebook Page before visiting.",
   },
   {
     id: "faq-programs",
     question: "Which college courses and Senior High strands are available in Parañaque?",
     answer:
-      "At our Parañaque campus, we offer Kinder to Grade 10 (Basic Education), Senior High School with ABM, HUMSS, GAS, ICT, and HE strands, and our 4-year Bachelor of Science in Information Technology (BSIT) college degree.",
+      "We currently offer Kinder to Grade 10, Senior High School Academic and TechPro strands (Business & Entrepreneurship, Arts/Social Sciences/Humanities, ICT Support & Computer Programming, Hospitality & Tourism—aligned with ABM, HUMSS, GAS, ICT, and HE), and our active 4-Year BSIT college degree. Criminology, Tourism, and Hospitality Management are listed as soon to offer.",
   },
   {
     id: "faq-hours",

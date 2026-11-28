@@ -16,9 +16,10 @@ export interface BasicEdLevel {
 }
 
 export interface ShsStrand {
-  code: "ABM" | "HUMSS" | "GAS" | "ICT" | "HE";
+  id: string;
   name: string;
-  track: "Academic Track" | "TVL Track";
+  track: "Academic Strand" | "TechPro Strand";
+  alignedCodes: Array<"ABM" | "HUMSS" | "GAS" | "ICT" | "HE">;
   summary: string;
   idealFor: string;
 }
@@ -46,24 +47,24 @@ export const ACADEMIC_PATHWAYS: AcademicPathwaySummary[] = [
     title: "Basic Education (Kinder – Grade 10)",
     levelLabel: "Preschool • Elementary • Junior High",
     summary:
-      "A warm, structured K–10 journey building early literacy, numeracy, scientific curiosity, and strong study habits.",
+      "A warm, structured K–10 journey building early literacy, numeracy, scientific curiosity, and strong study habits—with 1-year free tuition for eligible new enrollees.",
     highlights: [
       "Kinder early-learning readiness",
       "Grades 1–6 Elementary core subjects",
-      "Grades 7–10 Junior High preparation",
+      "Grades 7–10 Junior High (Free Tuition 1st Year, Misc Fee Only)",
     ],
     href: "/academics#basic-ed",
   },
   {
     id: "senior-high",
     title: "Senior High School (Grades 11 – 12)",
-    levelLabel: "Academic & TVL Tracks",
+    levelLabel: "2026 Academic & TechPro Strands",
     summary:
-      "Five focused Senior High School strands preparing Parañaque youth for college degrees, entrepreneurship, and applied tech.",
+      "Updated 2026 Academic and TechPro strands preparing Parañaque youth for college and careers—with DepEd Voucher zero top-up benefits.",
     highlights: [
-      "Academic Track: ABM, HUMSS, GAS",
-      "TVL Track: ICT & Home Economics (HE)",
-      "Guided transition into 4-year college study",
+      "Academic Strand: Business & Entrepreneurship; Arts, Social Sciences & Humanities (ABM, HUMSS, GAS)",
+      "TechPro Strand: ICT Support & Programming; Hospitality & Tourism (ICT, HE)",
+      "DepEd Voucher: Free Tuition, Free Uniform & Student Allowances",
     ],
     href: "/academics#senior-high",
   },
@@ -72,7 +73,7 @@ export const ACADEMIC_PATHWAYS: AcademicPathwaySummary[] = [
     title: "College: 4-Year BSIT",
     levelLabel: "Bachelor of Science in Information Technology",
     summary:
-      "Our flagship 4-year college degree at the Parañaque campus—centered on software development, networks, systems, and IT capstones.",
+      "Our active 4-year college degree at the Parañaque campus—centered on software development, networks, systems, and IT capstones.",
     highlights: [
       "4-year undergraduate IT curriculum",
       "Software, database & network lab training",
@@ -121,48 +122,44 @@ export const BASIC_ED_LEVELS: BasicEdLevel[] = [
   },
 ];
 
-export const SHS_TRACKS = ["Academic Track", "TVL Track"] as const;
+export const SHS_TRACKS = ["Academic Strand", "TechPro Strand"] as const;
 
 export const SHS_STRANDS: ShsStrand[] = [
   {
-    code: "ABM",
-    name: "Accountancy, Business, and Management",
-    track: "Academic Track",
+    id: "business-entrepreneurship",
+    name: "Business and Entrepreneurship",
+    track: "Academic Strand",
+    alignedCodes: ["ABM", "GAS"],
     summary:
-      "Covers foundational accounting, business mathematics, economics, and enterprise planning for future finance, entrepreneurship, and corporate leaders.",
-    idealFor: "Students interested in commerce, accounting, marketing, and business management.",
+      "Covers business mathematics, accounting foundations, enterprise planning, and applied electives for future finance, management, and entrepreneurship pathways.",
+    idealFor: "Students interested in commerce, accounting, marketing, and business leadership.",
   },
   {
-    code: "HUMSS",
-    name: "Humanities and Social Sciences",
-    track: "Academic Track",
+    id: "arts-social-sciences-humanities",
+    name: "Arts, Social Sciences, and Humanities",
+    track: "Academic Strand",
+    alignedCodes: ["HUMSS"],
     summary:
-      "Develops critical reading, persuasive writing, civic inquiry, and social research for communication, education, and public-service pathways.",
-    idealFor: "Students drawn to journalism, education, psychology, law, or social work.",
+      "Develops critical reading, persuasive writing, civic inquiry, and social research for communication, education, humanities, and public-service degrees.",
+    idealFor: "Students drawn to journalism, education, psychology, law, or community leadership.",
   },
   {
-    code: "GAS",
-    name: "General Academic Strand",
-    track: "Academic Track",
+    id: "ict-support-programming",
+    name: "ICT Support and Computer Programming Technologies",
+    track: "TechPro Strand",
+    alignedCodes: ["ICT"],
     summary:
-      "Offers balanced multidisciplinary coursework across humanities, social sciences, management, and applied electives so learners can explore broadly before college.",
-    idealFor: "Students keeping multiple university degree options open while strengthening core skills.",
+      "Builds hands-on proficiency in computer systems support, introductory programming, web fundamentals, and hardware troubleshooting inside our air-conditioned labs.",
+    idealFor: "Students preparing for our 4-year BSIT degree or technical computing roles.",
   },
   {
-    code: "ICT",
-    name: "Information and Communications Technology",
-    track: "TVL Track",
+    id: "hospitality-tourism",
+    name: "Hospitality and Tourism",
+    track: "TechPro Strand",
+    alignedCodes: ["HE"],
     summary:
-      "Builds practical computer proficiency across software productivity, introductory programming, web fundamentals, and hardware troubleshooting.",
-    idealFor: "Students aiming for our 4-year BSIT degree or immediate technical literacy.",
-  },
-  {
-    code: "HE",
-    name: "Home Economics",
-    track: "TVL Track",
-    summary:
-      "Focuses on hands-on hospitality, food preparation, service management, and livelihood skills rooted in disciplined practical training.",
-    idealFor: "Students interested in culinary preparation, food enterprise, and service trades.",
+      "Focuses on practical hospitality operations, food and beverage preparation, tourism fundamentals, and disciplined service management.",
+    idealFor: "Students interested in culinary preparation, food enterprise, tourism, and hospitality services.",
   },
 ];
 
@@ -171,9 +168,9 @@ export const BSIT_PROGRAM: BsitProgram = {
   title: "Bachelor of Science in Information Technology",
   durationYears: 4,
   tagline:
-    "Parañaque's flagship 4-year college degree preparing graduates to design, secure, and maintain real-world computing systems.",
+    "Parañaque's active 4-year college degree preparing graduates to design, secure, and maintain real-world computing systems.",
   overview:
-    "As the dedicated college degree offered at Datamex College of Saint Adeline – Parañaque, our 4-year BSIT program pairs structured computer science foundations with hands-on laboratory practice, collaborative software builds, and mentored industry practicum.",
+    "As the active undergraduate degree currently offered at Datamex College of Saint Adeline – Parañaque, our 4-year BSIT program pairs structured computer science foundations with hands-on laboratory practice, collaborative software builds, and mentored industry practicum.",
   coreCompetencies: [
     "Application & Web Systems Development",
     "Database Architecture & Information Management",
@@ -213,3 +210,13 @@ export const BSIT_PROGRAM: BsitProgram = {
     "IT Project Coordinator & QA Analyst",
   ],
 };
+
+/**
+ * Upcoming college programs announced on the 2026 Parañaque campus admission poster.
+ * Displayed separately as "Soon to Offer" (not yet active for enrollment).
+ */
+export const SOON_TO_OFFER_COLLEGE: string[] = [
+  "Criminology",
+  "Tourism",
+  "Hospitality Management",
+];

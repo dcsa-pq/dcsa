@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Wifi, Wind } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { UniformGuideSection } from "@/components/UniformGuideSection";
+import { ADMISSION_PERKS_2026 } from "@/data/admissions";
 import { CAMPUS_INFO } from "@/data/campus";
 
 export const metadata: Metadata = {
@@ -59,6 +60,29 @@ export default function CampusLifePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-8 border border-border-hairline bg-surface-stone p-6 lg:p-7">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                  Campus Comfort &amp; Connectivity
+                </p>
+                <h3 className="mt-1 font-serif text-[22px] font-semibold text-text-primary">
+                  Student Learning Amenities
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-6 text-[15px] font-semibold text-text-primary">
+                <span className="inline-flex items-center gap-2">
+                  <Wind className="h-4 w-4 text-brand-blue" aria-hidden="true" />
+                  {ADMISSION_PERKS_2026.amenities[0]}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Wifi className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
+                  {ADMISSION_PERKS_2026.amenities[1]}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

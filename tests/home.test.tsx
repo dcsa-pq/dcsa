@@ -42,6 +42,8 @@ describe("Flagship Homepage", () => {
     expect(
       screen.getByRole("heading", { name: /Upcoming Events/i })
     ).toBeInTheDocument();
+    expect(screen.getByText(/Free Tuition Fee for 1 Year/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/PHP 500/i).length).toBeGreaterThan(0);
     const articleLinks = screen
       .getAllByRole("link")
       .filter((a) => a.getAttribute("href")?.startsWith("/news-events/"));

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ExternalLink, MapPin } from "lucide-react";
+import { AdmissionPerksGrid } from "@/components/AdmissionPerksGrid";
 import { AdmissionsTabs } from "@/components/AdmissionsTabs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageHeader } from "@/components/PageHeader";
@@ -69,8 +70,27 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
+      {/* 2026 Admission Perks & DepEd Voucher Benefits */}
+      <section id="perks" className="border-t border-border-hairline bg-surface-stone py-14 lg:py-16">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="mb-8 max-w-3xl">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+              2026 Open for Admission
+            </p>
+            <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[34px]">
+              Tuition Benefits, DepEd Voucher &amp; Referral Perks
+            </h2>
+            <p className="mt-2 text-[16px] text-text-secondary">
+              Updated 2026 admission grants, Senior High School voucher coverage, referral incentives, and classroom amenities at DCSA Parañaque.
+            </p>
+          </div>
+
+          <AdmissionPerksGrid />
+        </div>
+      </section>
+
       {/* Interactive Requirements Checklist Tabs */}
-      <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
+      <section className="border-t border-border-hairline bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
@@ -88,13 +108,13 @@ export default function AdmissionsPage() {
       {/* Official Uniform Guide */}
       <UniformGuideSection
         id="uniform-guide"
-        surface="white"
+        surface="stone"
         actionHref="/campus-life"
         actionLabel="Explore Campus Life"
       />
 
       {/* FAQ Section */}
-      <section id="faq" className="border-t border-border-hairline bg-surface-stone py-16 lg:py-20">
+      <section id="faq" className="bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">

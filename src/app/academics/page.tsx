@@ -7,12 +7,13 @@ import {
   BSIT_PROGRAM,
   SHS_STRANDS,
   SHS_TRACKS,
+  SOON_TO_OFFER_COLLEGE,
 } from "@/data/academics";
 
 export const metadata: Metadata = {
   title: "Academics",
   description:
-    "Explore academic programs at Datamex College of Saint Adeline – Parañaque: Basic Education (K–10), Senior High School (ABM, HUMSS, GAS, ICT, HE), and 4-Year BS Information Technology.",
+    "Explore academic programs at Datamex College of Saint Adeline – Parañaque: Basic Education (K–10), Senior High School (Academic & TechPro Strands aligned with ABM, HUMSS, GAS, ICT, and HE), and 4-Year BS Information Technology.",
 };
 
 export default function AcademicsPage() {
@@ -113,41 +114,46 @@ export default function AcademicsPage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              Grades 11 &amp; 12 • Academic &amp; TVL Tracks
+              Grades 11 &amp; 12 • 2026 Academic &amp; TechPro Strands
             </p>
             <h2 className="mt-2 font-serif text-[30px] font-semibold text-text-primary lg:text-[36px]">
               Senior High School
             </h2>
             <p className="mt-3 text-[17px] leading-[1.7] text-text-secondary">
-              DCSA Parañaque offers five focused Senior High School strands bridging secondary mastery with collegiate study and technical readiness.
+              DCSA Parañaque offers updated 2026 Academic and TechPro Senior High School strands bridging secondary mastery with collegiate study and technical readiness.
             </p>
           </div>
 
           <div className="mt-10 space-y-12">
             {SHS_TRACKS.map((track) => {
               const strandsInTrack = SHS_STRANDS.filter((s) => s.track === track);
-              const isTvl = track === "TVL Track";
+              const isTechPro = track === "TechPro Strand";
               return (
                 <div key={track}>
                   <h3 className="border-b border-border-hairline pb-3 text-[15px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
                     {track}
                   </h3>
-                  <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
                     {strandsInTrack.map((strand) => (
                       <article
-                        key={strand.code}
+                        key={strand.id}
                         className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6"
                       >
                         <div>
-                          <span
-                            className={`inline-block border px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] ${
-                              isTvl
-                                ? "border-brand-blue text-brand-blue"
-                                : "border-brand-maroon text-brand-maroon"
-                            }`}
-                          >
-                            {strand.code}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {strand.alignedCodes.map((code) => (
+                              <span
+                                key={code}
+                                className={`inline-block border px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] ${
+                                  isTechPro
+                                    ? "border-brand-blue text-brand-blue"
+                                    : "border-brand-maroon text-brand-maroon"
+                                }`}
+                              >
+                                {code}
+                              </span>
+                            ))}
+                          </div>
                           <h4 className="mt-3 font-serif text-[21px] font-semibold leading-snug text-text-primary">
                             {strand.name}
                           </h4>
@@ -159,7 +165,7 @@ export default function AcademicsPage() {
                         <p className="mt-5 border-t border-border-hairline pt-4 text-[14px] text-text-primary">
                           <span
                             className={`font-semibold ${
-                              isTvl ? "text-brand-blue" : "text-brand-maroon"
+                              isTechPro ? "text-brand-blue" : "text-brand-maroon"
                             }`}
                           >
                             Best suited for:{" "}
@@ -258,6 +264,38 @@ export default function AcademicsPage() {
                     {stage.focus}
                   </p>
                 </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Soon to Offer College Programs */}
+          <div id="soon-to-offer" className="mt-14 border border-border-hairline bg-surface-stone p-7 lg:p-8">
+            <div className="flex flex-col justify-between gap-2 border-b border-border-hairline pb-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                  Upcoming Programs • Not Yet Open for Enrollment
+                </p>
+                <h3 className="mt-1 font-serif text-[24px] font-semibold text-text-primary">
+                  Soon to Offer
+                </h3>
+              </div>
+              <p className="text-[14px] text-text-secondary">
+                BSIT remains our sole active college degree while upcoming courses are prepared.
+              </p>
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {SOON_TO_OFFER_COLLEGE.map((program) => (
+                <div
+                  key={program}
+                  className="border border-border-hairline bg-surface-white p-5"
+                >
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-muted">
+                    Planned Course
+                  </p>
+                  <p className="mt-1.5 font-serif text-[20px] font-semibold text-text-primary">
+                    {program}
+                  </p>
+                </div>
               ))}
             </div>
           </div>

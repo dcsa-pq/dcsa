@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { CAMPUS_INFO } from "@/data/campus";
-import { ACADEMIC_PATHWAYS, BSIT_PROGRAM, SHS_STRANDS } from "@/data/academics";
+import { CAMPUS_INFO, CAMPUS_LEADERSHIP } from "@/data/campus";
+import {
+  ACADEMIC_PATHWAYS,
+  BSIT_PROGRAM,
+  SHS_STRANDS,
+  SOON_TO_OFFER_COLLEGE,
+} from "@/data/academics";
+import { ADMISSION_PERKS_2026 } from "@/data/admissions";
 import { NEWS_ARTICLES, getNewsBySlug } from "@/data/news";
 import { searchSite } from "@/lib/search";
 
 describe("Parañaque campus data invariants", () => {
-  it("uses verified Parañaque address, Facebook URL, and keeps unprovided phone/email null", () => {
+  it("uses verified Parañaque address, phone, Facebook URL, and keeps unprovided email null", () => {
     expect(CAMPUS_INFO.address).toBe(
       "8167 – Datamex Compound, Dr. A. Santos Ave., Sucat, Parañaque City, 1700"
     );
@@ -18,19 +24,31 @@ describe("Parañaque campus data invariants", () => {
     expect(CAMPUS_INFO.email).toBeNull();
   });
 
-  it("exposes strictly the 5 verified SHS strands and BSIT as the sole college degree", () => {
-    expect(SHS_STRANDS.map((s) => s.code).sort()).toEqual([
-      "ABM",
-      "GAS",
-      "HE",
-      "HUMSS",
-      "ICT",
-    ]);
+  it("exposes 2026 SHS strands with aligned codes, BSIT as sole active degree, and upcoming programs separately", () => {
+    const allCodes = SHS_STRANDS.flatMap((s) => s.alignedCodes).sort();
+    expect(allCodes).toEqual(["ABM", "GAS", "HE", "HUMSS", "ICT"]);
+    expect(SHS_STRANDS).toHaveLength(4);
     expect(ACADEMIC_PATHWAYS).toHaveLength(3);
     expect(BSIT_PROGRAM.code).toBe("BSIT");
     expect(BSIT_PROGRAM.durationYears).toBe(4);
-    const serialized = JSON.stringify({ ACADEMIC_PATHWAYS, BSIT_PROGRAM, SHS_STRANDS });
-    expect(serialized).not.toMatch(/TESDA|Hospitality Management|Fairview|Valenzuela|Caloocan/i);
+    expect(SOON_TO_OFFER_COLLEGE).toEqual([
+      "Criminology",
+      "Tourism",
+      "Hospitality Management",
+    ]);
+    const activeSerialized = JSON.stringify({ ACADEMIC_PATHWAYS, BSIT_PROGRAM });
+    expect(activeSerialized).not.toMatch(
+      /TESDA|Criminology|Hospitality Management|Fairview|Valenzuela|Caloocan/i
+    );
+    expect(JSON.stringify(CAMPUS_INFO)).not.toMatch(/Fairview|Valenzuela|Caloocan|Meycauayan|Legazpi/i);
+  });
+
+  it("includes 2026 admission perks and verified leadership directory", () => {
+    expect(ADMISSION_PERKS_2026.shsVoucher.items.join(" ")).toContain("2,500");
+    expect(ADMISSION_PERKS_2026.referralPerk.highlight).toContain("500");
+    expect(CAMPUS_LEADERSHIP.administration.some((m) => m.name.includes("Ibay"))).toBe(true);
+    expect(CAMPUS_LEADERSHIP.coordinators).toHaveLength(2);
+    expect(CAMPUS_LEADERSHIP.faculty.length).toBeGreaterThanOrEqual(8);
   });
 
   it("provides unique news slugs, real campus stories, and lookup helper", () => {
@@ -45,9 +63,10 @@ describe("Parañaque campus data invariants", () => {
 });
 
 describe("searchSite", () => {
-  it("finds BSIT, SHS strands, and news case-insensitively", () => {
+  it("finds BSIT, SHS strands, vouchers, leadership, and news case-insensitively", () => {
     expect(searchSite("bsit").some((r) => r.href.includes("/academics"))).toBe(true);
-    expect(searchSite("HUMSS").some((r) => r.title.includes("HUMSS"))).toBe(true);
+    expect(searchSite("HUMSS").some((r) => r.href.includes("/academics"))).toBe(true);
+    expect(searchSite("deped voucher").some((r) => r.href.includes("/admissions"))).toBe(true);
     expect(searchSite("enrollment").length).toBeGreaterThan(0);
   });
 

@@ -4,15 +4,21 @@ import AcademicsPage from "@/app/academics/page";
 import AdmissionsPage from "@/app/admissions/page";
 
 describe("Academics page", () => {
-  it("renders Basic Ed K–10, all 5 verified SHS strands, and 4-Year BSIT roadmap", () => {
+  it("renders Basic Ed K–10, 2026 Academic & TechPro SHS strands, active 4-Year BSIT, and Soon to Offer degrees", () => {
     render(<AcademicsPage />);
     expect(screen.getByText(/Kinder to Grade 10/i)).toBeInTheDocument();
+    expect(screen.getByText(/Business and Entrepreneurship/i)).toBeInTheDocument();
+    expect(screen.getByText(/Arts, Social Sciences, and Humanities/i)).toBeInTheDocument();
+    expect(screen.getByText(/ICT Support and Computer Programming Technologies/i)).toBeInTheDocument();
+    expect(screen.getByText(/Hospitality and Tourism/i)).toBeInTheDocument();
     for (const code of ["ABM", "HUMSS", "GAS", "ICT", "HE"]) {
-      expect(screen.getByText(new RegExp(`\\b${code}\\b`))).toBeInTheDocument();
+      expect(screen.getAllByText(new RegExp(`\\b${code}\\b`)).length).toBeGreaterThan(0);
     }
     expect(
       screen.getByRole("heading", { name: /Bachelor of Science in Information Technology/i })
     ).toBeInTheDocument();
+    expect(screen.getByText(/Soon to Offer/i)).toBeInTheDocument();
+    expect(screen.getByText(/Criminology/i)).toBeInTheDocument();
     expect(screen.getByText(/Year 1/i)).toBeInTheDocument();
     expect(screen.getByText(/Year 4/i)).toBeInTheDocument();
   });
@@ -44,8 +50,10 @@ describe("Admissions page and ARIA tabs", () => {
     expect(firstFaq).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("displays the official Senior High and College uniform guide", () => {
+  it("displays 2026 tuition perks, DepEd voucher benefits, and the official uniform guide", () => {
     render(<AdmissionsPage />);
+    expect(screen.getByText(/2026 Open for Admission/i)).toBeInTheDocument();
+    expect(screen.getByText(/No Top-Up/i)).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /Official Uniform Guide/i })
     ).toBeInTheDocument();
