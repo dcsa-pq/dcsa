@@ -10,13 +10,11 @@ export function SiteFooter() {
           {/* Campus Brand & Verified Address */}
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <div className="bg-surface-white p-1.5 shrink-0">
-                <img
-                  src="/images/dcsa-crest.png"
-                  alt="Datamex College of Saint Adeline Crest"
-                  className="h-14 w-14 object-contain"
-                />
-              </div>
+              <img
+                src="/images/dcsa-crest.png"
+                alt="Datamex College of Saint Adeline Crest"
+                className="h-16 w-16 shrink-0 object-contain"
+              />
               <div>
                 <p className="font-serif text-[20px] font-semibold leading-snug text-text-inverse">
                   {CAMPUS_INFO.name}
