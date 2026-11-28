@@ -1,0 +1,402 @@
+import Link from "next/link";
+import { ArrowRight, Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
+import { ACADEMIC_PATHWAYS, BSIT_PROGRAM } from "@/data/academics";
+import { ENROLLMENT_STEPS } from "@/data/admissions";
+import { CAMPUS_INFO } from "@/data/campus";
+import { CAMPUS_EVENTS } from "@/data/events";
+import { NEWS_ARTICLES } from "@/data/news";
+
+export default function HomePage() {
+  return (
+    <div>
+      {/* 1. Full-Bleed Campus Hero */}
+      <section className="relative flex min-h-[460px] w-full items-end bg-[#131D20] lg:min-h-[560px]">
+        <img
+          src="/images/hero-campus.jpg"
+          alt="Students walking across the sunlit courtyard of Datamex College of Saint Adeline – Parañaque"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#131D20]/85 via-[#131D20]/45 to-[#131D20]/30"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1328px] px-4 py-12 lg:px-8 lg:py-16">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-inverse-muted">
+            {CAMPUS_INFO.name} • {CAMPUS_INFO.institutionType}
+          </p>
+          <h1 className="mt-3 max-w-3xl font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-text-inverse sm:text-[44px] lg:text-[54px]">
+            {CAMPUS_INFO.motto}. From First Steps to IT Careers.
+          </h1>
+          <p className="mt-4 max-w-2xl text-[17px] leading-[1.6] text-text-inverse-muted">
+            Serving Parañaque families along Dr. A. Santos Ave., Sucat with Kinder to Grade 10 Basic Education, five Senior High School strands, and our 4-year BS Information Technology degree.
+          </p>
+        </div>
+      </section>
+
+      {/* 2. Solid Maroon 3-Button Action Strip */}
+      <section aria-label="Primary campus actions" className="bg-brand-maroon py-5 lg:py-6">
+        <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-center gap-4 px-4 lg:gap-6 lg:px-8">
+          <Link
+            href="/academics"
+            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+          >
+            Explore Programs
+          </Link>
+          <Link
+            href="/admissions"
+            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+          >
+            Admission Requirements
+          </Link>
+          <Link
+            href="/about#visit"
+            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+          >
+            Visit Parañaque Campus
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. Academic Pathways Band */}
+      <section className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+              Academic Pathways
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-[16px] text-text-secondary">
+              Three connected stages under one roof at our Sucat Road campus.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {ACADEMIC_PATHWAYS.map((pathway) => (
+              <article
+                key={pathway.id}
+                className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
+              >
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                    {pathway.levelLabel}
+                  </p>
+                  <h3 className="mt-2 font-serif text-[24px] font-semibold leading-snug text-brand-maroon">
+                    {pathway.title}
+                  </h3>
+                  <p className="mt-3 text-[16px] leading-[1.65] text-text-primary">
+                    {pathway.summary}
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-border-hairline pt-4 text-[15px] text-text-secondary">
+                    {pathway.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <ChevronRight
+                          className="mt-1 h-4 w-4 shrink-0 text-brand-maroon"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-2">
+                  <Link
+                    href={pathway.href}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                  >
+                    Learn More
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Flagship 4-Year BSIT Spotlight Band */}
+      <section className="bg-surface-charcoal py-16 text-text-inverse lg:py-20">
+        <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+          <div>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
+              Flagship 4-Year College Degree • Parañaque Branch
+            </p>
+            <h2 className="mt-3 font-serif text-[32px] font-semibold leading-[1.15] text-text-inverse lg:text-[42px]">
+              {BSIT_PROGRAM.title}
+            </h2>
+            <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-text-inverse-muted">
+              {BSIT_PROGRAM.overview}
+            </p>
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {BSIT_PROGRAM.coreCompetencies.map((comp) => (
+                <li
+                  key={comp}
+                  className="flex items-start gap-2 text-[15px] text-text-inverse"
+                >
+                  <ChevronRight
+                    className="mt-1 h-4 w-4 shrink-0 text-text-inverse-muted"
+                    aria-hidden="true"
+                  />
+                  <span>{comp}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link
+                href="/academics#college-bsit"
+                className="inline-flex items-center gap-2 border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+              >
+                Explore 4-Year BSIT Curriculum
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="overflow-hidden border border-white/15 bg-[#1f2930]">
+            <img
+              src="/images/bsit-lab.jpg"
+              alt="BSIT college students collaborating at computer laboratory workstations"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Latest Campus News Grid */}
+      <section className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <h2 className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+            Latest Campus News
+          </h2>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {NEWS_ARTICLES.slice(0, 4).map((article) => (
+              <article key={article.slug} className="group flex flex-col bg-brand-slate">
+                <Link
+                  href={`/news-events/${article.slug}`}
+                  className="flex h-full flex-col"
+                >
+                  <div className="overflow-hidden bg-[#1b2b34]">
+                    <img
+                      src={article.image}
+                      alt={article.imageAlt}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5 text-text-inverse">
+                    <div>
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-inverse-muted">
+                        {article.category}
+                      </p>
+                      <h3 className="mt-2 font-serif text-[18px] font-semibold leading-snug text-text-inverse group-hover:underline">
+                        {article.title}
+                      </h3>
+                    </div>
+                    <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-text-inverse-muted">
+                      Read Update
+                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/news-events"
+              className="inline-block border border-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+            >
+              See All News &amp; Advisories
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Distinctly Datamex Parañaque + 5-Column Campus Life Strip */}
+      <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <h2 className="font-serif text-[32px] font-normal leading-tight text-brand-maroon lg:text-[36px]">
+                Distinctly Datamex Parañaque
+              </h2>
+              <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-text-primary">
+                {CAMPUS_INFO.storyParagraphs.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+              <div className="mt-6">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                >
+                  Learn More About DCSA Parañaque
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="border border-border-hairline bg-surface-white p-8">
+              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                <img
+                  src="/images/dcsa-crest.png"
+                  alt="Official DCSA EST 2010 Heraldic Shield Crest"
+                  className="h-24 w-24 shrink-0 object-contain"
+                />
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                    {CAMPUS_INFO.institutionType} • Est. {CAMPUS_INFO.establishedYear}
+                  </p>
+                  <p className="mt-1 font-serif text-[22px] font-semibold text-text-primary">
+                    {CAMPUS_INFO.name}
+                  </p>
+                  <p className="mt-2 flex items-start gap-2 text-[14px] text-text-secondary">
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-maroon"
+                      aria-hidden="true"
+                    />
+                    <span>{CAMPUS_INFO.address}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 5-Column Portrait Strip */}
+          <div className="mt-14">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
+              <h3 className="text-[15px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                Life at Our Sucat Campus
+              </h3>
+              <Link
+                href="/campus-life"
+                className="inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+              >
+                Explore Campus Life
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {CAMPUS_INFO.campusLifeStrip.map((frame) => (
+                <Link
+                  key={frame.id}
+                  href="/campus-life"
+                  className="group block border border-border-hairline bg-surface-white"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      src={frame.image}
+                      alt={frame.imageAlt}
+                      className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <p className="font-serif text-[15px] font-semibold text-brand-maroon">
+                      {frame.title}
+                    </p>
+                    <p className="mt-1 text-[13px] leading-snug text-text-secondary">
+                      {frame.caption}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Walk-In Enrollment Guide + Upcoming Events */}
+      <section className="bg-surface-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+          {/* 3-Step Walk-In Enrollment Overview */}
+          <div className="border border-border-hairline bg-surface-stone p-7 lg:p-10">
+            <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                  Walk-In Campus Enrollment
+                </p>
+                <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[32px]">
+                  How to Enroll at DCSA Parañaque
+                </h2>
+              </div>
+              <Link
+                href="/admissions"
+                className="inline-flex items-center gap-2 border border-brand-maroon bg-brand-maroon px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
+              >
+                View Requirements Checklist
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {ENROLLMENT_STEPS.map((item) => (
+                <div key={item.step} className="bg-surface-white p-5 border border-border-hairline">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                    {item.step}
+                  </p>
+                  <h3 className="mt-1 font-serif text-[19px] font-semibold text-text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4-Column Upcoming Events */}
+          <div className="mt-16">
+            <h2 className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+              Upcoming Events
+            </h2>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {CAMPUS_EVENTS.slice(0, 4).map((evt) => (
+                <article
+                  key={evt.id}
+                  className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6 text-center"
+                >
+                  <div>
+                    <div className="mx-auto w-24 border-b border-border-hairline pb-3">
+                      <span className="block text-[13px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                        {evt.month}
+                      </span>
+                      <span className="block font-serif text-[32px] font-semibold leading-none text-brand-maroon">
+                        {evt.day}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-serif text-[18px] font-semibold leading-snug text-text-primary">
+                      {evt.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 space-y-1 text-[13px] text-text-secondary">
+                    <p className="inline-flex items-center justify-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
+                      <span>{evt.time}</span>
+                    </p>
+                    <p className="flex items-center justify-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
+                      <span>{evt.location}</span>
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-10 text-center">
+              <Link
+                href="/news-events#events"
+                className="inline-block border border-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+              >
+                See Full Campus Calendar
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,50 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import HomePage from "@/app/page";
+
+describe("Flagship Homepage", () => {
+  it("renders hero motto, 3-button maroon action strip, 3 academic pathways, and 4-year BSIT spotlight", () => {
+    render(<HomePage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /Every Student Matters/i
+    );
+    expect(screen.getByRole("link", { name: /Explore Programs/i })).toHaveAttribute(
+      "href",
+      "/academics"
+    );
+    expect(screen.getByRole("link", { name: /Admission Requirements/i })).toHaveAttribute(
+      "href",
+      "/admissions"
+    );
+    expect(screen.getByRole("link", { name: /Visit Parañaque Campus/i })).toHaveAttribute(
+      "href",
+      "/about#visit"
+    );
+    expect(
+      screen.getByRole("heading", { name: "Basic Education (Kinder – Grade 10)" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Senior High School (Grades 11 – 12)" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/BS Information Technology|4-Year BSIT/i).length
+    ).toBeGreaterThan(0);
+  });
+
+  it("renders Latest Campus News linking to detail routes, Distinctly Datamex split, and Upcoming Events", () => {
+    render(<HomePage />);
+    expect(
+      screen.getByRole("heading", { name: /Latest Campus News/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Distinctly Datamex Parañaque/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Upcoming Events/i })
+    ).toBeInTheDocument();
+    const articleLinks = screen
+      .getAllByRole("link")
+      .filter((a) => a.getAttribute("href")?.startsWith("/news-events/"));
+    expect(articleLinks.length).toBeGreaterThanOrEqual(4);
+  });
+});
