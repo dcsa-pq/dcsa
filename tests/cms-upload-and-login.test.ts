@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentType } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UnauthorizedError } from "@/lib/cms/auth";
@@ -81,6 +81,7 @@ import AdminLeadershipPage from "@/app/admin/(dashboard)/leadership/page";
 import AdminAccountsPage from "@/app/admin/(dashboard)/accounts/page";
 import AdminDashboardLoading from "@/app/admin/(dashboard)/loading";
 import { ImagePickerField } from "@/components/admin/AdminFormPrimitives";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 describe("validateImageUpload", () => {
   it("rejects non-image, svg, oversized, and empty files", () => {
@@ -282,5 +283,24 @@ describe("AdminLoginPage & AdminDashboardLayout access control", () => {
         "https://example.supabase.co/storage/v1/object/public/campus-media/cms/done.jpg"
       );
     });
+  });
+
+  it("keeps the AdminShell desktop sidebar sticky beneath the fixed-height header so it does not scroll off screen", () => {
+    const Shell = AdminShell as ComponentType<{ adminEmail: string }>;
+    const { container } = render(
+      createElement(
+        Shell,
+        { adminEmail: "admin@dcsa.edu.ph" },
+        createElement("div", null, "Long editor content")
+      )
+    );
+    const header = container.querySelector("header");
+    const aside = container.querySelector("aside");
+    expect(header?.className).toContain("sticky");
+    expect(header?.className).toContain("h-16");
+    expect(aside?.className).toContain("lg:sticky");
+    expect(aside?.className).toContain("lg:top-16");
+    expect(aside?.className).toContain("lg:h-[calc(100vh-4rem)]");
+    expect(aside?.className).toContain("lg:self-start");
   });
 });

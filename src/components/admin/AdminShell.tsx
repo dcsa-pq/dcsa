@@ -49,8 +49,8 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-surface-stone text-text-primary">
       {/* Top Workspace Header */}
-      <header className="sticky top-0 z-30 border-b-[3px] border-brand-blue bg-brand-maroon text-text-inverse">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 lg:px-6">
+      <header className="sticky top-0 z-30 h-16 border-b-[3px] border-brand-blue bg-brand-maroon text-text-inverse">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -104,9 +104,9 @@ export function AdminShell({
       </header>
 
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[260px_1fr]">
-        {/* Sidebar Navigation */}
+        {/* Sidebar Navigation (fixed height sticky beneath header on desktop) */}
         <aside
-          className={`border-r border-border-hairline bg-surface-white ${
+          className={`border-b border-border-hairline bg-surface-white lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:border-r ${
             mobileNavOpen ? "block" : "hidden lg:block"
           }`}
         >
