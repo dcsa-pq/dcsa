@@ -477,8 +477,10 @@ describe("Uncached admin queries (admin-queries.ts)", () => {
     ]);
   });
 
-  it("blocks getAdminUsersList() for non-allowlisted users without touching service client", async () => {
+  it("rejects all 6 admin query functions with UnauthorizedError for unauthenticated or non-allowlisted callers", async () => {
     process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_test";
+
+    // Case 1: Unauthenticated (getUser -> null)
     createServerClientMock.mockReturnValue({
       auth: {
         getUser: vi.fn().mockResolvedValue({ data: { user: null }, error: null }),
@@ -486,8 +488,126 @@ describe("Uncached admin queries (admin-queries.ts)", () => {
       from: vi.fn(),
     });
 
+    await expect(getAllAdminNews()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAllAdminEvents()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAllAdminStaff()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAdminSectionData()).rejects.toBeInstanceOf(UnauthorizedError);
     await expect(getAdminUsersList()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAdminOverviewStats()).rejects.toBeInstanceOf(UnauthorizedError);
     expect(createClientMock).not.toHaveBeenCalled();
+
+    // Case 2: Authenticated user NOT in public.admin_users
+    createServerClientMock.mockReturnValue({
+      auth: {
+        getUser: vi.fn().mockResolvedValue({
+          data: { user: { id: "non-admin-uid", email: "student@example.com" } },
+          error: null,
+        }),
+      },
+      from: (table: string) => {
+        if (table === "admin_users") {
+          return {
+            select: () => ({
+              eq: () => ({
+                maybeSingle: async () => ({ data: null, error: null }),
+              }),
+            }),
+          };
+        }
+        throw new Error(`Unauthorized caller should not query table: ${table}`);
+      },
+    });
+
+    await expect(getAllAdminNews()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAllAdminEvents()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAllAdminStaff()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAdminSectionData()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAdminUsersList()).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(getAdminOverviewStats()).rejects.toBeInstanceOf(UnauthorizedError);
+    expect(createClientMock).not.toHaveBeenCalled();
+  });
+
+  it("throws explicit errors on Supabase query failures instead of silently returning empty lists or isSeeded: false", async () => {
+    const mockAdminClient = (failingTable: string, mode: "error" | "throw") => ({
+      auth: {
+        getUser: vi.fn().mockResolvedValue({
+          data: { user: { id: "admin-uid-1", email: "owner@dcsa.edu.ph" } },
+          error: null,
+        }),
+      },
+      from: (table: string) => {
+        if (table === "admin_users") {
+          return {
+            select: () => ({
+              eq: () => ({
+                maybeSingle: async () => ({
+                  data: {
+                    user_id: "admin-uid-1",
+                    email: "owner@dcsa.edu.ph",
+                    display_name: "Owner",
+                  },
+                  error: null,
+                }),
+              }),
+              order: async () =>
+                failingTable === "admin_users"
+                  ? mode === "throw"
+                    ? Promise.reject(new Error("Simulated admin_users crash"))
+                    : { data: null, error: { message: "admin_users query failed" } }
+                  : { data: [], error: null },
+            }),
+          };
+        }
+
+        if (table === failingTable) {
+          if (mode === "throw") {
+            throw new Error(`Simulated ${table} outage`);
+          }
+          if (table === "site_sections") {
+            return {
+              select: async () => ({ data: null, error: { message: `${table} failed` } }),
+            };
+          }
+          const errBuilder = {
+            select: () => errBuilder,
+            order: () => errBuilder,
+            then: (resolve: (val: unknown) => void) =>
+              resolve({ data: null, error: { message: `${table} failed` } }),
+          };
+          return errBuilder;
+        }
+
+        if (table === "site_sections") {
+          return { select: async () => ({ data: [], error: null }) };
+        }
+        const okBuilder = {
+          select: () => okBuilder,
+          order: () => okBuilder,
+          then: (resolve: (val: unknown) => void) => resolve({ data: [], error: null }),
+        };
+        return okBuilder;
+      },
+    });
+
+    createServerClientMock.mockReturnValue(mockAdminClient("news_articles", "error"));
+    await expect(getAllAdminNews()).rejects.toThrow(/news_articles failed/);
+    await expect(getAdminOverviewStats()).rejects.toThrow(/news_articles failed/);
+
+    createServerClientMock.mockReturnValue(mockAdminClient("campus_events", "error"));
+    await expect(getAllAdminEvents()).rejects.toThrow(/campus_events failed/);
+
+    createServerClientMock.mockReturnValue(mockAdminClient("staff_members", "error"));
+    await expect(getAllAdminStaff()).rejects.toThrow(/staff_members failed/);
+
+    createServerClientMock.mockReturnValue(mockAdminClient("site_sections", "error"));
+    await expect(getAdminSectionData()).rejects.toThrow(/site_sections failed/);
+
+    createServerClientMock.mockReturnValue(mockAdminClient("admin_users", "error"));
+    await expect(getAdminUsersList()).rejects.toThrow(/admin_users query failed/);
+
+    createServerClientMock.mockReturnValue(mockAdminClient("news_articles", "throw"));
+    await expect(getAllAdminNews()).rejects.toThrow(/Simulated news_articles outage/);
+    await expect(getAdminOverviewStats()).rejects.toThrow(/Simulated news_articles outage/);
   });
 
   it("uses service role client in getAdminUsersList() for verified admins when service key exists", async () => {
