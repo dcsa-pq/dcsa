@@ -12,6 +12,7 @@ export interface NewsArticle {
   summary: string;
   image: string;
   imageAlt: string;
+  imageContain?: boolean;
   sourceUrl?: string;
   isSample: boolean;
   paragraphs: string[];
@@ -37,8 +38,9 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     publishedLabel: "November 27, 2026",
     summary:
       "Campus classes and office operations at DCSA Parañaque are suspended on Monday, November 30, 2026, and resume Tuesday, December 1, 2026.",
-    image: "/images/news-enrollment.jpg",
-    imageAlt: "Datamex College of Saint Adeline – Parañaque campus admissions and administrative office",
+    image: "/images/news-bonifacio.jpg",
+    imageAlt: "Official DCSA Parañaque Advisory: No Classes and Office Work on Monday, November 30 for Bonifacio Day",
+    imageContain: true,
     sourceUrl:
       "https://www.facebook.com/CollegeofStAdelineParanaque/posts/pfbid029xquCPGonu6NHydpKGxLqCtWy99CH64WnE1zPp5RjQCBxRgF3WiEnQzJnSPDcgdfl",
     isSample: false,
@@ -55,8 +57,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     publishedLabel: "October 26, 2026",
     summary:
       "Grade 11 and Grade 12 Senior High School students joined interactive sessions on AI technology, modern digital tools, and live Q&A.",
-    image: "/images/news-shs.jpg",
-    imageAlt: "Datamex Senior High School students engaged in a digital skills classroom seminar",
+    image: "/images/news-tech-tomorrow.jpg",
+    imageAlt: "Datamex Senior High School students and speaker during the Tech For Tomorrow AI and Digital Skills seminar",
     sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
     isSample: false,
     paragraphs: [
@@ -72,8 +74,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     publishedLabel: "October 19, 2026",
     summary:
       "In partnership with the PNP – Parañaque City Police Station, students, teachers, and staff practiced emergency response and campus safety protocols.",
-    image: "/images/news-basiced.jpg",
-    imageAlt: "Basic Education learners and faculty participating in guided campus instruction",
+    image: "/images/news-safety-drill.jpg",
+    imageAlt: "PNP Parañaque City officers orienting DCSA Basic Education learners and staff in the campus courtyard",
     sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
     isSample: false,
     paragraphs: [
@@ -89,8 +91,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     publishedLabel: "October 15, 2026",
     summary:
       "DCSA NSTP-CWTS and the Parañaque City DRRMO led hands-on CPR, first aid, and typhoon preparedness seminars for college and SHS students.",
-    image: "/images/news-capstone.jpg",
-    imageAlt: "College BSIT students and mentors collaborating during a campus training seminar",
+    image: "/images/news-drrmo.jpg",
+    imageAlt: "Parañaque City DRRMO facilitator conducting Basic Life Support orientation with BSIT and Senior High students",
     sourceUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
     isSample: false,
     paragraphs: [

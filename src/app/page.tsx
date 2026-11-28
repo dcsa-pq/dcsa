@@ -178,11 +178,17 @@ export default function HomePage() {
                   href={`/news-events/${article.slug}`}
                   className="flex h-full flex-col"
                 >
-                  <div className="overflow-hidden bg-[#1b2b34]">
+                  <div
+                    className={`overflow-hidden ${
+                      article.imageContain ? "bg-[#F6F3EC]" : "bg-[#1b2b34]"
+                    }`}
+                  >
                     <img
                       src={article.image}
                       alt={article.imageAlt}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className={`aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                        article.imageContain ? "object-contain p-1" : "object-cover"
+                      }`}
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5 text-text-inverse">

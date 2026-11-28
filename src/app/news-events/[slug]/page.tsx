@@ -55,11 +55,17 @@ export default async function NewsArticlePage({
 
       <article className="bg-surface-white py-14 lg:py-18">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
-          <div className="overflow-hidden border border-border-hairline bg-surface-stone">
+          <div
+            className={`overflow-hidden border border-border-hairline ${
+              article.imageContain ? "bg-[#F6F3EC]" : "bg-surface-stone"
+            }`}
+          >
             <img
               src={article.image}
               alt={article.imageAlt}
-              className="aspect-[16/9] w-full object-cover"
+              className={`w-full ${
+                article.imageContain ? "mx-auto max-h-[540px] object-contain p-3" : "aspect-[16/9] object-cover"
+              }`}
             />
           </div>
 
