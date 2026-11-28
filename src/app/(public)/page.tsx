@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AdmissionPerksGrid } from "@/components/AdmissionPerksGrid";
+import { HomeScrollOrchestrator } from "@/components/HomeScrollOrchestrator";
 import {
   getAcademicsConfig,
   getAdmissionsConfig,
@@ -33,19 +34,27 @@ export default async function HomePage() {
   const { campusLifeStrip } = campusLifeConfig;
 
   return (
-    <div>
-      {/* 1. Full-Bleed Campus Hero */}
-      <section className="relative flex min-h-[460px] w-full items-end bg-[#131D20] lg:min-h-[560px]">
-        <img
-          src={campusInfo.heroImageUrl}
-          alt={campusInfo.heroImageAlt}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+    <HomeScrollOrchestrator>
+      {/* 1. Full-Bleed Campus Hero — Fixed Viewport Backdrop */}
+      <section
+        data-scroll-hero=""
+        className="relative flex min-h-[460px] w-full items-end overflow-hidden bg-[#131D20] [clip-path:inset(0)] lg:min-h-[560px]"
+      >
+        <div data-hero-backdrop="" className="pointer-events-none fixed inset-0 z-0">
+          <img
+            src={campusInfo.heroImageUrl}
+            alt={campusInfo.heroImageAlt}
+            className="h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#131D20]/85 via-[#131D20]/45 to-[#131D20]/30"
+          />
+        </div>
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#131D20]/85 via-[#131D20]/45 to-[#131D20]/30"
-        />
-        <div className="relative z-10 mx-auto w-full max-w-[1328px] px-4 py-12 lg:px-8 lg:py-16">
+          data-scroll-hero-copy=""
+          className="relative z-10 mx-auto w-full max-w-[1328px] px-4 py-12 will-change-transform lg:px-8 lg:py-16"
+        >
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-inverse-muted">
             {campusInfo.name} • {campusInfo.institutionType}
           </p>
@@ -61,7 +70,7 @@ export default async function HomePage() {
       {/* 2. Solid Maroon 3-Button Action Strip */}
       <section
         aria-label="Primary campus actions"
-        className="border-b-[3px] border-brand-blue bg-brand-maroon py-5 lg:py-6"
+        className="relative z-10 border-b-[3px] border-brand-blue bg-brand-maroon py-5 lg:py-6"
       >
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-center gap-4 px-4 lg:gap-6 lg:px-8">
           <Link
@@ -86,9 +95,9 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Academic Pathways Band */}
-      <section className="bg-surface-white py-16 lg:py-20">
+      <section className="relative z-10 bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-          <div className="text-center">
+          <div data-scroll-heading="" className="text-center">
             <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
               Academic Pathways
             </h2>
@@ -101,6 +110,7 @@ export default async function HomePage() {
             {pathways.map((pathway) => (
               <article
                 key={pathway.id}
+                data-scroll-card=""
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
               >
                 <div>
@@ -142,9 +152,9 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Flagship 4-Year BSIT Spotlight Band (DCSA Crest Blue) */}
-      <section className="bg-brand-blue py-16 text-text-inverse lg:py-20">
+      <section data-scroll-bsit="" className="relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-20">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
-          <div>
+          <div data-scroll-heading="">
             <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
               Flagship 4-Year College Degree • Parañaque Branch
             </p>
@@ -181,24 +191,32 @@ export default async function HomePage() {
 
           <div className="overflow-hidden border border-white/15 bg-[#1f2930]">
             <img
+              data-scroll-parallax=""
               src="/images/bsit-lab.jpg"
               alt="BSIT college students collaborating at computer laboratory workstations"
-              className="aspect-[16/10] w-full object-cover"
+              className="aspect-[16/10] w-full scale-105 object-cover will-change-transform"
             />
           </div>
         </div>
       </section>
 
       {/* 5. Latest Campus News Grid */}
-      <section className="bg-surface-white py-16 lg:py-20">
+      <section className="relative z-10 bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-          <h2 className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+          <h2
+            data-scroll-heading=""
+            className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]"
+          >
             Latest Campus News
           </h2>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {newsArticles.slice(0, 4).map((article) => (
-              <article key={article.slug} className="group flex flex-col bg-brand-blue">
+              <article
+                key={article.slug}
+                data-scroll-card=""
+                className="group flex flex-col bg-brand-blue"
+              >
                 <Link
                   href={`/news-events/${article.slug}`}
                   className="flex h-full flex-col"
@@ -247,10 +265,10 @@ export default async function HomePage() {
       </section>
 
       {/* 6. Distinctly Datamex Parañaque + Campus Life Strip */}
-      <section className="border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
+      <section className="relative z-10 border-y border-border-hairline bg-surface-stone py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
+            <div data-scroll-heading="">
               <h2 className="font-serif text-[32px] font-normal leading-tight text-brand-maroon lg:text-[36px]">
                 Distinctly Datamex Parañaque
               </h2>
@@ -270,7 +288,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="border border-border-hairline bg-surface-white p-8">
+            <div data-scroll-card="" className="border border-border-hairline bg-surface-white p-8">
               <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                 <img
                   src="/images/dcsa-crest.png"
@@ -316,6 +334,7 @@ export default async function HomePage() {
                 <Link
                   key={frame.id}
                   href="/campus-life"
+                  data-scroll-card=""
                   className="group block border border-border-hairline bg-surface-white"
                 >
                   <div className="overflow-hidden">
@@ -341,10 +360,10 @@ export default async function HomePage() {
       </section>
 
       {/* 7. Walk-In Enrollment Guide + Upcoming Events */}
-      <section className="bg-surface-white py-16 lg:py-20">
+      <section className="relative z-10 bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="border border-border-hairline bg-surface-stone p-7 lg:p-10">
-            <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
+            <div data-scroll-heading="" className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
                   {perks2026.headline} • Walk-In Campus Enrollment
@@ -364,7 +383,11 @@ export default async function HomePage() {
 
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {enrollmentSteps.map((item) => (
-                <div key={item.step} className="border border-border-hairline bg-surface-white p-5">
+                <div
+                  key={item.step}
+                  data-scroll-card=""
+                  className="border border-border-hairline bg-surface-white p-5"
+                >
                   <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {item.step}
                   </p>
@@ -397,7 +420,10 @@ export default async function HomePage() {
 
           {/* 4-Column Upcoming Events */}
           <div className="mt-16">
-            <h2 className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+            <h2
+              data-scroll-heading=""
+              className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]"
+            >
               Upcoming Events
             </h2>
 
@@ -405,6 +431,7 @@ export default async function HomePage() {
               {campusEvents.slice(0, 4).map((evt) => (
                 <article
                   key={evt.id}
+                  data-scroll-card=""
                   className="flex flex-col justify-between border border-border-hairline bg-surface-white p-6 text-center"
                 >
                   <div>
@@ -446,6 +473,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-    </div>
+    </HomeScrollOrchestrator>
   );
 }

@@ -49,4 +49,18 @@ describe("Flagship Homepage", () => {
       .filter((a) => a.getAttribute("href")?.startsWith("/news-events/"));
     expect(articleLinks.length).toBeGreaterThanOrEqual(4);
   });
+
+  it("pins the hero image backdrop fixed within a clipped hero frame and wires scroll trigger markers", async () => {
+    const { container } = render(await HomePage());
+    const heroSection = container.querySelector("[data-scroll-hero]");
+    const heroBackdrop = container.querySelector("[data-hero-backdrop]");
+
+    expect(heroSection).toBeInTheDocument();
+    expect(heroSection?.className).toContain("[clip-path:inset(0)]");
+    expect(heroBackdrop).toBeInTheDocument();
+    expect(heroBackdrop?.className).toContain("fixed");
+    expect(container.querySelector("[data-scroll-hero-copy]")).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-scroll-card]").length).toBeGreaterThanOrEqual(10);
+    expect(container.querySelector("[data-scroll-parallax]")).toBeInTheDocument();
+  });
 });
