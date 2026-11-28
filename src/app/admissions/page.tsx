@@ -4,6 +4,7 @@ import { Clock, ExternalLink, MapPin } from "lucide-react";
 import { AdmissionsTabs } from "@/components/AdmissionsTabs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageHeader } from "@/components/PageHeader";
+import { UniformGuideSection } from "@/components/UniformGuideSection";
 import { ADMISSIONS_FAQS, ENROLLMENT_STEPS, REQUIREMENT_GROUPS } from "@/data/admissions";
 import { CAMPUS_INFO } from "@/data/campus";
 
@@ -84,8 +85,16 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
+      {/* Official Uniform Guide */}
+      <UniformGuideSection
+        id="uniform-guide"
+        surface="white"
+        actionHref="/campus-life"
+        actionLabel="Explore Campus Life"
+      />
+
       {/* FAQ Section */}
-      <section id="faq" className="bg-surface-white py-16 lg:py-20">
+      <section id="faq" className="border-t border-border-hairline bg-surface-stone py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">

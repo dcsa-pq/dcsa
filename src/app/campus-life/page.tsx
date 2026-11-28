@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { UniformGuideSection } from "@/components/UniformGuideSection";
 import { CAMPUS_INFO } from "@/data/campus";
 
 export const metadata: Metadata = {
@@ -116,6 +117,14 @@ export default function CampusLifePage() {
           </div>
         </div>
       </section>
+
+      {/* Official Senior High & College Uniform Guide */}
+      <UniformGuideSection
+        id="uniform-guide"
+        surface="white"
+        actionHref="/admissions"
+        actionLabel="View Admissions Guide"
+      />
     </div>
   );
 }

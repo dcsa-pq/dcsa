@@ -74,15 +74,18 @@ describe("SiteHeader and SearchDrawer", () => {
 });
 
 describe("SiteFooter", () => {
-  it("renders verified address and Facebook link while omitting null phone/email", () => {
+  it("renders verified address, phone, and Facebook link while omitting null email", () => {
     render(<SiteFooter />);
     expect(screen.getByText(/8167 – Datamex Compound/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /0926-315-0746/i })).toHaveAttribute(
+      "href",
+      "tel:09263150746"
+    );
     expect(screen.getByRole("link", { name: /Facebook/i })).toHaveAttribute(
       "href",
       "https://www.facebook.com/CollegeofStAdelineParanaque"
     );
     expect(screen.queryByText(/\bnull\b/i)).not.toBeInTheDocument();
-    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 });

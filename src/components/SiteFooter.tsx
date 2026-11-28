@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, ExternalLink, MapPin } from "lucide-react";
+import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { CAMPUS_INFO } from "@/data/campus";
 
 export function SiteFooter() {
@@ -37,8 +37,12 @@ export function SiteFooter() {
                 </span>
               </p>
               {CAMPUS_INFO.phone && (
-                <p>
-                  <a href={`tel:${CAMPUS_INFO.phone}`} className="hover:underline">
+                <p className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
+                  <a
+                    href={`tel:${CAMPUS_INFO.phone.replace(/[^+\d]/g, "")}`}
+                    className="hover:underline"
+                  >
                     {CAMPUS_INFO.phone}
                   </a>
                 </p>

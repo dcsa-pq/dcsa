@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, Compass, ExternalLink, MapPin } from "lucide-react";
+import { Clock, Compass, ExternalLink, MapPin, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { CAMPUS_INFO } from "@/data/campus";
 
@@ -143,8 +143,12 @@ export default function AboutPage() {
                 </p>
 
                 {CAMPUS_INFO.phone && (
-                  <p>
-                    <a href={`tel:${CAMPUS_INFO.phone}`} className="font-semibold text-brand-maroon hover:underline">
+                  <p className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 shrink-0 text-brand-maroon" aria-hidden="true" />
+                    <a
+                      href={`tel:${CAMPUS_INFO.phone.replace(/[^+\d]/g, "")}`}
+                      className="font-semibold text-brand-maroon hover:underline"
+                    >
                       {CAMPUS_INFO.phone}
                     </a>
                   </p>

@@ -13,6 +13,22 @@ export interface CampusLifeFrame {
   imageAlt: string;
 }
 
+export interface UniformLevelGuide {
+  label: string;
+  accent: "maroon" | "blue";
+  items: string[];
+}
+
+export interface UniformGuide {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  levels: UniformLevelGuide[];
+  note: string;
+}
+
 export interface CampusInfo {
   name: string;
   shortName: string;
@@ -40,6 +56,7 @@ export interface CampusInfo {
   vision: string;
   coreValues: Array<{ title: string; summary: string }>;
   commuteLandmarks: string[];
+  uniformGuide: UniformGuide;
   campusLifeStrip: CampusLifeFrame[];
   facilities: CampusFacility[];
 }
@@ -56,7 +73,7 @@ export const CAMPUS_INFO: CampusInfo = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=8167+Datamex+Compound+Dr.+A.+Santos+Ave.+Sucat+Paranaque+City+1700",
   facebookUrl: "https://www.facebook.com/CollegeofStAdelineParanaque",
-  phone: null,
+  phone: "0926-315-0746",
   email: null,
   officeHours: {
     note: "Walk-in admissions & registrar assistance (confirm holiday schedules on our Official Facebook Page).",
@@ -161,4 +178,34 @@ export const CAMPUS_INFO: CampusInfo = {
       imageAlt: "Campus admissions desk assisting parents and students",
     },
   ],
+  uniformGuide: {
+    eyebrow: "Suit Up for Your Future • Dress for Your Success",
+    title: "Official Uniform Guide",
+    description:
+      "Official school attire for Senior High School and College learners at Datamex College of Saint Adeline – Parañaque, designed for comfort, discipline, and campus pride.",
+    image: "/images/uniform-guide.jpg",
+    imageAlt:
+      "Datamex College of Saint Adeline – Parañaque Senior High School and College official uniforms showcase",
+    levels: [
+      {
+        label: "Senior High School",
+        accent: "blue",
+        items: [
+          "White short-sleeve collared blouse or polo with checkered tie",
+          "Checkered pleated skirt or tailored charcoal-gray trousers",
+          "Black closed school shoes and official school ID lanyard",
+        ],
+      },
+      {
+        label: "College (4-Year BSIT)",
+        accent: "maroon",
+        items: [
+          "Crisp white short-sleeve polo/blouse with solid maroon tie or neck scarf",
+          "Maroon tailored slacks or maroon pencil skirt",
+          "Black closed shoes and official college ID",
+        ],
+      },
+    ],
+    note: "Uniform fitting and distribution guidelines are confirmed at the Parañaque campus desk upon enrollment.",
+  },
 };

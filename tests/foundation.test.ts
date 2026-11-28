@@ -14,6 +14,7 @@ const REQUIRED_IMAGES = [
   "news-tech-tomorrow.jpg",
   "news-safety-drill.jpg",
   "news-drrmo.jpg",
+  "uniform-guide.jpg",
   "life-1.jpg",
   "life-2.jpg",
   "life-3.jpg",

@@ -15,10 +15,13 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Campus Life, News & Events, Article Detail, and About pages", () => {
-  it("renders Campus Life facilities and community gallery", () => {
+  it("renders Campus Life facilities, uniform guide, and community gallery", () => {
     render(<CampusLifePage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Campus Life/i);
     expect(screen.getByText(/Computer Laboratories/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Official Uniform Guide/i })
+    ).toBeInTheDocument();
   });
 
   it("filters news by category on /news-events and renders upcoming events", () => {
@@ -47,9 +50,13 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
     expect(notFoundMock).toHaveBeenCalled();
   });
 
-  it("renders About & Visit page with verified Sucat address, Google Maps, Facebook, and no null contact text", () => {
+  it("renders About & Visit page with verified Sucat address, phone, Google Maps, Facebook, and no null contact text", () => {
     render(<AboutPage />);
     expect(screen.getByText(/8167 – Datamex Compound/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /0926-315-0746/i })).toHaveAttribute(
+      "href",
+      "tel:09263150746"
+    );
     expect(screen.getByRole("link", { name: /Official Facebook/i })).toHaveAttribute(
       "href",
       "https://www.facebook.com/CollegeofStAdelineParanaque"

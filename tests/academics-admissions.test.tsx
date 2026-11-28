@@ -43,4 +43,14 @@ describe("Admissions page and ARIA tabs", () => {
     fireEvent.click(firstFaq);
     expect(firstFaq).toHaveAttribute("aria-expanded", "true");
   });
+
+  it("displays the official Senior High and College uniform guide", () => {
+    render(<AdmissionsPage />);
+    expect(
+      screen.getByRole("heading", { name: /Official Uniform Guide/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/Senior High School and College official uniforms/i)
+    ).toHaveAttribute("src", "/images/uniform-guide.jpg");
+  });
 });

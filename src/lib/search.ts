@@ -105,6 +105,14 @@ const SEARCH_INDEX: SearchResult[] = [
     href: "/campus-life",
     keywords: "campus life facilities computer laboratories classrooms student",
   },
+  {
+    id: "uniform-guide",
+    title: "Official Uniform Guide — Senior High & College",
+    category: "Admissions & Campus Life",
+    summary: "School uniform standards for Senior High School and 4-Year BSIT College learners.",
+    href: "/admissions#uniform-guide",
+    keywords: "uniform dress code attire senior high college bsit polo tie skirt slacks",
+  },
 ];
 
 export function searchSite(query: string): SearchResult[] {

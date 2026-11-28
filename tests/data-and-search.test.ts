@@ -14,7 +14,7 @@ describe("Parañaque campus data invariants", () => {
     );
     expect(CAMPUS_INFO.institutionType).toBe("Private Non-Sectarian School");
     expect(CAMPUS_INFO.motto).toBe("Every Student Matters");
-    expect(CAMPUS_INFO.phone).toBeNull();
+    expect(CAMPUS_INFO.phone).toBe("0926-315-0746");
     expect(CAMPUS_INFO.email).toBeNull();
   });
 
