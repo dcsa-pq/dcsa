@@ -6,7 +6,7 @@ import {
   SHS_STRANDS,
   SOON_TO_OFFER_COLLEGE,
 } from "@/data/academics";
-import { ADMISSION_PERKS_2026 } from "@/data/admissions";
+import { ADMISSION_PERKS_2026, ADMISSIONS_FAQS } from "@/data/admissions";
 import { NEWS_ARTICLES, getNewsBySlug } from "@/data/news";
 import { searchSite } from "@/lib/search";
 
@@ -22,6 +22,11 @@ describe("Parañaque campus data invariants", () => {
     expect(CAMPUS_INFO.motto).toBe("Every Student Matters");
     expect(CAMPUS_INFO.phone).toBe("0926-315-0746");
     expect(CAMPUS_INFO.email).toBeNull();
+    expect(CAMPUS_INFO.officeHours.weekdays).toMatch(/Monday\s*–\s*Friday/i);
+    expect(CAMPUS_INFO.officeHours.saturday).toMatch(/Closed on weekends/i);
+    const hoursFaq = ADMISSIONS_FAQS.find((f) => f.id === "faq-hours");
+    expect(hoursFaq?.answer).toMatch(/closed on weekends/i);
+    expect(hoursFaq?.answer).not.toMatch(/Saturday mornings/i);
   });
 
   it("exposes 2026 SHS strands with aligned codes, BSIT as sole active degree, and upcoming programs separately", () => {

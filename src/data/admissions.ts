@@ -224,7 +224,7 @@ export const ADMISSIONS_FAQS: FaqItem[] = [
     id: "faq-hours",
     question: "When is the Parañaque Admissions and Registrar Office open?",
     answer:
-      "Our campus desk accommodates walk-in inquiries Monday through Friday (8:00 AM – 5:00 PM) and Saturday mornings (8:00 AM – 12:00 PM), excluding declared holidays.",
+      "Our campus desk accommodates walk-in inquiries Monday through Friday (8:00 AM – 5:00 PM). The campus is closed on weekends (Saturday and Sunday) and declared holidays.",
   },
   {
     id: "faq-transferees",

@@ -178,7 +178,7 @@ export function ProfileEditor({ initialData }: { initialData: CampusProfilePaylo
               className={INPUT_CLASS}
             />
           </FormField>
-          <FormField label="Saturday Hours" required>
+          <FormField label="Weekend Schedule" required>
             <input
               type="text"
               value={data.officeHours.saturday}

@@ -79,7 +79,7 @@ export const CAMPUS_INFO: CampusInfo = {
   officeHours: {
     note: "Walk-in admissions & registrar assistance (confirm holiday schedules on our Official Facebook Page).",
     weekdays: "Monday – Friday, 8:00 AM – 5:00 PM",
-    saturday: "Saturday, 8:00 AM – 12:00 PM",
+    saturday: "Closed on weekends (Saturday – Sunday)",
   },
   storyTitle: "Every Student Matters at Datamex Parañaque",
   storyParagraphs: [
