@@ -48,12 +48,12 @@ export default async function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#131D20]/50 via-[#131D20]/62 to-[#131D20]/75"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_46%,rgba(12,20,26,0.56)_0%,rgba(12,20,26,0.32)_56%,rgba(12,20,26,0.16)_100%)]"
           />
         </div>
         <div
           data-scroll-hero-copy=""
-          className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 py-16 text-center will-change-transform lg:px-8 lg:py-24"
+          className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 py-16 text-center will-change-transform [text-shadow:0_2px_14px_rgba(0,0,0,0.55)] lg:px-8 lg:py-24"
         >
           <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-[14px]">
             Parañaque Campus
