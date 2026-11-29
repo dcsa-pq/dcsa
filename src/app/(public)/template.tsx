@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,11 +9,55 @@ let hasHydratedBefore = false;
 
 /**
  * Animates client-side route transitions across public pages while keeping
- * initial SSR first paint immediate and clearing transform cleanly so fixed
- * hero backdrops retain viewport positioning.
+ * initial SSR first paint immediate, ensuring cross-route #hash links land cleanly,
+ * and clearing transforms so fixed hero backdrops retain viewport positioning.
  */
 export default function PublicTemplate({ children }: { children: ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.location.hash) return;
+    const rawHash = window.location.hash.slice(1);
+    let targetId = rawHash;
+    try {
+      targetId = decodeURIComponent(rawHash);
+    } catch {
+      targetId = rawHash;
+    }
+    if (!targetId) return;
+
+    let rafId = 0;
+
+    const alignToHash = () => {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return false;
+      rafId = window.requestAnimationFrame(() => {
+        targetEl.scrollIntoView({ block: "start", behavior: "auto" });
+      });
+      return true;
+    };
+
+    if (alignToHash()) {
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    const surface = containerRef.current;
+    if (!surface || typeof MutationObserver === "undefined") return;
+
+    const observer = new MutationObserver(() => {
+      if (alignToHash()) {
+        observer.disconnect();
+      }
+    });
+    observer.observe(surface, { childList: true, subtree: true });
+    const stopTimer = window.setTimeout(() => observer.disconnect(), 2000);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(stopTimer);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -28,7 +72,7 @@ export default function PublicTemplate({ children }: { children: ReactNode }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!isRouteSwitch) {
+        if (!isRouteSwitch || window.location.hash) {
           return;
         }
 

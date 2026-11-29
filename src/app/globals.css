@@ -106,7 +106,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: var(--color-surface-canvas);
     color: var(--color-text-primary);
   }
@@ -130,10 +129,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
