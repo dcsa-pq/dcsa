@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2, Film, Image as ImageIcon, RotateCcw, Upload, X } from "lucide-react";
+import { emitAdminNotice } from "@/components/admin/AdminNoticeHost";
 import {
   CAMPUS_MEDIA_BUCKET,
   LOCAL_IMAGE_PRESETS,
@@ -43,10 +44,18 @@ export function AdminPageHeader({
 export function StatusBanner({
   kind,
   message,
+  notify = true,
 }: {
   kind: "error" | "success" | "info";
   message: string;
+  notify?: boolean;
 }) {
+  useEffect(() => {
+    if (notify && message) {
+      emitAdminNotice({ kind, message });
+    }
+  }, [notify, kind, message]);
+
   const styles =
     kind === "error"
       ? "border-brand-maroon bg-[#FDF3F3] text-brand-maroon"
@@ -65,6 +74,35 @@ export function StatusBanner({
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       )}
       <span>{message}</span>
+    </div>
+  );
+}
+
+export function SaveSectionFooter({
+  busy,
+  idleLabel,
+  busyLabel,
+  feedback,
+}: {
+  busy: boolean;
+  idleLabel: string;
+  busyLabel: string;
+  feedback: { kind: "success" | "error"; message: string } | null;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <button
+        type="submit"
+        disabled={busy}
+        className="border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse hover:bg-brand-maroon-dark disabled:opacity-60"
+      >
+        {busy ? busyLabel : idleLabel}
+      </button>
+      {feedback && (
+        <div className="min-w-[260px] flex-1">
+          <StatusBanner kind={feedback.kind} message={feedback.message} notify={false} />
+        </div>
+      )}
     </div>
   );
 }

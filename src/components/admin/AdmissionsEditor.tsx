@@ -4,7 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { saveAdmissionsConfigAction } from "@/app/admin/actions/sections";
-import { FormField, INPUT_CLASS, StatusBanner } from "@/components/admin/AdminFormPrimitives";
+import {
+  FormField,
+  INPUT_CLASS,
+  SaveSectionFooter,
+  StatusBanner,
+} from "@/components/admin/AdminFormPrimitives";
 import type { AdmissionsConfigPayload } from "@/lib/cms/schemas";
 
 export function AdmissionsEditor({ initialData }: { initialData: AdmissionsConfigPayload }) {
@@ -564,13 +569,12 @@ export function AdmissionsEditor({ initialData }: { initialData: AdmissionsConfi
         </div>
       </section>
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse hover:bg-brand-maroon-dark disabled:opacity-60"
-      >
-        {busy ? "Saving..." : "Save Admissions & Perks Live"}
-      </button>
+      <SaveSectionFooter
+        busy={busy}
+        idleLabel="Save Admissions & Perks Live"
+        busyLabel="Saving..."
+        feedback={feedback}
+      />
     </form>
   );
 }

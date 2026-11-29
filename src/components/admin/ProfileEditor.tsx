@@ -8,6 +8,7 @@ import {
   FormField,
   ImagePickerField,
   INPUT_CLASS,
+  SaveSectionFooter,
   StatusBanner,
   VideoPickerField,
 } from "@/components/admin/AdminFormPrimitives";
@@ -391,13 +392,12 @@ export function ProfileEditor({ initialData }: { initialData: CampusProfilePaylo
         </div>
       </section>
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse hover:bg-brand-maroon-dark disabled:opacity-60"
-      >
-        {busy ? "Saving Changes..." : "Save Campus Profile Live"}
-      </button>
+      <SaveSectionFooter
+        busy={busy}
+        idleLabel="Save Campus Profile Live"
+        busyLabel="Saving Changes..."
+        feedback={feedback}
+      />
     </form>
   );
 }

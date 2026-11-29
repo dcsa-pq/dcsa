@@ -4,7 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { saveAcademicsConfigAction } from "@/app/admin/actions/sections";
-import { FormField, INPUT_CLASS, StatusBanner } from "@/components/admin/AdminFormPrimitives";
+import {
+  FormField,
+  INPUT_CLASS,
+  SaveSectionFooter,
+  StatusBanner,
+} from "@/components/admin/AdminFormPrimitives";
 import type { AcademicsConfigPayload } from "@/lib/cms/schemas";
 
 const SHS_CODES = ["ABM", "HUMSS", "GAS", "ICT", "HE"] as const;
@@ -427,13 +432,12 @@ export function AcademicsEditor({ initialData }: { initialData: AcademicsConfigP
         </FormField>
       </section>
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse hover:bg-brand-maroon-dark disabled:opacity-60"
-      >
-        {busy ? "Saving..." : "Save Academics & Strands Live"}
-      </button>
+      <SaveSectionFooter
+        busy={busy}
+        idleLabel="Save Academics & Strands Live"
+        busyLabel="Saving..."
+        feedback={feedback}
+      />
     </form>
   );
 }

@@ -41,7 +41,7 @@ export default async function HomePage() {
         data-scroll-hero=""
         className="relative flex min-h-[520px] w-full items-center justify-center overflow-hidden bg-[#131D20] [clip-path:inset(0)] lg:min-h-[660px]"
       >
-        <div data-hero-backdrop="" className="pointer-events-none fixed inset-0 z-0">
+        <div data-hero-backdrop="" className="pointer-events-none absolute inset-0 z-0 md:fixed">
           <HeroVideo
             videoUrl={campusInfo.heroVideoUrl}
             posterUrl={campusInfo.heroImageUrl}

@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions/auth";
+import { AdminNoticeHost } from "@/components/admin/AdminNoticeHost";
 
 const ADMIN_NAV = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
@@ -140,6 +141,7 @@ export function AdminShell({
         {/* Workspace Content */}
         <main className="min-w-0">{children}</main>
       </div>
+      <AdminNoticeHost />
     </div>
   );
 }

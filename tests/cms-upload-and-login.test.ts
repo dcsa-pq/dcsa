@@ -80,7 +80,7 @@ import AdminCampusLifePage from "@/app/admin/(dashboard)/campus-life/page";
 import AdminLeadershipPage from "@/app/admin/(dashboard)/leadership/page";
 import AdminAccountsPage from "@/app/admin/(dashboard)/accounts/page";
 import AdminDashboardLoading from "@/app/admin/(dashboard)/loading";
-import { ImagePickerField } from "@/components/admin/AdminFormPrimitives";
+import { ImagePickerField, SaveSectionFooter, StatusBanner } from "@/components/admin/AdminFormPrimitives";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 describe("validateImageUpload", () => {
@@ -302,5 +302,37 @@ describe("AdminLoginPage & AdminDashboardLayout access control", () => {
     expect(aside?.className).toContain("lg:top-16");
     expect(aside?.className).toContain("lg:h-[calc(100vh-4rem)]");
     expect(aside?.className).toContain("lg:self-start");
+  });
+
+  it("displays a dismissible floating save notice inside AdminShell when StatusBanner reports saved changes", async () => {
+    const Shell = AdminShell as ComponentType<{ adminEmail: string }>;
+    render(
+      createElement(
+        Shell,
+        { adminEmail: "admin@dcsa.edu.ph" },
+        createElement(
+          "div",
+          null,
+          createElement(StatusBanner, {
+            kind: "success",
+            message: "Campus profile and homepage hero saved live.",
+          }),
+          createElement(SaveSectionFooter, {
+            busy: false,
+            idleLabel: "Save Campus Profile Live",
+            busyLabel: "Saving...",
+            feedback: {
+              kind: "success",
+              message: "Campus profile and homepage hero saved live.",
+            },
+          })
+        )
+      )
+    );
+
+    expect(await screen.findByText("Changes Saved")).toBeInTheDocument();
+    const dismissBtn = screen.getByRole("button", { name: /Dismiss save notice/i });
+    fireEvent.click(dismissBtn);
+    expect(screen.queryByText("Changes Saved")).not.toBeInTheDocument();
   });
 });

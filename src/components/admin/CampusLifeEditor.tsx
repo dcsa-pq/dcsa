@@ -8,6 +8,7 @@ import {
   FormField,
   ImagePickerField,
   INPUT_CLASS,
+  SaveSectionFooter,
   StatusBanner,
 } from "@/components/admin/AdminFormPrimitives";
 import type { CampusLifeConfigPayload } from "@/lib/cms/schemas";
@@ -430,13 +431,12 @@ export function CampusLifeEditor({ initialData }: { initialData: CampusLifeConfi
         </FormField>
       </section>
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="border border-brand-maroon bg-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse hover:bg-brand-maroon-dark disabled:opacity-60"
-      >
-        {busy ? "Saving..." : "Save Campus Life & Uniforms Live"}
-      </button>
+      <SaveSectionFooter
+        busy={busy}
+        idleLabel="Save Campus Life & Uniforms Live"
+        busyLabel="Saving..."
+        feedback={feedback}
+      />
     </form>
   );
 }
