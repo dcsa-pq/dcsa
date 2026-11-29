@@ -73,7 +73,7 @@ export default async function HomePage() {
       {/* 2. Solid Maroon 3-Button Action Strip */}
       <section
         aria-label="Primary campus actions"
-        className="relative z-10 border-b-[3px] border-brand-blue bg-brand-maroon py-6 lg:py-7"
+        className="relative z-10 select-none border-b-[3px] border-brand-blue bg-brand-maroon py-6 lg:py-7"
       >
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-center gap-4 px-4 lg:gap-6 lg:px-8">
           <Link

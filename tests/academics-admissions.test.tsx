@@ -74,7 +74,10 @@ describe("Admissions page and ARIA tabs", () => {
       screen.getByRole("heading", { name: /Official Uniform Guide/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByAltText(/Senior High School and College official uniforms/i)
-    ).toHaveAttribute("src", "/images/uniform-guide.jpg");
+      screen.getByAltText(/Senior High School female and male official uniforms/i)
+    ).toHaveAttribute("src", "/images/uniform-shs.png");
+    expect(
+      screen.getByAltText(/College 4-Year BSIT male and female official uniforms/i)
+    ).toHaveAttribute("src", "/images/uniform-college.png");
   });
 });

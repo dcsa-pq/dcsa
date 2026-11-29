@@ -327,69 +327,79 @@ export function CampusLifeEditor({ initialData }: { initialData: CampusLifeConfi
           />
         </FormField>
 
-        <ImagePickerField
-          label="Uniform Guide Image"
-          value={data.uniformGuide.image}
-          onChange={(url) =>
-            setData({
-              ...data,
-              uniformGuide: { ...data.uniformGuide, image: url },
-            })
-          }
-        />
-
-        <FormField label="Image Alt Description" required>
-          <input
-            type="text"
-            value={data.uniformGuide.imageAlt}
-            onChange={(e) =>
-              setData({
-                ...data,
-                uniformGuide: { ...data.uniformGuide, imageAlt: e.target.value },
-              })
-            }
-            className={INPUT_CLASS}
-          />
-        </FormField>
-
         <div className="grid gap-4 md:grid-cols-2">
-          {data.uniformGuide.levels.map((level, idx) => (
-            <div key={idx} className="space-y-2 border border-border-hairline bg-surface-stone p-4">
-              <FormField label="Academic Level Label" required>
-                <input
-                  type="text"
-                  value={level.label}
-                  onChange={(e) => {
+          {data.uniformGuide.levels.map((level, idx) => {
+            const fallbackImage =
+              level.accent === "blue" || idx === 0
+                ? "/images/uniform-shs.png"
+                : "/images/uniform-college.png";
+            const fallbackAlt = `${level.label} official uniform at Datamex College of Saint Adeline – Parañaque`;
+            return (
+              <div key={idx} className="space-y-3 border border-border-hairline bg-surface-stone p-4">
+                <FormField label="Academic Level Label" required>
+                  <input
+                    type="text"
+                    value={level.label}
+                    onChange={(e) => {
+                      const nextLevels = [...data.uniformGuide.levels];
+                      nextLevels[idx] = { ...nextLevels[idx], label: e.target.value };
+                      setData({
+                        ...data,
+                        uniformGuide: { ...data.uniformGuide, levels: nextLevels },
+                      });
+                    }}
+                    className={INPUT_CLASS}
+                  />
+                </FormField>
+                <ImagePickerField
+                  label={`${level.label || "Level"} Uniform Image`}
+                  hint="Transparent PNG cutouts float directly on the page background."
+                  value={level.image ?? fallbackImage}
+                  onChange={(url) => {
                     const nextLevels = [...data.uniformGuide.levels];
-                    nextLevels[idx] = { ...nextLevels[idx], label: e.target.value };
+                    nextLevels[idx] = { ...nextLevels[idx], image: url };
                     setData({
                       ...data,
                       uniformGuide: { ...data.uniformGuide, levels: nextLevels },
                     });
                   }}
-                  className={INPUT_CLASS}
                 />
-              </FormField>
-              <FormField label="Uniform Guidelines (one per line)" required>
-                <textarea
-                  rows={4}
-                  value={level.items.join("\n")}
-                  onChange={(e) => {
-                    const nextLevels = [...data.uniformGuide.levels];
-                    nextLevels[idx] = {
-                      ...nextLevels[idx],
-                      items: e.target.value.split("\n"),
-                    };
-                    setData({
-                      ...data,
-                      uniformGuide: { ...data.uniformGuide, levels: nextLevels },
-                    });
-                  }}
-                  className={INPUT_CLASS}
-                />
-              </FormField>
-            </div>
-          ))}
+                <FormField label="Image Alt Description">
+                  <input
+                    type="text"
+                    value={level.imageAlt ?? fallbackAlt}
+                    onChange={(e) => {
+                      const nextLevels = [...data.uniformGuide.levels];
+                      nextLevels[idx] = { ...nextLevels[idx], imageAlt: e.target.value };
+                      setData({
+                        ...data,
+                        uniformGuide: { ...data.uniformGuide, levels: nextLevels },
+                      });
+                    }}
+                    className={INPUT_CLASS}
+                  />
+                </FormField>
+                <FormField label="Uniform Guidelines (one per line)" required>
+                  <textarea
+                    rows={4}
+                    value={level.items.join("\n")}
+                    onChange={(e) => {
+                      const nextLevels = [...data.uniformGuide.levels];
+                      nextLevels[idx] = {
+                        ...nextLevels[idx],
+                        items: e.target.value.split("\n"),
+                      };
+                      setData({
+                        ...data,
+                        uniformGuide: { ...data.uniformGuide, levels: nextLevels },
+                      });
+                    }}
+                    className={INPUT_CLASS}
+                  />
+                </FormField>
+              </div>
+            );
+          })}
         </div>
 
         <FormField label="Footer Note" required>

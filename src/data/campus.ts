@@ -16,6 +16,8 @@ export interface CampusLifeFrame {
 export interface UniformLevelGuide {
   label: string;
   accent: "maroon" | "blue";
+  image?: string;
+  imageAlt?: string;
   items: string[];
 }
 
@@ -23,8 +25,8 @@ export interface UniformGuide {
   eyebrow: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   levels: UniformLevelGuide[];
   note: string;
 }
@@ -190,6 +192,9 @@ export const CAMPUS_INFO: CampusInfo = {
       {
         label: "Senior High School",
         accent: "blue",
+        image: "/images/uniform-shs.png",
+        imageAlt:
+          "Datamex College of Saint Adeline – Parañaque Senior High School female and male official uniforms",
         items: [
           "White short-sleeve collared blouse or polo with checkered tie",
           "Checkered pleated skirt or tailored charcoal-gray trousers",
@@ -199,6 +204,9 @@ export const CAMPUS_INFO: CampusInfo = {
       {
         label: "College (4-Year BSIT)",
         accent: "maroon",
+        image: "/images/uniform-college.png",
+        imageAlt:
+          "Datamex College of Saint Adeline – Parañaque College 4-Year BSIT male and female official uniforms",
         items: [
           "Crisp white short-sleeve polo/blouse with solid maroon tie or neck scarf",
           "Maroon tailored slacks or maroon pencil skirt",

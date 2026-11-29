@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { DragGuard } from "@/components/DragGuard";
 import PublicTemplate from "@/app/(public)/template";
 import PublicLoading from "@/app/(public)/loading";
 import NewsArticleLoading from "@/app/(public)/news-events/[slug]/loading";
@@ -209,5 +210,37 @@ describe("Public route streaming loading skeletons", () => {
     const articleStatus = articleContainer.querySelector('[role="status"][aria-busy="true"]');
     expect(articleStatus).toBeInTheDocument();
     expect(articleContainer.querySelectorAll(".dcsa-skeleton, .dcsa-skeleton-dark").length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe("DragGuard", () => {
+  it("prevents native dragstart on links, images, SVGs, and buttons while allowing input dragging", () => {
+    render(
+      <>
+        <DragGuard />
+        <a href="#top">
+          <img src="/images/dcsa-crest.png" alt="Crest" />
+        </a>
+        <svg data-testid="icon" />
+        <button type="button">Action</button>
+        <input type="text" aria-label="Editable input" />
+      </>
+    );
+
+    const link = screen.getByRole("link");
+    const img = screen.getByAltText("Crest");
+    const icon = screen.getByTestId("icon");
+    const btn = screen.getByRole("button", { name: "Action" });
+    const input = screen.getByLabelText("Editable input");
+
+    for (const el of [link, img, icon, btn]) {
+      const ev = new Event("dragstart", { bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      expect(ev.defaultPrevented).toBe(true);
+    }
+
+    const inputEv = new Event("dragstart", { bubbles: true, cancelable: true });
+    input.dispatchEvent(inputEv);
+    expect(inputEv.defaultPrevented).toBe(false);
   });
 });

@@ -11,6 +11,8 @@ export const LOCAL_IMAGE_PRESETS = [
   { label: "Campus Hero Courtyard", value: "/images/hero-campus.jpg" },
   { label: "BSIT Computer Lab", value: "/images/bsit-lab.jpg" },
   { label: "4th-Year BSIT OJT Orientation", value: "/images/news-ojt-orientation.jpg" },
+  { label: "Senior High School Uniform Cutout", value: "/images/uniform-shs.png" },
+  { label: "College (BSIT) Uniform Cutout", value: "/images/uniform-college.png" },
   { label: "Uniform Guide Collage", value: "/images/uniform-guide.jpg" },
   { label: "DCSA Official Crest", value: "/images/dcsa-crest.png" },
   { label: "Bonifacio Day Advisory", value: "/images/news-bonifacio.jpg" },

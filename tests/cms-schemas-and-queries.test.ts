@@ -214,6 +214,20 @@ describe("CMS Zod schemas & slug normalization", () => {
     expect(admissionsConfigSchema.safeParse(admissions).success).toBe(true);
     expect(academicsConfigSchema.safeParse(academics).success).toBe(true);
     expect(campusLifeConfigSchema.safeParse(campusLife).success).toBe(true);
+    // Legacy uniformGuide payloads without per-level images still validate cleanly
+    expect(
+      campusLifeConfigSchema.safeParse({
+        ...campusLife,
+        uniformGuide: {
+          ...campusLife.uniformGuide,
+          levels: campusLife.uniformGuide.levels.map(({ label, accent, items }) => ({
+            label,
+            accent,
+            items,
+          })),
+        },
+      }).success
+    ).toBe(true);
 
     // CampusProfilePayload parity checks
     expect(profile.heroImageUrl).toBe("/images/hero-campus.jpg");

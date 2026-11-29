@@ -219,14 +219,16 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
             </svg>
             <Link
               href="/"
+              draggable={false}
               aria-label="Datamex College of Saint Adeline – Parañaque Home"
-              className="relative z-10 flex items-center gap-3 py-3 lg:min-h-[126px] lg:gap-2.5 lg:px-4 lg:pt-3.5 lg:pb-7 xl:min-h-[140px] xl:gap-3 xl:px-6 xl:pt-4 xl:pb-7"
+              className="relative z-10 flex items-center gap-3 select-none py-3 lg:min-h-[126px] lg:gap-2.5 lg:px-4 lg:pt-3.5 lg:pb-7 xl:min-h-[140px] xl:gap-3 xl:px-6 xl:pt-4 xl:pb-7"
             >
               <img
                 src="/images/dcsa-crest.png"
                 alt="Datamex College of Saint Adeline – Parañaque Crest"
                 width={62}
                 height={62}
+                draggable={false}
                 decoding="async"
                 className="h-11 w-11 shrink-0 object-contain lg:h-[48px] lg:w-[48px] xl:h-[62px] xl:w-[62px]"
               />

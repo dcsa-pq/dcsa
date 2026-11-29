@@ -372,13 +372,15 @@ export const campusLifeConfigSchema = z.object({
     eyebrow: nonEmptyString,
     title: nonEmptyString,
     description: nonEmptyString,
-    image: mediaPathOrUrlSchema,
-    imageAlt: nonEmptyString,
+    image: mediaPathOrUrlSchema.optional(),
+    imageAlt: nonEmptyString.optional(),
     levels: z
       .array(
         z.object({
           label: nonEmptyString,
           accent: z.enum(["maroon", "blue"]),
+          image: mediaPathOrUrlSchema.optional(),
+          imageAlt: nonEmptyString.optional(),
           items: z.array(nonEmptyString).min(1),
         })
       )

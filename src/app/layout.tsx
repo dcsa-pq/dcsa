@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
+import { DragGuard } from "@/components/DragGuard";
 import "./globals.css";
 
 const sourceSerif = Source_Serif_4({
@@ -33,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface-canvas text-text-primary font-sans antialiased">
+        <DragGuard />
         {children}
       </body>
     </html>

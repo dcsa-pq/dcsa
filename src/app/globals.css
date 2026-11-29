@@ -155,6 +155,32 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  a,
+  img,
+  svg,
+  video,
+  button {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  header,
+  nav,
+  button,
+  img,
+  svg {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
