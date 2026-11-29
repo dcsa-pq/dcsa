@@ -125,7 +125,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
     <header className="relative z-40 w-full bg-surface-white">
       {/* Tier 1: Institutional Maroon Utility Bar */}
       <div className="border-b-[3px] border-brand-blue bg-brand-maroon text-text-inverse">
-        <div className="mx-auto flex min-h-[42px] max-w-[1328px] items-center justify-between gap-3 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] lg:grid lg:grid-cols-[1fr_290px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:px-8">
+        <div className="mx-auto flex min-h-[42px] max-w-[1328px] items-center justify-between gap-3 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] lg:grid lg:grid-cols-[1fr_280px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:px-8">
           <div className="flex items-center gap-4 lg:justify-start xl:gap-5">
             <Link href="/news-events" className="whitespace-nowrap hover:underline">
               News
@@ -151,9 +151,6 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
               Official Facebook
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <Link href="/about#visit" className="hidden whitespace-nowrap hover:underline xl:inline">
-              Visit Campus
-            </Link>
             <button
               ref={searchButtonRef}
               type="button"
@@ -180,7 +177,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
       <div className="border-b border-border-hairline bg-surface-white">
         <nav
           aria-label="Main navigation"
-          className="mx-auto grid max-w-[1328px] grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[1fr_290px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:gap-4 xl:px-8"
+          className="mx-auto grid max-w-[1328px] grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[1fr_280px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:gap-4 xl:px-8"
         >
           {/* Left Nav (Desktop) */}
           <ul className="hidden items-center gap-3.5 lg:flex lg:justify-start xl:gap-7">
@@ -207,7 +204,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
           {/* Centered Architectural Shield Crest spanning from top:0 */}
           <div
             data-header-shield=""
-            className="relative z-40 justify-self-start lg:absolute lg:left-1/2 lg:top-0 lg:w-[290px] lg:-translate-x-1/2 lg:drop-shadow-[0_6px_14px_rgba(0,0,0,0.08)] xl:w-[340px]"
+            className="relative z-40 justify-self-start lg:absolute lg:left-1/2 lg:top-0 lg:w-[280px] lg:-translate-x-1/2 lg:drop-shadow-[0_6px_14px_rgba(0,0,0,0.08)] xl:w-[340px]"
           >
             <Link
               href="/"
@@ -234,8 +231,8 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
           <div aria-hidden="true" className="hidden lg:block" />
 
           {/* Right Nav (Desktop) */}
-          <div className="hidden items-center justify-end gap-3 lg:flex xl:gap-7">
-            <ul className="flex items-center gap-3 xl:gap-7">
+          <div className="hidden items-center justify-end gap-2 lg:flex xl:gap-7">
+            <ul className="flex items-center gap-2 xl:gap-7">
               {RIGHT_NAV.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -243,7 +240,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`inline-block whitespace-nowrap border-b-2 py-4 text-[15px] font-semibold uppercase tracking-[0.05em] transition-colors duration-150 lg:text-[16px] ${
+                      className={`inline-block whitespace-nowrap border-b-2 py-4 text-[15px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 lg:text-[16px] xl:tracking-[0.05em] ${
                         active
                           ? "border-brand-maroon text-brand-maroon"
                           : "border-transparent text-text-secondary hover:border-brand-maroon hover:text-brand-maroon"
@@ -256,10 +253,10 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
               })}
             </ul>
             <Link
-              href="/about#visit"
-              className="whitespace-nowrap border border-brand-maroon px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse xl:px-5 xl:py-2.5 xl:text-[14px]"
+              href="/admissions#perks"
+              className="whitespace-nowrap border border-brand-maroon bg-brand-maroon px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:border-brand-maroon-dark hover:bg-brand-maroon-dark xl:px-5 xl:py-2.5 xl:text-[14px] xl:tracking-[0.08em]"
             >
-              Visit Us
+              Enroll Now
             </Link>
           </div>
 
@@ -323,11 +320,11 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
             </ul>
             <div className="mt-4 flex flex-wrap gap-3 border-t border-border-hairline pt-4">
               <Link
-                href="/about#visit"
+                href="/admissions#perks"
                 onClick={() => closeMobile({ restoreFocus: false })}
                 className="border border-brand-maroon bg-brand-maroon px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse"
               >
-                Visit Sucat Campus
+                Enroll Now
               </Link>
               <a
                 href={campusInfo.facebookUrl}

@@ -38,6 +38,11 @@ describe("SiteHeader and SearchDrawer", () => {
       "href",
       "/news-events"
     );
+    expect(screen.queryByRole("link", { name: /^Visit Us$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Visit Campus$/i })).not.toBeInTheDocument();
+    const enrollBtn = screen.getByRole("link", { name: /^Enroll Now$/i });
+    expect(enrollBtn).toHaveAttribute("href", "/admissions#perks");
+    expect(enrollBtn.className).toContain("bg-brand-maroon");
   });
 
   it("opens SearchDrawer above crest, keeps focus on Clear, traps Tab, and restores focus on Escape", () => {
