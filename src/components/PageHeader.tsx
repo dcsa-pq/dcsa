@@ -15,8 +15,19 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHeaderProps) {
   return (
-    <section className="border-b border-border-hairline bg-surface-stone py-14 lg:py-18">
-      <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+    <section className="relative overflow-hidden border-b border-border-hairline bg-surface-stone py-14 lg:py-18">
+      <div
+        aria-hidden="true"
+        data-pageheader-laurel=""
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      >
+        <img
+          src="/images/dcsa-laurel-watermark.png"
+          alt=""
+          className="absolute -bottom-8 -right-6 w-[180px] max-w-none -rotate-12 opacity-[0.065] sm:-bottom-10 sm:right-2 sm:w-[220px] lg:-bottom-12 lg:right-8 lg:w-[250px]"
+        />
+      </div>
+      <div className="relative z-10 mx-auto max-w-[1328px] px-4 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-[14px] text-text-secondary">
           <Link href="/" className="font-medium hover:text-brand-maroon hover:underline">
             Home

@@ -55,7 +55,10 @@ export default async function HomePage() {
           data-scroll-hero-copy=""
           className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 py-16 text-center will-change-transform lg:px-8 lg:py-24"
         >
-          <h1 className="max-w-4xl font-serif text-[38px] font-bold leading-[1.08] tracking-tight text-text-inverse sm:text-[52px] lg:text-[62px]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-[14px]">
+            Parañaque Campus
+          </p>
+          <h1 className="mt-3 max-w-4xl font-serif text-[38px] font-bold leading-[1.08] tracking-tight text-text-inverse sm:text-[52px] lg:text-[62px]">
             {campusInfo.heroTitle}
           </h1>
           {campusInfo.heroSubtitle && (
@@ -148,7 +151,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Flagship 4-Year BSIT Spotlight Band (DCSA Crest Blue) */}
-      <section data-scroll-bsit="" className="relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-22">
+      <section data-scroll-bsit="" className="dcsa-blue-hatch relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-22">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
           <div data-scroll-heading="">
             <h2 className="font-serif text-[34px] font-semibold leading-[1.12] text-text-inverse lg:text-[46px]">
@@ -194,8 +197,19 @@ export default async function HomePage() {
       </section>
 
       {/* 5. Latest Campus News Grid */}
-      <section className="relative z-10 bg-surface-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
+      <section className="relative z-10 overflow-hidden bg-[#F7F7F7] py-16 lg:py-20">
+        <div
+          aria-hidden="true"
+          data-crest-watermark=""
+          className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+        >
+          <img
+            src="/images/dcsa-crest-watermark.png"
+            alt=""
+            className="absolute -right-28 top-6 w-[440px] max-w-none opacity-[0.06] sm:-right-20 sm:w-[540px] lg:-right-12 lg:-top-4 lg:w-[640px] xl:right-[-2%] xl:-top-6 xl:w-[680px]"
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1328px] px-4 lg:px-8">
           <h2
             data-scroll-heading=""
             className="text-center text-[24px] font-semibold uppercase tracking-[0.07em] text-text-secondary lg:text-[28px]"
@@ -358,7 +372,11 @@ export default async function HomePage() {
       {/* 7. Walk-In Enrollment Guide + Upcoming Events */}
       <section className="relative z-10 bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-          <div className="border border-border-hairline bg-surface-stone p-7 lg:p-10">
+          <div
+            data-admissions-guide=""
+            className="dcsa-paper-grain relative overflow-hidden border border-border-hairline bg-surface-stone p-7 lg:p-10"
+          >
+            <div className="relative z-10">
             <div data-scroll-heading="" className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
@@ -410,7 +428,8 @@ export default async function HomePage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-              <AdmissionPerksGrid perks={perks2026} />
+              <AdmissionPerksGrid perks={perks2026} compact detailsHref="/admissions#perks" />
+            </div>
             </div>
           </div>
 

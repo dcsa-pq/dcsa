@@ -11,13 +11,17 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("SiteHeader and SearchDrawer", () => {
-  it("renders centered top-0 DCSA crest shield spanning both header tiers and 16px desktop nav links", () => {
+  it("renders centered top-0 DCSA curved shield wordmark spanning both header tiers and 16px desktop nav links", () => {
     const { container } = render(<SiteHeader />);
     expect(screen.getByAltText(/Datamex College of Saint Adeline/i)).toBeInTheDocument();
     const shield = container.querySelector("[data-header-shield]");
     expect(shield).toBeInTheDocument();
     expect(shield?.className).toContain("lg:top-0");
     expect(shield?.className).toContain("lg:absolute");
+    expect(shield?.className).toContain("xl:w-[356px]");
+    expect(shield).toHaveTextContent(/DATAMEX COLLEGE OF/i);
+    expect(shield).toHaveTextContent(/SAINT ADELINE/i);
+    expect(shield?.querySelector("[data-header-wordmark]")).toBeInTheDocument();
 
     const aboutLink = screen.getByRole("link", { name: /^About$/i });
     expect(aboutLink).toHaveAttribute("href", "/about");
@@ -105,7 +109,15 @@ describe("SiteHeader and SearchDrawer", () => {
 
 describe("SiteFooter", () => {
   it("renders verified address, phone, and Facebook link while omitting null email", () => {
-    render(<SiteFooter />);
+    const { container } = render(<SiteFooter />);
+    const footer = container.querySelector("footer");
+    expect(footer?.className).toContain("dcsa-footer-weave");
+    const footerWatermark = footer?.querySelector("[data-footer-watermark]");
+    expect(footerWatermark).toHaveAttribute("aria-hidden", "true");
+    expect(footerWatermark?.querySelector("img")).toHaveAttribute(
+      "src",
+      "/images/dcsa-crest-watermark.png"
+    );
     expect(screen.getByText(/8167 – Datamex Compound/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /0926-315-0746/i })).toHaveAttribute(
       "href",

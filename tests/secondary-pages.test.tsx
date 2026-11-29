@@ -17,7 +17,14 @@ vi.mock("next/navigation", () => ({
 
 describe("Campus Life, News & Events, Article Detail, and About pages", () => {
   it("renders Campus Life facilities, aircon/wifi amenities, uniform guide, and community gallery", async () => {
-    render(await CampusLifePage());
+    const { container } = render(await CampusLifePage());
+    const laurel = container.querySelector("[data-pageheader-laurel]");
+    expect(laurel).toBeInTheDocument();
+    expect(laurel).toHaveAttribute("aria-hidden", "true");
+    expect(laurel?.querySelector("img")).toHaveAttribute(
+      "src",
+      "/images/dcsa-laurel-watermark.png"
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Campus Life/i);
     expect(screen.queryByText(/Student Community • Sucat, Parañaque/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Learning Environment/i)).not.toBeInTheDocument();

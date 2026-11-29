@@ -125,7 +125,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
     <header className="relative z-40 w-full bg-surface-white">
       {/* Tier 1: Institutional Maroon Utility Bar */}
       <div className="border-b-[3px] border-brand-blue bg-brand-maroon text-text-inverse">
-        <div className="mx-auto flex min-h-[42px] max-w-[1328px] items-center justify-between gap-3 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] lg:grid lg:grid-cols-[1fr_280px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:px-8">
+        <div className="mx-auto flex min-h-[42px] max-w-[1328px] items-center justify-between gap-3 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] lg:grid lg:grid-cols-[1fr_264px_1fr] lg:px-4 xl:grid-cols-[1fr_356px_1fr] xl:px-8">
           <div className="flex items-center gap-4 lg:justify-start xl:gap-5">
             <Link href="/news-events" className="whitespace-nowrap hover:underline">
               News
@@ -173,14 +173,14 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
         </div>
       </div>
 
-      {/* Tier 2: Centered Top-0 Crest White Navigation Bar */}
+      {/* Tier 2: Centered UChicago-Style Curved Shield Wordmark Navigation Bar */}
       <div className="border-b border-border-hairline bg-surface-white">
         <nav
           aria-label="Main navigation"
-          className="mx-auto grid max-w-[1328px] grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[1fr_280px_1fr] lg:px-5 xl:grid-cols-[1fr_340px_1fr] xl:gap-4 xl:px-8"
+          className="mx-auto grid max-w-[1328px] grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[1fr_264px_1fr] lg:px-4 xl:grid-cols-[1fr_356px_1fr] xl:gap-4 xl:px-8"
         >
           {/* Left Nav (Desktop) */}
-          <ul className="hidden items-center gap-3.5 lg:flex lg:justify-start xl:gap-7">
+          <ul className="hidden items-center gap-3 lg:flex lg:justify-start xl:gap-7">
             {LEFT_NAV.map((item) => {
               const active = isActive(item.href);
               return (
@@ -201,28 +201,61 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
             })}
           </ul>
 
-          {/* Centered Architectural Shield Crest spanning from top:0 */}
+          {/* Centered Curved Heraldic White Shield Banner spanning from top:0 */}
           <div
             data-header-shield=""
-            className="relative z-40 justify-self-start lg:absolute lg:left-1/2 lg:top-0 lg:w-[280px] lg:-translate-x-1/2 lg:drop-shadow-[0_6px_14px_rgba(0,0,0,0.08)] xl:w-[340px]"
+            className="relative z-40 justify-self-start lg:absolute lg:left-1/2 lg:top-0 lg:w-[264px] lg:-translate-x-1/2 lg:drop-shadow-[0_4px_12px_rgba(0,0,0,0.12)] xl:w-[356px]"
           >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 360 144"
+              preserveAspectRatio="none"
+              className="pointer-events-none hidden h-full w-full lg:absolute lg:inset-0 lg:block"
+            >
+              <path
+                d="M 0 0 H 360 V 74 C 360 112 338 128 294 133 L 180 144 L 66 133 C 22 128 0 112 0 74 Z"
+                fill="#FFFFFF"
+              />
+            </svg>
             <Link
               href="/"
               aria-label="Datamex College of Saint Adeline – Parañaque Home"
-              className="flex items-center gap-3 py-3 lg:min-h-[132px] lg:justify-center lg:gap-3 lg:border-x lg:border-border-hairline lg:bg-surface-white lg:px-4 lg:pt-5 lg:pb-8 lg:dcsa-shield-clip xl:min-h-[144px] xl:gap-3.5 xl:px-5 xl:pt-6 xl:pb-9"
+              className="relative z-10 flex items-center gap-3 py-3 lg:min-h-[126px] lg:gap-2.5 lg:px-4 lg:pt-3.5 lg:pb-7 xl:min-h-[140px] xl:gap-3 xl:px-6 xl:pt-4 xl:pb-7"
             >
               <img
                 src="/images/dcsa-crest.png"
                 alt="Datamex College of Saint Adeline – Parañaque Crest"
-                className="h-12 w-12 shrink-0 object-contain lg:h-14 lg:w-14 xl:h-16 xl:w-16"
+                className="h-11 w-11 shrink-0 object-contain lg:h-[48px] lg:w-[48px] xl:h-[62px] xl:w-[62px]"
               />
-              <span className="flex flex-col leading-tight">
-                <span className="font-serif text-[15px] font-bold tracking-tight text-brand-maroon sm:text-[17px] lg:text-[17px] lg:leading-[1.12] xl:text-[19px]">
-                  Datamex College of Saint Adeline
-                </span>
-                <span className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-brand-blue xl:text-[13px]">
-                  Parañaque Campus
-                </span>
+              <svg
+                data-header-wordmark=""
+                aria-hidden="true"
+                viewBox="0 0 232 50"
+                className="h-auto w-[178px] shrink-0 text-brand-maroon sm:w-[198px] lg:w-auto lg:min-w-0 lg:flex-1"
+              >
+                <text
+                  x="1"
+                  y="14"
+                  textLength="230"
+                  lengthAdjust="spacing"
+                  fill="currentColor"
+                  style={{ fontFamily: "var(--font-serif)", fontSize: "14px", fontWeight: 400 }}
+                >
+                  DATAMEX COLLEGE OF
+                </text>
+                <text
+                  x="1"
+                  y="43"
+                  textLength="230"
+                  lengthAdjust="spacing"
+                  fill="currentColor"
+                  style={{ fontFamily: "var(--font-serif)", fontSize: "27.5px", fontWeight: 400 }}
+                >
+                  SAINT ADELINE
+                </text>
+              </svg>
+              <span data-shield-text="" className="sr-only">
+                Datamex College of Saint Adeline – Parañaque Campus
               </span>
             </Link>
           </div>
@@ -232,7 +265,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
 
           {/* Right Nav (Desktop) */}
           <div className="hidden items-center justify-end gap-2 lg:flex xl:gap-7">
-            <ul className="flex items-center gap-2 xl:gap-7">
+            <ul className="flex items-center gap-2.5 xl:gap-7">
               {RIGHT_NAV.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -240,7 +273,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`inline-block whitespace-nowrap border-b-2 py-4 text-[15px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 lg:text-[16px] xl:tracking-[0.05em] ${
+                      className={`inline-block whitespace-nowrap border-b-2 py-4 text-[15px] font-semibold uppercase tracking-[0.05em] transition-colors duration-150 lg:text-[16px] ${
                         active
                           ? "border-brand-maroon text-brand-maroon"
                           : "border-transparent text-text-secondary hover:border-brand-maroon hover:text-brand-maroon"
@@ -254,7 +287,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
             </ul>
             <Link
               href="/admissions"
-              className="whitespace-nowrap border border-brand-maroon bg-brand-maroon px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:border-brand-maroon-dark hover:bg-brand-maroon-dark xl:px-5 xl:py-2.5 xl:text-[14px] xl:tracking-[0.08em]"
+              className="whitespace-nowrap border border-brand-maroon bg-brand-maroon px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:border-brand-maroon-dark hover:bg-brand-maroon-dark xl:px-5 xl:py-2.5 xl:text-[14px]"
             >
               Enroll Now
             </Link>

@@ -21,8 +21,19 @@ interface SiteFooterProps {
 
 export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
   return (
-    <footer className="border-t-4 border-brand-blue bg-surface-charcoal text-text-inverse">
-      <div className="mx-auto max-w-[1328px] px-4 py-14 lg:px-8">
+    <footer className="dcsa-footer-weave relative overflow-hidden border-t-4 border-brand-blue bg-surface-charcoal text-text-inverse">
+      <div
+        aria-hidden="true"
+        data-footer-watermark=""
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      >
+        <img
+          src="/images/dcsa-crest-watermark.png"
+          alt=""
+          className="absolute -bottom-16 -right-12 w-[320px] max-w-none brightness-0 invert opacity-[0.045] sm:w-[360px] lg:-bottom-20 lg:-right-8 lg:w-[400px]"
+        />
+      </div>
+      <div className="relative z-10 mx-auto max-w-[1328px] px-4 py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           {/* Campus Brand & Verified Address */}
           <div className="space-y-4">
