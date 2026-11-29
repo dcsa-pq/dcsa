@@ -41,7 +41,7 @@ describe("SiteHeader and SearchDrawer", () => {
     expect(screen.queryByRole("link", { name: /^Visit Us$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^Visit Campus$/i })).not.toBeInTheDocument();
     const enrollBtn = screen.getByRole("link", { name: /^Enroll Now$/i });
-    expect(enrollBtn).toHaveAttribute("href", "/admissions#perks");
+    expect(enrollBtn).toHaveAttribute("href", "/admissions");
     expect(enrollBtn.className).toContain("bg-brand-maroon");
   });
 

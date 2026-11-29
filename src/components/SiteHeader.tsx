@@ -253,7 +253,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
               })}
             </ul>
             <Link
-              href="/admissions#perks"
+              href="/admissions"
               className="whitespace-nowrap border border-brand-maroon bg-brand-maroon px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:border-brand-maroon-dark hover:bg-brand-maroon-dark xl:px-5 xl:py-2.5 xl:text-[14px] xl:tracking-[0.08em]"
             >
               Enroll Now
@@ -320,7 +320,7 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
             </ul>
             <div className="mt-4 flex flex-wrap gap-3 border-t border-border-hairline pt-4">
               <Link
-                href="/admissions#perks"
+                href="/admissions"
                 onClick={() => closeMobile({ restoreFocus: false })}
                 className="border border-brand-maroon bg-brand-maroon px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse"
               >
