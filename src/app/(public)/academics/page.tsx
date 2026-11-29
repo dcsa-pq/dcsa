@@ -17,9 +17,8 @@ export default async function AcademicsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Parañaque Campus Offerings"
         title="Academic Programs"
-        description="Structured educational pathways under one Parañaque campus—from early childhood classrooms and Senior High School tracks to our 4-year undergraduate IT degree."
+        description="Preschool, elementary, junior high, Senior High tracks, and our active 4-year BSIT degree."
         breadcrumbs={[{ label: "Academics" }]}
       />
 
@@ -57,15 +56,9 @@ export default async function AcademicsPage() {
       <section id="basic-ed" className="bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              Preschool • Elementary • Junior High School
-            </p>
-            <h2 className="mt-2 font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
+            <h2 className="font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
               Basic Education: Kinder to Grade 10
             </h2>
-            <p className="mt-3 text-[18px] leading-[1.72] text-text-secondary">
-              Steady foundational instruction across early literacy, mathematics, science, and values formation inside attentive Parañaque classrooms.
-            </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -111,14 +104,11 @@ export default async function AcademicsPage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              Grades 11 &amp; 12 • 2026 Academic &amp; TechPro Strands
+              Grades 11 &amp; 12
             </p>
             <h2 className="mt-2 font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
               Senior High School
             </h2>
-            <p className="mt-3 text-[18px] leading-[1.72] text-text-secondary">
-              DCSA Parañaque offers updated 2026 Academic and TechPro Senior High School strands bridging secondary mastery with collegiate study and technical readiness.
-            </p>
           </div>
 
           <div className="mt-10 space-y-12">
@@ -184,10 +174,7 @@ export default async function AcademicsPage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-                College Department • {bsitProgram.durationYears}-Year Degree Program
-              </p>
-              <h2 className="mt-2 font-serif text-[34px] font-semibold leading-[1.15] text-text-primary lg:text-[44px]">
+              <h2 className="font-serif text-[34px] font-semibold leading-[1.15] text-text-primary lg:text-[44px]">
                 {bsitProgram.title}
               </h2>
               <p className="mt-4 text-[18px] leading-[1.75] text-text-primary">
@@ -281,16 +268,11 @@ export default async function AcademicsPage() {
           {soonToOfferCollege.length > 0 && (
             <div id="soon-to-offer" className="mt-14 border border-border-hairline bg-surface-stone p-7 lg:p-8">
               <div className="flex flex-col justify-between gap-2 border-b border-border-hairline pb-4 sm:flex-row sm:items-end">
-                <div>
-                  <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-                    Upcoming Programs • Not Yet Open for Enrollment
-                  </p>
-                  <h3 className="mt-1 font-serif text-[26px] font-semibold text-text-primary">
-                    Soon to Offer
-                  </h3>
-                </div>
+                <h3 className="font-serif text-[26px] font-semibold text-text-primary">
+                  Soon to Offer
+                </h3>
                 <p className="text-[15px] text-text-secondary">
-                  BSIT remains our sole active college degree while upcoming courses are prepared.
+                  Active college enrollment is currently for 4-Year BSIT only.
                 </p>
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">

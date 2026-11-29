@@ -22,7 +22,7 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow={`${campusInfo.institutionType} • Est. ${campusInfo.establishedYear}`}
         title={`About ${campusInfo.shortName}`}
-        description={`Guided by our commitment that "${campusInfo.motto}", ${campusInfo.name} serves families and aspiring IT professionals in southern Metro Manila.`}
+        description={`"${campusInfo.motto}" — serving Parañaque families and IT learners since ${campusInfo.establishedYear}.`}
         breadcrumbs={[{ label: "About & Visit" }]}
       />
 
@@ -46,11 +46,8 @@ export default async function AboutPage() {
               alt="Datamex College of Saint Adeline Crest"
               className="mx-auto h-32 w-32 object-contain"
             />
-            <p className="mt-4 font-serif text-[24px] font-semibold text-brand-maroon">
-              {campusInfo.name}
-            </p>
-            <p className="mt-1 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
-              {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
+            <p className="mt-4 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+              Est. {campusInfo.establishedYear} • Sucat, Parañaque City
             </p>
           </div>
         </div>
@@ -120,9 +117,6 @@ export default async function AboutPage() {
             <h2 className="mt-2 font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
               School Leadership &amp; Faculty
             </h2>
-            <p className="mt-3 text-[17px] leading-relaxed text-text-secondary">
-              Meet the campus administrators, coordinators, and teaching faculty guiding learners at {campusInfo.name}.
-            </p>
           </div>
 
           <div className="mt-10 space-y-10">
@@ -196,15 +190,9 @@ export default async function AboutPage() {
       <section id="visit" className="border-t border-border-hairline bg-surface-stone py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              Location &amp; Contact Channels
-            </p>
-            <h2 className="mt-2 font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
+            <h2 className="font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
               Visit Our Parañaque Campus
             </h2>
-            <p className="mt-3 text-[18px] leading-[1.7] text-text-secondary">
-              Walk-in visitors and prospective families are welcome during campus office hours.
-            </p>
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">

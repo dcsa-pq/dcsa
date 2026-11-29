@@ -83,8 +83,7 @@ export const CAMPUS_INFO: CampusInfo = {
   },
   storyTitle: "Every Student Matters at Datamex Parañaque",
   storyParagraphs: [
-    "Established in 2010, Datamex College of Saint Adeline – Parañaque is a private non-sectarian school along Dr. A. Santos Avenue dedicated to guided, practical education from early childhood through a 4-year college degree.",
-    "By uniting Kinder through Grade 10, Senior High School tracks, and our 4-year Bachelor of Science in Information Technology program under one supportive campus community, students grow with continuity, personal mentorship, and real technical confidence.",
+    "Since 2010, our Parañaque campus has guided learners seamlessly from Kinder and Junior High through Senior High tracks and a 4-year Bachelor of Science in Information Technology degree—combining small-class mentorship with practical lab training.",
   ],
   mission:
     "To deliver accessible, values-grounded, and technology-ready education across Basic Education, Senior High School, and Information Technology so every learner in Parañaque thrives academically and personally.",

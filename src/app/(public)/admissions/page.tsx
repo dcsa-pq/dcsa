@@ -28,9 +28,8 @@ export default async function AdmissionsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="DCSA Parañaque Admissions"
         title="Walk-In Enrollment & Requirements Guide"
-        description={`Prepare your documents before visiting our Parañaque admissions desk at ${campusInfo.address}.`}
+        description="Walk-in enrollment steps, documentary checklists, scholarships, and uniform guidelines."
         breadcrumbs={[{ label: "Admissions" }]}
       />
 
@@ -105,9 +104,6 @@ export default async function AdmissionsPage() {
             <h2 className="text-[24px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[28px]">
               Documentary Requirements Checklist
             </h2>
-            <p className="mt-2 text-[17px] text-text-secondary">
-              Select your incoming academic level to review standard credentials to bring on your campus visit.
-            </p>
           </div>
 
           <AdmissionsTabs groups={admissionsConfig.requirementGroups} />
@@ -130,9 +126,6 @@ export default async function AdmissionsPage() {
             <h2 className="text-[24px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[28px]">
               Frequently Asked Questions
             </h2>
-            <p className="mt-2 text-[17px] text-text-secondary">
-              Quick answers for parents, Senior High transferees, and incoming BSIT freshmen.
-            </p>
           </div>
 
           <FaqAccordion items={admissionsConfig.faqs} />

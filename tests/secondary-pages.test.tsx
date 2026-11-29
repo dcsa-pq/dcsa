@@ -19,6 +19,8 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
   it("renders Campus Life facilities, aircon/wifi amenities, uniform guide, and community gallery", async () => {
     render(await CampusLifePage());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Campus Life/i);
+    expect(screen.queryByText(/Student Community • Sucat, Parañaque/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Learning Environment/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Computer Laboratories/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Air-Conditioned/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Free Campus WiFi/i).length).toBeGreaterThan(0);
@@ -32,6 +34,8 @@ describe("Campus Life, News & Events, Article Detail, and About pages", () => {
 
   it("filters news by category on /news-events and renders upcoming events", async () => {
     render(await NewsEventsPage());
+    expect(screen.queryByText(/Updates & Calendar/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Parañaque Campus Schedule/i)).not.toBeInTheDocument();
     const bsitBtn = screen.getByRole("button", { name: /^BSIT$/i });
     fireEvent.click(bsitBtn);
     expect(bsitBtn).toHaveAttribute("aria-pressed", "true");

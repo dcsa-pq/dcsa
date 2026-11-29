@@ -71,6 +71,9 @@ export function ProfileEditor({ initialData }: { initialData: CampusProfilePaylo
             onChange={(e) => setData({ ...data, heroSubtitle: e.target.value })}
             className={INPUT_CLASS}
           />
+          <p className="mt-1 text-[12px] text-text-secondary">
+            Keep under 15 words so it fits cleanly beneath the centered hero headline without repeating the campus header or street address.
+          </p>
         </FormField>
         <ImagePickerField
           label="Hero Banner Photograph"

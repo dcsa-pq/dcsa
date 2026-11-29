@@ -170,7 +170,7 @@ export const BSIT_PROGRAM: BsitProgram = {
   tagline:
     "Parañaque's active 4-year college degree preparing graduates to design, secure, and maintain real-world computing systems.",
   overview:
-    "As the active undergraduate degree currently offered at Datamex College of Saint Adeline – Parañaque, our 4-year BSIT program pairs structured computer science foundations with hands-on laboratory practice, collaborative software builds, and mentored industry practicum—with No Tuition Fee for 1st Year and 2nd Year (pay miscellaneous only) and Early Bird Enrollment Discounts.",
+    "Our active 4-year college degree pairs core computing foundations, software and network lab training, and mentored industry practicum—with no tuition fee for 1st and 2nd year (pay miscellaneous only).",
   coreCompetencies: [
     "Application & Web Systems Development",
     "Database Architecture & Information Management",

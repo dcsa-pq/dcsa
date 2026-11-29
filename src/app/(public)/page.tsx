@@ -55,15 +55,14 @@ export default async function HomePage() {
           data-scroll-hero-copy=""
           className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 py-16 text-center will-change-transform lg:px-8 lg:py-24"
         >
-          <p className="text-[14px] font-semibold uppercase tracking-[0.14em] text-text-inverse-muted">
-            {campusInfo.name} • {campusInfo.institutionType}
-          </p>
-          <h1 className="mt-4 max-w-4xl font-serif text-[38px] font-bold leading-[1.08] tracking-tight text-text-inverse sm:text-[52px] lg:text-[62px]">
+          <h1 className="max-w-4xl font-serif text-[38px] font-bold leading-[1.08] tracking-tight text-text-inverse sm:text-[52px] lg:text-[62px]">
             {campusInfo.heroTitle}
           </h1>
-          <p className="mt-5 max-w-2xl text-[18px] leading-[1.6] text-text-inverse-muted lg:text-[20px]">
-            {campusInfo.heroSubtitle}
-          </p>
+          {campusInfo.heroSubtitle && (
+            <p className="mt-5 max-w-2xl text-[18px] leading-[1.6] text-text-inverse-muted lg:text-[20px]">
+              {campusInfo.heroSubtitle}
+            </p>
+          )}
         </div>
       </section>
 
@@ -101,9 +100,6 @@ export default async function HomePage() {
             <h2 className="text-[24px] font-semibold uppercase tracking-[0.07em] text-text-secondary lg:text-[28px]">
               Academic Pathways
             </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-[17px] text-text-secondary lg:text-[18px]">
-              Three connected stages under one roof at our Sucat Road campus.
-            </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -155,10 +151,7 @@ export default async function HomePage() {
       <section data-scroll-bsit="" className="relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-22">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
           <div data-scroll-heading="">
-            <p className="text-[14px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
-              Flagship 4-Year College Degree • Parañaque Branch
-            </p>
-            <h2 className="mt-3 font-serif text-[34px] font-semibold leading-[1.12] text-text-inverse lg:text-[46px]">
+            <h2 className="font-serif text-[34px] font-semibold leading-[1.12] text-text-inverse lg:text-[46px]">
               {bsitProgram.title}
             </h2>
             <p className="mt-4 max-w-2xl text-[18px] leading-[1.7] text-text-inverse-muted lg:text-[19px]">
@@ -297,12 +290,15 @@ export default async function HomePage() {
                 />
                 <div>
                   <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                    {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
+                    Est. {campusInfo.establishedYear} • Campus Office Hours
                   </p>
-                  <p className="mt-1 font-serif text-[23px] font-semibold text-text-primary lg:text-[24px]">
-                    {campusInfo.name}
+                  <p className="mt-1 font-serif text-[22px] font-semibold text-text-primary lg:text-[23px]">
+                    {campusInfo.officeHours.weekdays}
                   </p>
-                  <p className="mt-2 flex items-start gap-2 text-[15px] text-text-secondary">
+                  <p className="mt-1 text-[15px] text-text-secondary">
+                    {campusInfo.officeHours.saturday}
+                  </p>
+                  <p className="mt-2.5 flex items-start gap-2 text-[15px] text-text-secondary">
                     <MapPin
                       className="mt-0.5 h-4 w-4 shrink-0 text-brand-maroon"
                       aria-hidden="true"
@@ -366,7 +362,7 @@ export default async function HomePage() {
             <div data-scroll-heading="" className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                  {perks2026.headline} • Walk-In Campus Enrollment
+                  {perks2026.headline}
                 </p>
                 <h2 className="mt-1 font-serif text-[30px] font-semibold text-text-primary lg:text-[36px]">
                   How to Enroll at DCSA Parañaque

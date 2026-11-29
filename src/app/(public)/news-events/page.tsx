@@ -25,9 +25,8 @@ export default async function NewsEventsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Updates & Calendar"
         title="Campus News & School Calendar"
-        description="Announcements across Basic Education, Senior High School, and 4-Year BSIT, alongside key Parañaque campus dates."
+        description="Campus announcements, advisories, and upcoming school dates."
         breadcrumbs={[{ label: "News & Events" }]}
       />
 
@@ -48,14 +47,9 @@ export default async function NewsEventsPage() {
       >
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                Parañaque Campus Schedule
-              </p>
-              <h2 className="mt-1 text-[24px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[28px]">
-                Upcoming Events
-              </h2>
-            </div>
+            <h2 className="text-[24px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[28px]">
+              Upcoming Events
+            </h2>
             <a
               href={campusInfo.facebookUrl}
               target="_blank"

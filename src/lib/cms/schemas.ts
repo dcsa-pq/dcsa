@@ -394,7 +394,7 @@ export interface PublicSiteSnapshot {
 
 const DEFAULT_HERO_TITLE = `${CAMPUS_INFO.motto}. From First Steps to IT Careers.`;
 const DEFAULT_HERO_SUBTITLE =
-  "Serving Parañaque families along Dr. A. Santos Ave., Sucat with Kinder to Grade 10 Basic Education, Senior High School Academic and TechPro strands, and our 4-year BS Information Technology degree.";
+  "Kinder to Grade 10, Senior High School, and 4-Year BSIT in Parañaque.";
 const DEFAULT_HERO_IMAGE_URL = "/images/hero-campus.jpg";
 const DEFAULT_HERO_IMAGE_ALT =
   "Students walking across the sunlit courtyard of Datamex College of Saint Adeline – Parañaque";

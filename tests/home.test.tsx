@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/(public)/page";
+import { getDefaultCampusProfile } from "@/lib/cms/schemas";
 
 describe("Flagship Homepage", () => {
   it("renders hero motto, 3-button maroon action strip, 3 academic pathways, and 4-year BSIT spotlight", async () => {
@@ -66,6 +67,10 @@ describe("Flagship Homepage", () => {
     expect(heroCopy).toBeInTheDocument();
     expect(heroCopy?.className).toContain("text-center");
     expect(h1.className).toContain("lg:text-[62px]");
+    expect(heroCopy).not.toHaveTextContent(/Private Non-Sectarian School/i);
+    expect(heroCopy).not.toHaveTextContent(/Datamex College of Saint Adeline/i);
+    expect(heroCopy).not.toHaveTextContent(/Dr\. A\. Santos/i);
+    expect(getDefaultCampusProfile().heroSubtitle.length).toBeLessThanOrEqual(85);
     expect(container.querySelectorAll("[data-scroll-card]").length).toBeGreaterThanOrEqual(10);
     expect(container.querySelector("[data-scroll-parallax]")).toBeInTheDocument();
   });

@@ -7,7 +7,7 @@ interface BreadcrumbItem {
 }
 
 interface PageHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   breadcrumbs: BreadcrumbItem[];
@@ -35,10 +35,12 @@ export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHea
           ))}
         </nav>
 
-        <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-          {eyebrow}
-        </p>
-        <h1 className="mt-2 max-w-4xl font-serif text-[36px] font-semibold leading-[1.12] text-text-primary lg:text-[48px]">
+        {eyebrow && (
+          <p className="mb-2 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="max-w-4xl font-serif text-[36px] font-semibold leading-[1.12] text-text-primary lg:text-[48px]">
           {title}
         </h1>
         <p className="mt-4 max-w-3xl text-[18px] leading-[1.7] text-text-secondary lg:text-[19px]">

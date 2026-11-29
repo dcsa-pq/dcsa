@@ -100,7 +100,7 @@ export const ENROLLMENT_STEPS: EnrollmentStep[] = [
     step: "Step 2",
     title: "Visit the Parañaque Admissions Desk",
     description:
-      "Bring your documents to 8167 – Datamex Compound, Dr. A. Santos Ave., Sucat, Parañaque City for student assessment and credential verification.",
+      "Submit your documents at our campus admissions window for student assessment and credential verification.",
   },
   {
     step: "Step 3",

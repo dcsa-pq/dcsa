@@ -30,9 +30,8 @@ export default async function CampusLifePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Student Community • Sucat, Parañaque"
         title="Campus Life at DCSA Parañaque"
-        description="Inside our classrooms, IT workspaces, practical training rooms, and everyday student community along Dr. A. Santos Avenue."
+        description="Classrooms, IT laboratories, training spaces, uniforms, and annual campus traditions."
         breadcrumbs={[{ label: "Campus Life" }]}
       />
 
@@ -40,15 +39,9 @@ export default async function CampusLifePage() {
       <section className="bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-              Learning Environment
-            </p>
-            <h2 className="mt-2 font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
+            <h2 className="font-serif text-[32px] font-semibold text-text-primary lg:text-[40px]">
               Spaces Built for Guided Study
             </h2>
-            <p className="mt-3 text-[18px] leading-[1.72] text-text-secondary">
-              From early reading corners in Basic Education to Senior High workshops and 4-year BSIT laboratory desks, every learning space supports active instruction.
-            </p>
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -79,10 +72,7 @@ export default async function CampusLifePage() {
           <div className="mt-8 border border-border-hairline bg-surface-stone p-6 lg:p-7">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                  Campus Comfort &amp; Connectivity
-                </p>
-                <h3 className="mt-1 font-serif text-[24px] font-semibold text-text-primary">
+                <h3 className="font-serif text-[24px] font-semibold text-text-primary">
                   Student Learning Amenities
                 </h3>
               </div>
@@ -112,9 +102,6 @@ export default async function CampusLifePage() {
             <h2 className="text-[24px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[28px]">
               Campus Community Highlights
             </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-[17px] text-text-secondary">
-              Moments across Basic Education, Senior High School, and BS Information Technology.
-            </p>
           </div>
 
           <div className={`mt-10 grid gap-5 ${getStripColsClass(campusLifeStrip.length)}`}>
@@ -177,15 +164,9 @@ export default async function CampusLifePage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
-                Student Traditions &amp; Activities
-              </p>
-              <h2 className="mt-1 font-serif text-[30px] font-semibold text-text-primary lg:text-[38px]">
+              <h2 className="font-serif text-[30px] font-semibold text-text-primary lg:text-[38px]">
                 Annual School Events
               </h2>
-              <p className="mt-2 max-w-2xl text-[17px] text-text-secondary">
-                Signature student celebrations held throughout the academic year at DCSA Parañaque, and many more campus-led activities.
-              </p>
             </div>
             <Link
               href="/news-events#events"
