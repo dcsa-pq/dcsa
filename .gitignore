@@ -17,6 +17,8 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .env*
+.env.local
+.env.example
 
 # superpowers & agent scratch
 .superpowers/
