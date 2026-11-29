@@ -75,7 +75,7 @@ export default async function NewsArticlePage({
             />
           </div>
 
-          <div className="mt-8 space-y-5 text-[18px] leading-[1.75] text-text-primary">
+          <div className="mt-8 space-y-5 text-[19px] leading-[1.78] text-text-primary">
             {article.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -84,7 +84,7 @@ export default async function NewsArticlePage({
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-hairline pt-6">
             <Link
               href="/news-events"
-              className="inline-flex items-center gap-2 border border-brand-maroon px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+              className="inline-flex items-center gap-2 border border-brand-maroon px-6 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to News &amp; Events
@@ -95,7 +95,7 @@ export default async function NewsArticlePage({
                   href={article.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[0.08em] text-brand-blue hover:underline"
                 >
                   View Post on Facebook
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default async function NewsArticlePage({
               )}
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
               >
                 View Admission Requirements
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -116,7 +116,7 @@ export default async function NewsArticlePage({
       {/* More Updates */}
       <section className="border-t border-border-hairline bg-surface-stone py-14">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-          <h2 className="text-[18px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+          <h2 className="text-[20px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
             More from DCSA Parañaque
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -126,10 +126,10 @@ export default async function NewsArticlePage({
                 href={`/news-events/${item.slug}`}
                 className="group border border-border-hairline bg-surface-white p-6 transition-colors duration-150 hover:border-brand-maroon"
               >
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
                   {item.category}
                 </p>
-                <h3 className="mt-2 font-serif text-[19px] font-semibold leading-snug text-text-primary group-hover:text-brand-maroon">
+                <h3 className="mt-2 font-serif text-[21px] font-semibold leading-snug text-text-primary group-hover:text-brand-maroon">
                   {item.title}
                 </h3>
               </Link>

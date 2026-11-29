@@ -57,7 +57,7 @@ export function AdmissionsTabs({ groups }: AdmissionsTabsProps) {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveIndex(index)}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`border border-b-0 px-5 py-3.5 text-[14px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 ${
+              className={`border border-b-0 px-5 py-3.5 text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 ${
                 isSelected
                   ? "border-brand-maroon bg-brand-maroon text-text-inverse"
                   : "border-border-hairline bg-surface-stone text-text-secondary hover:bg-surface-white hover:text-brand-maroon"
@@ -78,10 +78,10 @@ export function AdmissionsTabs({ groups }: AdmissionsTabsProps) {
         className="dcsa-panel-enter border border-t-0 border-border-hairline bg-surface-white p-6 lg:p-8"
       >
         <div className="border-b border-border-hairline pb-4">
-          <h3 className="font-serif text-[26px] font-semibold text-brand-maroon">
+          <h3 className="font-serif text-[28px] font-semibold text-brand-maroon">
             {activeGroup.label}
           </h3>
-          <p className="mt-1 text-[16px] text-text-secondary">{activeGroup.subtitle}</p>
+          <p className="mt-1.5 text-[17px] text-text-secondary">{activeGroup.subtitle}</p>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -90,10 +90,10 @@ export function AdmissionsTabs({ groups }: AdmissionsTabsProps) {
               key={section.audience}
               className="border border-border-hairline bg-surface-stone p-6"
             >
-              <h4 className="font-serif text-[19px] font-semibold text-text-primary">
+              <h4 className="font-serif text-[21px] font-semibold text-text-primary">
                 {section.audience}
               </h4>
-              <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-text-primary">
+              <ul className="mt-4 space-y-2.5 text-[16px] leading-relaxed text-text-primary">
                 {section.documents.map((doc) => (
                   <li key={doc} className="flex items-start gap-2.5">
                     <Check

@@ -41,13 +41,13 @@ export function UniformGuideSection({
         </div>
 
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
             {uniformGuide.eyebrow}
           </p>
-          <h2 className="mt-2 font-serif text-[30px] font-semibold leading-snug text-text-primary lg:text-[36px]">
+          <h2 className="mt-2 font-serif text-[32px] font-semibold leading-snug text-text-primary lg:text-[40px]">
             {uniformGuide.title}
           </h2>
-          <p className="mt-3 text-[17px] leading-[1.7] text-text-secondary">
+          <p className="mt-3 text-[18px] leading-[1.72] text-text-secondary">
             {uniformGuide.description}
           </p>
 
@@ -60,13 +60,13 @@ export function UniformGuideSection({
                 }`}
               >
                 <p
-                  className={`text-[12px] font-semibold uppercase tracking-[0.08em] ${
+                  className={`text-[13px] font-semibold uppercase tracking-[0.08em] ${
                     level.accent === "blue" ? "text-brand-blue" : "text-brand-maroon"
                   }`}
                 >
                   {level.label}
                 </p>
-                <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-text-primary">
+                <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-text-primary">
                   {level.items.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check
@@ -83,7 +83,7 @@ export function UniformGuideSection({
             ))}
           </div>
 
-          <p className="mt-5 text-[14px] text-text-secondary">{uniformGuide.note}</p>
+          <p className="mt-5 text-[15px] text-text-secondary">{uniformGuide.note}</p>
 
           {actionHref && actionLabel && (
             <div className="mt-6">

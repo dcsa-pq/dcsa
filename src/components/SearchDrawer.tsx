@@ -111,7 +111,7 @@ export function SearchDrawer({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search K–10, Senior High strands (ICT, ABM, HUMSS, GAS, HE), BSIT, or Admissions..."
               aria-label="Search campus pages and programs"
-              className="w-full bg-transparent text-[16px] text-text-primary placeholder:text-text-secondary/75 focus:outline-none"
+              className="w-full bg-transparent text-[17px] text-text-primary placeholder:text-text-secondary/75 focus:outline-none"
             />
           </div>
           {trimmed && (
@@ -137,7 +137,7 @@ export function SearchDrawer({
         </div>
 
         <div className="pt-5">
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+          <p className="mb-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
             {trimmed
               ? `Results for "${trimmed}" (${results.length})`
               : "Popular Campus Links"}
@@ -171,13 +171,13 @@ export function SearchDrawer({
                     className="group flex h-full flex-col justify-between border border-border-hairline bg-surface-white p-4 transition-colors duration-150 hover:border-brand-maroon hover:bg-surface-stone"
                   >
                     <div>
-                      <span className="block text-[12px] font-semibold uppercase tracking-[0.06em] text-brand-maroon">
+                      <span className="block text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-maroon">
                         {item.category}
                       </span>
-                      <span className="mt-1 block font-serif text-[17px] font-semibold text-text-primary group-hover:text-brand-maroon">
+                      <span className="mt-1 block font-serif text-[19px] font-semibold text-text-primary group-hover:text-brand-maroon">
                         {item.title}
                       </span>
-                      <span className="mt-1.5 block text-[14px] leading-snug text-text-secondary">
+                      <span className="mt-1.5 block text-[15px] leading-snug text-text-secondary">
                         {item.summary}
                       </span>
                     </div>

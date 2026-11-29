@@ -88,7 +88,7 @@ export function StructuredStatement({
   const markerClass = accent === "blue" ? "marker:text-brand-blue" : "marker:text-brand-maroon";
 
   return (
-    <div className={`space-y-3 text-[16px] leading-[1.7] text-text-primary ${className}`.trim()}>
+    <div className={`space-y-3 text-[17px] leading-[1.72] text-text-primary ${className}`.trim()}>
       {blocks.map((block, index) => {
         if (block.kind === "lead") {
           return (
@@ -102,7 +102,7 @@ export function StructuredStatement({
           return (
             <ul
               key={`list-${index}`}
-              className={`list-disc space-y-2 pl-5 text-[15px] leading-[1.65] text-text-primary ${markerClass}`}
+              className={`list-disc space-y-2.5 pl-5 text-[16px] leading-[1.68] text-text-primary ${markerClass}`}
             >
               {block.items.map((item, itemIdx) => (
                 <li key={`item-${index}-${itemIdx}`}>{item}</li>

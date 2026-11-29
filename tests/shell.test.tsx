@@ -11,10 +11,17 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("SiteHeader and SearchDrawer", () => {
-  it("renders centered DCSA crest and all 6 symmetric navigation routes", () => {
-    render(<SiteHeader />);
+  it("renders centered top-0 DCSA crest shield spanning both header tiers and 16px desktop nav links", () => {
+    const { container } = render(<SiteHeader />);
     expect(screen.getByAltText(/Datamex College of Saint Adeline/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^About$/i })).toHaveAttribute("href", "/about");
+    const shield = container.querySelector("[data-header-shield]");
+    expect(shield).toBeInTheDocument();
+    expect(shield?.className).toContain("lg:top-0");
+    expect(shield?.className).toContain("lg:absolute");
+
+    const aboutLink = screen.getByRole("link", { name: /^About$/i });
+    expect(aboutLink).toHaveAttribute("href", "/about");
+    expect(aboutLink.className).toContain("lg:text-[16px]");
     expect(screen.getByRole("link", { name: /^Academics$/i })).toHaveAttribute(
       "aria-current",
       "page"

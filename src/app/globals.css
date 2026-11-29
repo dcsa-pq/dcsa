@@ -115,8 +115,8 @@
     font-family: var(--font-sans);
     background-color: var(--color-surface-canvas);
     color: var(--color-text-primary);
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 18px;
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
   }
 

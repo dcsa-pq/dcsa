@@ -29,7 +29,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 onClick={() => setOpenId(isOpen ? null : item.id)}
                 className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-150 hover:bg-surface-stone"
               >
-                <span className="font-serif text-[19px] font-semibold text-text-primary">
+                <span className="font-serif text-[21px] font-semibold text-text-primary">
                   {item.question}
                 </span>
                 <ChevronDown
@@ -45,7 +45,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="dcsa-panel-enter border-t border-border-hairline bg-surface-stone px-6 py-5 text-[16px] leading-[1.7] text-text-primary"
+                className="dcsa-panel-enter border-t border-border-hairline bg-surface-stone px-6 py-5 text-[17px] leading-[1.72] text-text-primary"
               >
                 {item.answer}
               </div>

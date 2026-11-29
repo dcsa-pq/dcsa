@@ -50,16 +50,22 @@ describe("Flagship Homepage", () => {
     expect(articleLinks.length).toBeGreaterThanOrEqual(4);
   });
 
-  it("pins the hero image backdrop fixed within a clipped hero frame and wires scroll trigger markers", async () => {
+  it("pins the hero image backdrop fixed within a tall centered hero frame and wires scroll trigger markers", async () => {
     const { container } = render(await HomePage());
     const heroSection = container.querySelector("[data-scroll-hero]");
     const heroBackdrop = container.querySelector("[data-hero-backdrop]");
+    const heroCopy = container.querySelector("[data-scroll-hero-copy]");
+    const h1 = screen.getByRole("heading", { level: 1 });
 
     expect(heroSection).toBeInTheDocument();
     expect(heroSection?.className).toContain("[clip-path:inset(0)]");
+    expect(heroSection?.className).toContain("items-center");
+    expect(heroSection?.className).toContain("lg:min-h-[660px]");
     expect(heroBackdrop).toBeInTheDocument();
     expect(heroBackdrop?.className).toContain("fixed");
-    expect(container.querySelector("[data-scroll-hero-copy]")).toBeInTheDocument();
+    expect(heroCopy).toBeInTheDocument();
+    expect(heroCopy?.className).toContain("text-center");
+    expect(h1.className).toContain("lg:text-[62px]");
     expect(container.querySelectorAll("[data-scroll-card]").length).toBeGreaterThanOrEqual(10);
     expect(container.querySelector("[data-scroll-parallax]")).toBeInTheDocument();
   });

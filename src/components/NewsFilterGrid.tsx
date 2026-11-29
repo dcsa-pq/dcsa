@@ -33,7 +33,7 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedCategory(category)}
-              className={`border px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 ${
+              className={`border px-4 py-2.5 text-[14px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 ${
                 active
                   ? "border-brand-maroon bg-brand-maroon text-text-inverse"
                   : "border-border-hairline bg-surface-white text-text-secondary hover:border-brand-maroon hover:text-brand-maroon"
@@ -81,13 +81,13 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5 text-text-inverse">
                   <div>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-inverse-muted">
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse-muted">
                       {article.category}
                     </p>
-                    <h3 className="mt-2 font-serif text-[18px] font-semibold leading-snug text-text-inverse group-hover:underline">
+                    <h3 className="mt-2 font-serif text-[20px] font-semibold leading-snug text-text-inverse group-hover:underline">
                       {article.title}
                     </h3>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-text-inverse-muted">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-text-inverse-muted">
                       {article.summary}
                     </p>
                   </div>

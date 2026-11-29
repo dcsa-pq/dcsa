@@ -33,7 +33,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 className="h-16 w-16 shrink-0 object-contain"
               />
               <div>
-                <p className="font-serif text-[20px] font-semibold leading-snug text-text-inverse">
+                <p className="font-serif text-[22px] font-semibold leading-snug text-text-inverse">
                   {campusInfo.name}
                 </p>
                 <p className="text-[13px] uppercase tracking-[0.08em] text-text-inverse-muted">
@@ -42,7 +42,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
               </div>
             </div>
 
-            <div className="space-y-2 text-[14px] text-text-inverse-muted">
+            <div className="space-y-2 text-[15px] text-text-inverse-muted">
               <p className="flex items-start gap-2">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                 <span>{campusInfo.address}</span>
@@ -78,7 +78,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 href={campusInfo.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="inline-flex items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[14px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
               >
                 Official Facebook
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,10 +97,10 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
 
           {/* Academics & Admissions */}
           <div>
-            <h2 className="border-b border-white/20 pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+            <h2 className="border-b border-white/20 pb-2 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
               Academics &amp; Admissions
             </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-text-inverse-muted">
+            <ul className="mt-4 space-y-2.5 text-[15px] text-text-inverse-muted">
               <li>
                 <Link href="/academics#basic-ed" className="hover:text-text-inverse hover:underline">
                   Basic Education (Kinder – Grade 10)
@@ -131,10 +131,10 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
 
           {/* Campus & Updates */}
           <div>
-            <h2 className="border-b border-white/20 pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+            <h2 className="border-b border-white/20 pb-2 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
               Parañaque Campus
             </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-text-inverse-muted">
+            <ul className="mt-4 space-y-2.5 text-[15px] text-text-inverse-muted">
               <li>
                 <Link href="/campus-life" className="hover:text-text-inverse hover:underline">
                   Campus Life &amp; Computer Laboratories
@@ -164,7 +164,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-[13px] text-text-inverse-muted md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-[14px] text-text-inverse-muted md:flex-row md:items-center">
           <p className="italic">
             &ldquo;{campusInfo.motto}&rdquo; — Serving Parañaque City learners from Kinder through 4-Year BSIT.
           </p>

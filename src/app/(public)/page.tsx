@@ -35,10 +35,10 @@ export default async function HomePage() {
 
   return (
     <HomeScrollOrchestrator>
-      {/* 1. Full-Bleed Campus Hero — Fixed Viewport Backdrop */}
+      {/* 1. Full-Bleed Campus Hero — Fixed Viewport Backdrop & Centered Editorial Display */}
       <section
         data-scroll-hero=""
-        className="relative flex min-h-[460px] w-full items-end overflow-hidden bg-[#131D20] [clip-path:inset(0)] lg:min-h-[560px]"
+        className="relative flex min-h-[520px] w-full items-center justify-center overflow-hidden bg-[#131D20] [clip-path:inset(0)] lg:min-h-[660px]"
       >
         <div data-hero-backdrop="" className="pointer-events-none fixed inset-0 z-0">
           <img
@@ -48,20 +48,20 @@ export default async function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#131D20]/85 via-[#131D20]/45 to-[#131D20]/30"
+            className="absolute inset-0 bg-gradient-to-b from-[#131D20]/50 via-[#131D20]/62 to-[#131D20]/75"
           />
         </div>
         <div
           data-scroll-hero-copy=""
-          className="relative z-10 mx-auto w-full max-w-[1328px] px-4 py-12 will-change-transform lg:px-8 lg:py-16"
+          className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center px-4 py-16 text-center will-change-transform lg:px-8 lg:py-24"
         >
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-inverse-muted">
+          <p className="text-[14px] font-semibold uppercase tracking-[0.14em] text-text-inverse-muted">
             {campusInfo.name} • {campusInfo.institutionType}
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-text-inverse sm:text-[44px] lg:text-[54px]">
+          <h1 className="mt-4 max-w-4xl font-serif text-[38px] font-bold leading-[1.08] tracking-tight text-text-inverse sm:text-[52px] lg:text-[62px]">
             {campusInfo.heroTitle}
           </h1>
-          <p className="mt-4 max-w-2xl text-[17px] leading-[1.6] text-text-inverse-muted">
+          <p className="mt-5 max-w-2xl text-[18px] leading-[1.6] text-text-inverse-muted lg:text-[20px]">
             {campusInfo.heroSubtitle}
           </p>
         </div>
@@ -70,24 +70,24 @@ export default async function HomePage() {
       {/* 2. Solid Maroon 3-Button Action Strip */}
       <section
         aria-label="Primary campus actions"
-        className="relative z-10 border-b-[3px] border-brand-blue bg-brand-maroon py-5 lg:py-6"
+        className="relative z-10 border-b-[3px] border-brand-blue bg-brand-maroon py-6 lg:py-7"
       >
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-center gap-4 px-4 lg:gap-6 lg:px-8">
           <Link
             href="/academics"
-            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+            className="border border-white/85 px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon lg:text-[15px]"
           >
             Explore Programs
           </Link>
           <Link
             href="/admissions"
-            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+            className="border border-white/85 px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon lg:text-[15px]"
           >
             Admission Requirements
           </Link>
           <Link
             href="/about#visit"
-            className="border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon"
+            className="border border-white/85 px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-maroon lg:text-[15px]"
           >
             Visit Parañaque Campus
           </Link>
@@ -98,10 +98,10 @@ export default async function HomePage() {
       <section className="relative z-10 bg-surface-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div data-scroll-heading="" className="text-center">
-            <h2 className="text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]">
+            <h2 className="text-[24px] font-semibold uppercase tracking-[0.07em] text-text-secondary lg:text-[28px]">
               Academic Pathways
             </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-[16px] text-text-secondary">
+            <p className="mx-auto mt-2.5 max-w-2xl text-[17px] text-text-secondary lg:text-[18px]">
               Three connected stages under one roof at our Sucat Road campus.
             </p>
           </div>
@@ -114,16 +114,16 @@ export default async function HomePage() {
                 className="flex flex-col justify-between border border-border-hairline bg-surface-white p-7"
               >
                 <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {pathway.levelLabel}
                   </p>
-                  <h3 className="mt-2 font-serif text-[24px] font-semibold leading-snug text-brand-maroon">
+                  <h3 className="mt-2 font-serif text-[25px] font-semibold leading-snug text-brand-maroon lg:text-[26px]">
                     {pathway.title}
                   </h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-text-primary">
+                  <p className="mt-3 text-[17px] leading-[1.65] text-text-primary">
                     {pathway.summary}
                   </p>
-                  <ul className="mt-5 space-y-2 border-t border-border-hairline pt-4 text-[15px] text-text-secondary">
+                  <ul className="mt-5 space-y-2.5 border-t border-border-hairline pt-4 text-[15px] text-text-secondary lg:text-[16px]">
                     {pathway.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <ChevronRight
@@ -139,7 +139,7 @@ export default async function HomePage() {
                 <div className="mt-6 pt-2">
                   <Link
                     href={pathway.href}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
                   >
                     Learn More
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -152,23 +152,23 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Flagship 4-Year BSIT Spotlight Band (DCSA Crest Blue) */}
-      <section data-scroll-bsit="" className="relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-20">
+      <section data-scroll-bsit="" className="relative z-10 bg-brand-blue py-16 text-text-inverse lg:py-22">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
           <div data-scroll-heading="">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.1em] text-text-inverse-muted">
               Flagship 4-Year College Degree • Parañaque Branch
             </p>
-            <h2 className="mt-3 font-serif text-[32px] font-semibold leading-[1.15] text-text-inverse lg:text-[42px]">
+            <h2 className="mt-3 font-serif text-[34px] font-semibold leading-[1.12] text-text-inverse lg:text-[46px]">
               {bsitProgram.title}
             </h2>
-            <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-text-inverse-muted">
+            <p className="mt-4 max-w-2xl text-[18px] leading-[1.7] text-text-inverse-muted lg:text-[19px]">
               {bsitProgram.overview}
             </p>
-            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {bsitProgram.coreCompetencies.map((comp) => (
                 <li
                   key={comp}
-                  className="flex items-start gap-2 text-[15px] text-text-inverse"
+                  className="flex items-start gap-2 text-[16px] text-text-inverse"
                 >
                   <ChevronRight
                     className="mt-1 h-4 w-4 shrink-0 text-text-inverse-muted"
@@ -181,7 +181,7 @@ export default async function HomePage() {
             <div className="mt-8">
               <Link
                 href="/academics#college-bsit"
-                className="inline-flex items-center gap-2 border border-white/85 px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue"
+                className="inline-flex items-center gap-2 border border-white/85 px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-brand-blue lg:text-[15px]"
               >
                 Explore 4-Year BSIT Curriculum
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -205,7 +205,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <h2
             data-scroll-heading=""
-            className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]"
+            className="text-center text-[24px] font-semibold uppercase tracking-[0.07em] text-text-secondary lg:text-[28px]"
           >
             Latest Campus News
           </h2>
@@ -236,16 +236,16 @@ export default async function HomePage() {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5 text-text-inverse">
                     <div>
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-inverse-muted">
+                      <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse-muted">
                         {article.category}
                       </p>
-                      <h3 className="mt-2 font-serif text-[18px] font-semibold leading-snug text-text-inverse group-hover:underline">
+                      <h3 className="mt-2 font-serif text-[19px] font-semibold leading-snug text-text-inverse group-hover:underline lg:text-[20px]">
                         {article.title}
                       </h3>
                     </div>
-                    <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-text-inverse-muted">
+                    <p className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-text-inverse-muted">
                       Read Update
-                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </p>
                   </div>
                 </Link>
@@ -256,7 +256,7 @@ export default async function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/news-events"
-              className="inline-block border border-brand-maroon px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse"
+              className="inline-block border border-brand-maroon px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon transition-colors duration-150 hover:bg-brand-maroon hover:text-text-inverse lg:text-[15px]"
             >
               See All News &amp; Advisories
             </Link>
@@ -269,10 +269,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div data-scroll-heading="">
-              <h2 className="font-serif text-[32px] font-normal leading-tight text-brand-maroon lg:text-[36px]">
+              <h2 className="font-serif text-[34px] font-normal leading-tight text-brand-maroon lg:text-[40px]">
                 Distinctly Datamex Parañaque
               </h2>
-              <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-text-primary">
+              <div className="mt-4 space-y-4 text-[18px] leading-[1.72] text-text-primary">
                 {campusInfo.storyParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -280,7 +280,7 @@ export default async function HomePage() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
                 >
                   Learn More About DCSA Parañaque
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -296,13 +296,13 @@ export default async function HomePage() {
                   className="h-24 w-24 shrink-0 object-contain"
                 />
                 <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
                     {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
                   </p>
-                  <p className="mt-1 font-serif text-[22px] font-semibold text-text-primary">
+                  <p className="mt-1 font-serif text-[23px] font-semibold text-text-primary lg:text-[24px]">
                     {campusInfo.name}
                   </p>
-                  <p className="mt-2 flex items-start gap-2 text-[14px] text-text-secondary">
+                  <p className="mt-2 flex items-start gap-2 text-[15px] text-text-secondary">
                     <MapPin
                       className="mt-0.5 h-4 w-4 shrink-0 text-brand-maroon"
                       aria-hidden="true"
@@ -317,12 +317,12 @@ export default async function HomePage() {
           {/* Portrait Strip */}
           <div className="mt-14">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="text-[15px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+              <h3 className="text-[16px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
                 Life at Our Sucat Campus
               </h3>
               <Link
                 href="/campus-life"
-                className="inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                className="inline-flex items-center gap-1 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
               >
                 Explore Campus Life
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -344,11 +344,11 @@ export default async function HomePage() {
                       className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="p-3.5">
-                    <p className="font-serif text-[15px] font-semibold text-brand-maroon">
+                  <div className="p-4">
+                    <p className="font-serif text-[17px] font-semibold text-brand-maroon">
                       {frame.title}
                     </p>
-                    <p className="mt-1 text-[13px] leading-snug text-text-secondary">
+                    <p className="mt-1 text-[14px] leading-snug text-text-secondary">
                       {frame.caption}
                     </p>
                   </div>
@@ -365,16 +365,16 @@ export default async function HomePage() {
           <div className="border border-border-hairline bg-surface-stone p-7 lg:p-10">
             <div data-scroll-heading="" className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-6 lg:flex-row lg:items-end">
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">
                   {perks2026.headline} • Walk-In Campus Enrollment
                 </p>
-                <h2 className="mt-1 font-serif text-[28px] font-semibold text-text-primary lg:text-[32px]">
+                <h2 className="mt-1 font-serif text-[30px] font-semibold text-text-primary lg:text-[36px]">
                   How to Enroll at DCSA Parañaque
                 </h2>
               </div>
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-2 border border-brand-maroon bg-brand-maroon px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
+                className="inline-flex items-center gap-2 border border-brand-maroon bg-brand-maroon px-6 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse transition-colors duration-150 hover:bg-brand-maroon-dark"
               >
                 View Requirements Checklist
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -386,15 +386,15 @@ export default async function HomePage() {
                 <div
                   key={item.step}
                   data-scroll-card=""
-                  className="border border-border-hairline bg-surface-white p-5"
+                  className="border border-border-hairline bg-surface-white p-6"
                 >
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
                     {item.step}
                   </p>
-                  <h3 className="mt-1 font-serif text-[19px] font-semibold text-text-primary">
+                  <h3 className="mt-1.5 font-serif text-[21px] font-semibold text-text-primary">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
+                  <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">
                     {item.description}
                   </p>
                 </div>
@@ -403,15 +403,15 @@ export default async function HomePage() {
 
             <div className="mt-8 border-t border-border-hairline pt-7">
               <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <h3 className="font-serif text-[21px] font-semibold text-text-primary">
+                <h3 className="font-serif text-[22px] font-semibold text-text-primary lg:text-[24px]">
                   2026 Tuition, DepEd Voucher &amp; Referral Perks
                 </h3>
                 <Link
                   href="/admissions#perks"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon hover:underline"
                 >
                   Full Benefits Guide
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
               <AdmissionPerksGrid perks={perks2026} />
@@ -422,7 +422,7 @@ export default async function HomePage() {
           <div className="mt-16">
             <h2
               data-scroll-heading=""
-              className="text-center text-[22px] font-semibold uppercase tracking-[0.08em] text-text-secondary lg:text-[26px]"
+              className="text-center text-[24px] font-semibold uppercase tracking-[0.07em] text-text-secondary lg:text-[28px]"
             >
               Upcoming Events
             </h2>
@@ -436,25 +436,25 @@ export default async function HomePage() {
                 >
                   <div>
                     <div className="mx-auto w-24 border-b border-border-hairline pb-3">
-                      <span className="block text-[13px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+                      <span className="block text-[14px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
                         {evt.month}
                       </span>
-                      <span className="block font-serif text-[32px] font-semibold leading-none text-brand-maroon">
+                      <span className="block font-serif text-[36px] font-semibold leading-none text-brand-maroon">
                         {evt.day}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-serif text-[18px] font-semibold leading-snug text-text-primary">
+                    <h3 className="mt-4 font-serif text-[20px] font-semibold leading-snug text-text-primary">
                       {evt.title}
                     </h3>
                   </div>
 
-                  <div className="mt-4 space-y-1 text-[13px] text-text-secondary">
+                  <div className="mt-4 space-y-1.5 text-[14px] text-text-secondary">
                     <p className="inline-flex items-center justify-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
+                      <Clock className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
                       <span>{evt.time}</span>
                     </p>
                     <p className="flex items-center justify-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
+                      <Calendar className="h-4 w-4 text-brand-maroon" aria-hidden="true" />
                       <span>{evt.location}</span>
                     </p>
                   </div>
@@ -465,7 +465,7 @@ export default async function HomePage() {
             <div className="mt-10 text-center">
               <Link
                 href="/news-events#events"
-                className="inline-block border border-brand-blue px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse"
+                className="inline-block border border-brand-blue px-7 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue transition-colors duration-150 hover:bg-brand-blue hover:text-text-inverse lg:text-[15px]"
               >
                 See Full Campus Calendar
               </Link>

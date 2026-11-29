@@ -15,15 +15,15 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHeaderProps) {
   return (
-    <section className="border-b border-border-hairline bg-surface-stone py-12 lg:py-16">
+    <section className="border-b border-border-hairline bg-surface-stone py-14 lg:py-18">
       <div className="mx-auto max-w-[1328px] px-4 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-[13px] text-text-secondary">
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-[14px] text-text-secondary">
           <Link href="/" className="font-medium hover:text-brand-maroon hover:underline">
             Home
           </Link>
           {breadcrumbs.map((crumb) => (
             <span key={crumb.label} className="inline-flex items-center gap-1.5">
-              <ChevronRight className="h-3.5 w-3.5 text-text-secondary" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4 text-text-secondary" aria-hidden="true" />
               {crumb.href ? (
                 <Link href={crumb.href} className="font-medium hover:text-brand-maroon hover:underline">
                   {crumb.label}
@@ -35,13 +35,13 @@ export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHea
           ))}
         </nav>
 
-        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
+        <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
           {eyebrow}
         </p>
-        <h1 className="mt-2 max-w-4xl font-serif text-[32px] font-semibold leading-[1.15] text-text-primary lg:text-[44px]">
+        <h1 className="mt-2 max-w-4xl font-serif text-[36px] font-semibold leading-[1.12] text-text-primary lg:text-[48px]">
           {title}
         </h1>
-        <p className="mt-4 max-w-3xl text-[17px] leading-[1.7] text-text-secondary">
+        <p className="mt-4 max-w-3xl text-[18px] leading-[1.7] text-text-secondary lg:text-[19px]">
           {description}
         </p>
       </div>
