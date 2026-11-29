@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Calendar, Clock, ExternalLink } from "lucide-react";
+import { Clock, ExternalLink, MapPin } from "lucide-react";
 import { NewsFilterGrid } from "@/components/NewsFilterGrid";
 import { PageHeader } from "@/components/PageHeader";
+import { formatCampusEventsForDisplay } from "@/data/events";
 import { NEWS_CATEGORIES } from "@/data/news";
 import {
   getCampusProfile,
@@ -16,11 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsEventsPage() {
-  const [articles, events, campusInfo] = await Promise.all([
+  const [articles, rawEvents, campusInfo] = await Promise.all([
     getPublicNews(),
     getPublicEvents(),
     getCampusProfile(),
   ]);
+  const events = formatCampusEventsForDisplay(rawEvents);
 
   return (
     <div>
@@ -89,8 +91,11 @@ export default async function NewsEventsPage() {
                     <Clock className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
                     <span>{evt.time}</span>
                   </p>
-                  <p className="flex items-center justify-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-brand-maroon" aria-hidden="true" />
+                  <p>
+                    <MapPin
+                      className="mr-1.5 -mt-0.5 inline-block h-3.5 w-3.5 shrink-0 text-brand-maroon"
+                      aria-hidden="true"
+                    />
                     <span>{evt.location}</span>
                   </p>
                 </div>

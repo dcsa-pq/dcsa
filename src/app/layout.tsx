@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
+import { Montserrat, Source_Serif_4, Source_Sans_3 } from "next/font/google";
 import { DragGuard } from "@/components/DragGuard";
 import "./globals.css";
 
@@ -17,6 +17,13 @@ const sourceSans = Source_Sans_3({
   variable: "--font-source-sans-3",
 });
 
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Datamex College of Saint Adeline – Parañaque",
@@ -32,7 +39,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
+    <html
+      lang="en"
+      className={`${sourceSerif.variable} ${sourceSans.variable} ${montserrat.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-surface-canvas text-text-primary font-sans antialiased">
         <DragGuard />
         {children}

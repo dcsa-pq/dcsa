@@ -94,7 +94,7 @@ export const ENROLLMENT_STEPS: EnrollmentStep[] = [
     step: "Step 1",
     title: "Prepare Your Documents",
     description:
-      "Review the checklist below for Kinder–Grade 10, Senior High School, or 4-Year BSIT and gather original and photocopied records.",
+      "Review the requirements checklist for Kinder–Grade 10, Senior High School, or 4-Year BSIT and gather original and photocopied records.",
   },
   {
     step: "Step 2",

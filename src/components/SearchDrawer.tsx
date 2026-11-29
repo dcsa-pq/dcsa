@@ -97,21 +97,22 @@ export function SearchDrawer({
       aria-modal="true"
       aria-label="Search Datamex Parañaque"
       onKeyDown={handleDialogKeyDown}
-      className="dcsa-drawer-enter relative z-50 border-b-2 border-brand-maroon bg-surface-white shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
+      className="dcsa-drawer-enter relative z-50 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b-2 border-brand-maroon bg-surface-white font-sans shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
     >
       <div className="mx-auto max-w-[1328px] px-4 py-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
+        <div className="flex items-center justify-between gap-3 border-b border-border-hairline pb-3 transition-colors duration-150 focus-within:border-brand-maroon">
           <div className="flex flex-1 items-center gap-3">
             <Search className="h-5 w-5 shrink-0 text-brand-maroon" aria-hidden="true" />
             <input
               ref={inputRef}
-              type="search"
+              type="text"
+              inputMode="search"
               role="searchbox"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search K–10, Senior High strands (ICT, ABM, HUMSS, GAS, HE), BSIT, or Admissions..."
               aria-label="Search campus pages and programs"
-              className="w-full bg-transparent text-[17px] text-text-primary placeholder:text-text-secondary/75 focus:outline-none"
+              className="w-full bg-transparent py-2 text-[17px] text-text-primary placeholder:text-text-secondary/75 focus:outline-none"
             />
           </div>
           {trimmed && (
@@ -121,7 +122,7 @@ export function SearchDrawer({
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="border border-border-hairline px-3 py-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-secondary hover:border-brand-maroon hover:text-brand-maroon"
+              className="inline-flex min-h-[44px] items-center border border-border-hairline px-3.5 py-2 text-[14px] font-semibold text-text-secondary hover:border-brand-maroon hover:text-brand-maroon active:scale-[0.98]"
             >
               Clear
             </button>
@@ -130,14 +131,14 @@ export function SearchDrawer({
             type="button"
             onClick={() => onClose({ restoreFocus: true })}
             aria-label="Close search"
-            className="flex h-9 w-9 items-center justify-center border border-border-hairline text-text-primary hover:border-brand-maroon hover:text-brand-maroon"
+            className="flex h-11 w-11 shrink-0 items-center justify-center border border-border-hairline text-text-primary hover:border-brand-maroon hover:text-brand-maroon active:scale-[0.98]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="pt-5">
-          <p className="mb-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-secondary">
+          <p data-tabular="" className="mb-3 text-[14px] font-semibold text-text-secondary">
             {trimmed
               ? `Results for "${trimmed}" (${results.length})`
               : "Popular Campus Links"}
@@ -171,7 +172,7 @@ export function SearchDrawer({
                     className="group flex h-full flex-col justify-between border border-border-hairline bg-surface-white p-4 transition-colors duration-150 hover:border-brand-maroon hover:bg-surface-stone"
                   >
                     <div>
-                      <span className="block text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-maroon">
+                      <span className="block text-[13px] font-semibold text-brand-maroon">
                         {item.category}
                       </span>
                       <span className="mt-1 block font-serif text-[19px] font-semibold text-text-primary group-hover:text-brand-maroon">
@@ -181,7 +182,7 @@ export function SearchDrawer({
                         {item.summary}
                       </span>
                     </div>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-maroon">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-maroon">
                       Open <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </Link>

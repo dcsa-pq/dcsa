@@ -12,21 +12,25 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("SiteHeader and SearchDrawer", () => {
-  it("renders centered top-0 DCSA curved shield wordmark spanning both header tiers and 16px desktop nav links", () => {
+  it("renders centered top-0 DCSA curved shield wordmark spanning both header tiers and UChicago header typography", () => {
     const { container } = render(<SiteHeader />);
+    const header = container.querySelector("header");
+    expect(header?.className).toContain("font-header");
     expect(screen.getByAltText(/Datamex College of Saint Adeline/i)).toBeInTheDocument();
     const shield = container.querySelector("[data-header-shield]");
     expect(shield).toBeInTheDocument();
     expect(shield?.className).toContain("lg:top-0");
     expect(shield?.className).toContain("lg:absolute");
-    expect(shield?.className).toContain("xl:w-[356px]");
+    expect(shield?.className).toContain("xl:w-[300px]");
     expect(shield).toHaveTextContent(/DATAMEX COLLEGE OF/i);
     expect(shield).toHaveTextContent(/SAINT ADELINE/i);
     expect(shield?.querySelector("[data-header-wordmark]")).toBeInTheDocument();
 
     const aboutLink = screen.getByRole("link", { name: /^About$/i });
     expect(aboutLink).toHaveAttribute("href", "/about");
-    expect(aboutLink.className).toContain("lg:text-[16px]");
+    expect(aboutLink.className).toContain("dcsa-nav-link");
+    expect(aboutLink.className).toContain("uppercase");
+    expect(aboutLink.className).toContain("tracking-[0.5px]");
     expect(screen.getByRole("link", { name: /^Academics$/i })).toHaveAttribute(
       "aria-current",
       "page"
@@ -48,11 +52,60 @@ describe("SiteHeader and SearchDrawer", () => {
     const enrollBtn = screen.getByRole("link", { name: /^Enroll Now$/i });
     expect(enrollBtn).toHaveAttribute("href", "/admissions");
     expect(enrollBtn.className).toContain("bg-brand-maroon");
+    expect(enrollBtn.className).toContain("text-[13px]");
+    expect(enrollBtn.className).not.toContain("text-[11px]");
+    expect(aboutLink.closest("ul")?.className).toContain("lg:justify-end");
+    expect(enrollBtn.parentElement?.className).toContain("lg:justify-start");
   });
 
-  it("opens SearchDrawer above crest, keeps focus on Clear, traps Tab, and restores focus on Escape", () => {
+  it("stays pinned to the top and scales down the centered shield banner past the scroll threshold", () => {
+    const scrollDescriptor = Object.getOwnPropertyDescriptor(window, "scrollY");
+    let mockScrollY = 0;
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      get: () => mockScrollY,
+    });
+
+    try {
+      const { container } = render(<SiteHeader />);
+      const header = container.querySelector("header");
+      const shield = container.querySelector("[data-header-shield]");
+
+      expect(header).toHaveAttribute("data-scrolled", "false");
+      expect(header?.className).toContain("sticky");
+      expect(header?.className).toContain("top-0");
+      expect(shield?.className).toContain("lg:origin-top");
+      expect(shield?.className).toContain("lg:scale-100");
+
+      mockScrollY = 80;
+      fireEvent.scroll(window);
+      expect(header).toHaveAttribute("data-scrolled", "false");
+
+      mockScrollY = 120;
+      fireEvent.scroll(window);
+      expect(header).toHaveAttribute("data-scrolled", "true");
+      expect(shield?.className).toContain("lg:scale-[0.90]");
+      expect(shield?.className).toContain("xl:scale-[0.86]");
+
+      mockScrollY = 0;
+      fireEvent.scroll(window);
+      expect(header).toHaveAttribute("data-scrolled", "false");
+      expect(shield?.className).toContain("lg:scale-100");
+    } finally {
+      if (scrollDescriptor) {
+        Object.defineProperty(window, "scrollY", scrollDescriptor);
+      }
+    }
+  });
+
+  it("opens SearchDrawer above crest, supports '/' shortcut, keeps focus on Clear, traps Tab, and restores focus on Escape", () => {
     render(<SiteHeader />);
+    fireEvent.keyDown(document, { key: "/" });
+    expect(screen.getByRole("dialog", { name: /Search Datamex Parañaque/i })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+
     const searchBtn = screen.getByRole("button", { name: /Search/i });
+    expect(searchBtn.className).toContain("min-h-[44px]");
     fireEvent.click(searchBtn);
 
     const dialog = screen.getByRole("dialog", { name: /Search Datamex Parañaque/i });
@@ -60,6 +113,7 @@ describe("SiteHeader and SearchDrawer", () => {
     expect(dialog.className).toContain("dcsa-drawer-enter");
 
     const input = screen.getByRole("searchbox");
+    expect(input).toHaveAttribute("type", "text");
     expect(document.activeElement).toBe(input);
 
     fireEvent.change(input, { target: { value: "BSIT" } });
@@ -86,6 +140,7 @@ describe("SiteHeader and SearchDrawer", () => {
   it("opens mobile menu drawer and restores focus to toggle button on Escape", () => {
     render(<SiteHeader />);
     const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
+    expect(toggle.className).toContain("min-h-[44px]");
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(
@@ -130,7 +185,7 @@ describe("SiteFooter", () => {
     );
     expect(screen.queryByText(/\bnull\b/i)).not.toBeInTheDocument();
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
-    expect(screen.getByRole("link", { name: /Staff Admin/i })).toHaveAttribute("href", "/admin");
+    expect(screen.queryByRole("link", { name: /Staff Admin/i })).toBeNull();
   });
 
   it("renders dynamic CMS campus overrides across SiteHeader, SearchDrawer, and SiteFooter", () => {

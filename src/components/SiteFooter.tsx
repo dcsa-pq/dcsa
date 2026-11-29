@@ -53,7 +53,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 <p className="font-serif text-[22px] font-semibold leading-snug text-text-inverse">
                   {campusInfo.name}
                 </p>
-                <p className="text-[13px] uppercase tracking-[0.08em] text-text-inverse-muted">
+                <p data-tabular="" className="text-[14px] font-medium text-text-inverse-muted">
                   {campusInfo.institutionType} • Est. {campusInfo.establishedYear}
                 </p>
               </div>
@@ -64,14 +64,14 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                 <span>{campusInfo.address}</span>
               </p>
-              <p className="flex items-start gap-2">
+              <p data-tabular="" className="flex items-start gap-2">
                 <Clock className="mt-1 h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                 <span>
                   {campusInfo.officeHours.weekdays} • {campusInfo.officeHours.saturday}
                 </span>
               </p>
               {campusInfo.phone && (
-                <p className="flex items-center gap-2">
+                <p data-tabular="" className="flex items-center gap-2">
                   <Phone className="h-4 w-4 shrink-0 text-text-inverse" aria-hidden="true" />
                   <a
                     href={`tel:${campusInfo.phone.replace(/[^+\d]/g, "")}`}
@@ -95,7 +95,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 href={campusInfo.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[14px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="inline-flex min-h-[44px] items-center gap-1.5 border border-white/60 px-3.5 py-2 text-[14px] font-semibold text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal active:scale-[0.98]"
               >
                 Official Facebook
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
                 href={campusInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/40 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal"
+                className="inline-flex min-h-[44px] items-center gap-1.5 border border-white/40 px-3.5 py-2 text-[14px] font-semibold text-text-inverse transition-colors duration-150 hover:bg-surface-white hover:text-surface-charcoal active:scale-[0.98]"
               >
                 Google Maps
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
 
           {/* Academics & Admissions */}
           <div>
-            <h2 className="border-b border-white/20 pb-2 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+            <h2 className="border-b border-white/20 pb-2 font-serif text-[17px] font-semibold text-text-inverse">
               Academics &amp; Admissions
             </h2>
             <ul className="mt-4 space-y-2.5 text-[15px] text-text-inverse-muted">
@@ -148,7 +148,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
 
           {/* Campus & Updates */}
           <div>
-            <h2 className="border-b border-white/20 pb-2 text-[14px] font-semibold uppercase tracking-[0.08em] text-text-inverse">
+            <h2 className="border-b border-white/20 pb-2 font-serif text-[17px] font-semibold text-text-inverse">
               Parañaque Campus
             </h2>
             <ul className="mt-4 space-y-2.5 text-[15px] text-text-inverse-muted">
@@ -185,12 +185,7 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
           <p className="italic">
             &ldquo;{campusInfo.motto}&rdquo; — Serving Parañaque City learners from Kinder through 4-Year BSIT.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/admin" className="text-text-inverse-muted/80 hover:text-text-inverse hover:underline">
-              Staff Admin
-            </Link>
-            <p>© 2026 {campusInfo.name}</p>
-          </div>
+          <p>© 2026 {campusInfo.name}</p>
         </div>
       </div>
     </footer>
