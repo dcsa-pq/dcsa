@@ -40,6 +40,7 @@ export async function uploadMediaAction(
     .from(CAMPUS_MEDIA_BUCKET)
     .upload(validation.safeKey, buffer, {
       contentType: candidate.type,
+      cacheControl: "31536000",
       upsert: true,
     });
 

@@ -36,6 +36,8 @@ export function UniformGuideSection({
           <img
             src={uniformGuide.image}
             alt={uniformGuide.imageAlt}
+            loading="lazy"
+            decoding="async"
             className="mx-auto aspect-square w-full max-w-[520px] object-contain"
           />
         </div>

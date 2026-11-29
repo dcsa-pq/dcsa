@@ -225,6 +225,9 @@ export function SiteHeader({ campusInfo = CAMPUS_INFO, searchData }: SiteHeaderP
               <img
                 src="/images/dcsa-crest.png"
                 alt="Datamex College of Saint Adeline – Parañaque Crest"
+                width={62}
+                height={62}
+                decoding="async"
                 className="h-11 w-11 shrink-0 object-contain lg:h-[48px] lg:w-[48px] xl:h-[62px] xl:w-[62px]"
               />
               <svg

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AdmissionPerksGrid } from "@/components/AdmissionPerksGrid";
 import { HomeScrollOrchestrator } from "@/components/HomeScrollOrchestrator";
+import { HeroVideo } from "@/components/HeroVideo";
 import {
   getAcademicsConfig,
   getAdmissionsConfig,
@@ -41,10 +42,10 @@ export default async function HomePage() {
         className="relative flex min-h-[520px] w-full items-center justify-center overflow-hidden bg-[#131D20] [clip-path:inset(0)] lg:min-h-[660px]"
       >
         <div data-hero-backdrop="" className="pointer-events-none fixed inset-0 z-0">
-          <img
-            src={campusInfo.heroImageUrl}
-            alt={campusInfo.heroImageAlt}
-            className="h-full w-full object-cover object-center"
+          <HeroVideo
+            videoUrl={campusInfo.heroVideoUrl}
+            posterUrl={campusInfo.heroImageUrl}
+            posterAlt={campusInfo.heroImageAlt}
           />
           <div
             aria-hidden="true"
@@ -190,6 +191,8 @@ export default async function HomePage() {
               data-scroll-parallax=""
               src="/images/bsit-lab.jpg"
               alt="BSIT college students collaborating at computer laboratory workstations"
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full scale-105 object-cover will-change-transform"
             />
           </div>
@@ -206,6 +209,8 @@ export default async function HomePage() {
           <img
             src="/images/dcsa-crest-watermark.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="absolute -right-28 top-6 w-[440px] max-w-none opacity-[0.06] sm:-right-20 sm:w-[540px] lg:-right-12 lg:-top-4 lg:w-[640px] xl:right-[-2%] xl:-top-6 xl:w-[680px]"
           />
         </div>
@@ -236,6 +241,8 @@ export default async function HomePage() {
                     <img
                       src={article.image}
                       alt={article.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className={`aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.03] ${
                         article.imageContain ? "object-contain p-1" : "object-cover"
                       }`}
@@ -300,6 +307,10 @@ export default async function HomePage() {
                 <img
                   src="/images/dcsa-crest.png"
                   alt="Official DCSA EST 2010 Heraldic Shield Crest"
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
                   className="h-24 w-24 shrink-0 object-contain"
                 />
                 <div>
@@ -351,6 +362,8 @@ export default async function HomePage() {
                     <img
                       src={frame.image}
                       alt={frame.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>

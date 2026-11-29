@@ -63,3 +63,41 @@ export function validateImageUpload(
 
   return { safeKey: `cms/${timestamp}-${safeSlug}.${ext}` };
 }
+
+export const MAX_VIDEO_UPLOAD_BYTES = 50 * 1024 * 1024;
+
+export const ALLOWED_VIDEO_MIME_TO_EXT: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+};
+
+export function validateVideoUpload(
+  file: UploadFileLike,
+  timestamp = Date.now()
+): { safeKey: string } | { error: string } {
+  const ext = ALLOWED_VIDEO_MIME_TO_EXT[file.type.toLowerCase()];
+  if (!ext) {
+    return { error: "Only MP4 and WebM videos are permitted." };
+  }
+
+  if (!Number.isFinite(file.size) || file.size <= 0) {
+    return { error: "Selected video file is empty." };
+  }
+
+  if (file.size > MAX_VIDEO_UPLOAD_BYTES) {
+    return {
+      error: "Video exceeds the 50 MB upload limit. Compress it first (aim for under 15 MB for fast page loads).",
+    };
+  }
+
+  const baseName = file.name.split(/[\\/]/).pop() ?? "video";
+  const safeSlug =
+    baseName
+      .replace(/\.[^.]+$/, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 64) || "video";
+
+  return { safeKey: `cms/videos/${timestamp}-${safeSlug}.${ext}` };
+}

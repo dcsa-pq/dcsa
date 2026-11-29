@@ -9,6 +9,7 @@ import {
   ImagePickerField,
   INPUT_CLASS,
   StatusBanner,
+  VideoPickerField,
 } from "@/components/admin/AdminFormPrimitives";
 import type { CampusProfilePayload } from "@/lib/cms/schemas";
 
@@ -75,8 +76,15 @@ export function ProfileEditor({ initialData }: { initialData: CampusProfilePaylo
             Keep under 15 words so it fits cleanly beneath the centered hero headline without repeating the campus header or street address.
           </p>
         </FormField>
+        <VideoPickerField
+          label="Hero Background Video"
+          value={data.heroVideoUrl}
+          posterUrl={data.heroImageUrl}
+          onChange={(url) => setData({ ...data, heroVideoUrl: url })}
+        />
         <ImagePickerField
-          label="Hero Banner Photograph"
+          label="Hero Poster Photograph"
+          hint="Shown while the video loads, on reduced-motion devices, and whenever the video is turned off."
           value={data.heroImageUrl}
           onChange={(url) => setData({ ...data, heroImageUrl: url })}
         />

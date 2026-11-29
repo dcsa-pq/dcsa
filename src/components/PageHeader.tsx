@@ -24,6 +24,7 @@ export function PageHeader({ eyebrow, title, description, breadcrumbs }: PageHea
         <img
           src="/images/dcsa-laurel-watermark.png"
           alt=""
+          decoding="async"
           className="absolute -bottom-8 -right-6 w-[180px] max-w-none -rotate-12 opacity-[0.065] sm:-bottom-10 sm:right-2 sm:w-[220px] lg:-bottom-12 lg:right-8 lg:w-[250px]"
         />
       </div>

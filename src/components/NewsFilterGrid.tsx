@@ -60,7 +60,7 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
         </div>
       ) : (
         <div key={selectedCategory} className="dcsa-panel-enter mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {visibleArticles.map((article) => (
+          {visibleArticles.map((article, idx) => (
             <article key={article.slug} className="group flex flex-col bg-brand-blue">
               <Link
                 href={`/news-events/${article.slug}`}
@@ -74,6 +74,8 @@ export function NewsFilterGrid({ articles, categories }: NewsFilterGridProps) {
                   <img
                     src={article.image}
                     alt={article.imageAlt}
+                    loading={idx >= 4 ? "lazy" : undefined}
+                    decoding="async"
                     className={`aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.03] ${
                       article.imageContain ? "object-contain p-1" : "object-cover"
                     }`}

@@ -44,6 +44,9 @@ export default async function AboutPage() {
             <img
               src="/images/dcsa-crest.png"
               alt="Datamex College of Saint Adeline Crest"
+              width={128}
+              height={128}
+              decoding="async"
               className="mx-auto h-32 w-32 object-contain"
             />
             <p className="mt-4 text-[14px] font-semibold uppercase tracking-[0.08em] text-brand-maroon">

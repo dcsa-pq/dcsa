@@ -45,7 +45,7 @@ export default async function CampusLifePage() {
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {facilities.map((facility) => (
+            {facilities.map((facility, idx) => (
               <article
                 key={facility.title}
                 className="flex flex-col border border-border-hairline bg-surface-white"
@@ -54,6 +54,8 @@ export default async function CampusLifePage() {
                   <img
                     src={facility.image}
                     alt={facility.imageAlt}
+                    loading={idx >= 2 ? "lazy" : undefined}
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
@@ -114,6 +116,8 @@ export default async function CampusLifePage() {
                   <img
                     src={item.image}
                     alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[3/4] w-full object-cover"
                   />
                 </div>

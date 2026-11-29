@@ -16,6 +16,7 @@ import {
 import { CAMPUS_INFO, CAMPUS_LEADERSHIP, type CampusLeadership } from "@/data/campus";
 import { CAMPUS_EVENTS } from "@/data/events";
 import { NEWS_ARTICLES } from "@/data/news";
+import { DEFAULT_HERO_VIDEO_URL } from "@/lib/cms/hero-video";
 
 const nonEmptyString = z.string().trim().min(1, "This field is required");
 
@@ -67,6 +68,22 @@ export const mediaPathOrUrlSchema = z
     {
       error: "Image must be a path under /images/ or a valid https:// URL",
     }
+  );
+
+const LOCAL_VIDEO_PATH_REGEX = /^\/videos\/(?!.*\.\.)(?!.*\/\/)[^\s?#]+\.(mp4|webm)$/i;
+
+export { DEFAULT_HERO_VIDEO_URL, DEFAULT_HERO_VIDEO_MOBILE_URL } from "@/lib/cms/hero-video";
+
+/** Empty string disables the hero video and falls back to the hero photograph. */
+export const optionalVideoPathOrUrlSchema = z
+  .string()
+  .trim()
+  .refine(
+    (value) =>
+      value === "" ||
+      LOCAL_VIDEO_PATH_REGEX.test(value) ||
+      z.url({ protocol: /^https$/ }).safeParse(value).success,
+    { error: "Video must be a .mp4/.webm path under /videos/ or a valid https:// URL" }
   );
 
 const nullablePhoneSchema = z
@@ -189,6 +206,7 @@ export const campusProfileSchema = z.object({
   heroSubtitle: nonEmptyString,
   heroImageUrl: mediaPathOrUrlSchema,
   heroImageAlt: nonEmptyString,
+  heroVideoUrl: optionalVideoPathOrUrlSchema.default(DEFAULT_HERO_VIDEO_URL),
 });
 
 export type CampusProfilePayload = z.infer<typeof campusProfileSchema>;
@@ -424,6 +442,7 @@ export function getDefaultCampusProfile(): CampusProfilePayload {
     heroSubtitle: DEFAULT_HERO_SUBTITLE,
     heroImageUrl: DEFAULT_HERO_IMAGE_URL,
     heroImageAlt: DEFAULT_HERO_IMAGE_ALT,
+    heroVideoUrl: DEFAULT_HERO_VIDEO_URL,
   });
 }
 

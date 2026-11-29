@@ -30,6 +30,8 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
         <img
           src="/images/dcsa-crest-watermark.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute -bottom-16 -right-12 w-[320px] max-w-none brightness-0 invert opacity-[0.045] sm:w-[360px] lg:-bottom-20 lg:-right-8 lg:w-[400px]"
         />
       </div>
@@ -41,6 +43,10 @@ export function SiteFooter({ campusInfo = CAMPUS_INFO }: SiteFooterProps = {}) {
               <img
                 src="/images/dcsa-crest.png"
                 alt="Datamex College of Saint Adeline Crest"
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
                 className="h-16 w-16 shrink-0 object-contain"
               />
               <div>
