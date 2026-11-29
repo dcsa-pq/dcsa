@@ -1,18 +1,51 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { loginAction, type LoginActionState } from "@/app/admin/actions/auth";
 import { INPUT_CLASS, StatusBanner } from "@/components/admin/AdminFormPrimitives";
 
-const initialState: LoginActionState = {};
-
 export function LoginForm({ initialError }: { initialError?: string }) {
-  const [state, formAction, isPending] = useActionState(loginAction, initialState);
-  const displayError = state?.error || initialError;
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(initialError);
+  const [isPending, startTransition] = useTransition();
+  const submitLockRef = useRef(false);
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitLockRef.current || isPending) return;
+
+    const formData = new FormData(event.currentTarget);
+    submitLockRef.current = true;
+    setErrorMessage(undefined);
+
+    startTransition(async () => {
+      try {
+        const result: LoginActionState | undefined = await loginAction({}, formData);
+        if (result?.error) {
+          setErrorMessage(result.error);
+        }
+      } catch (err) {
+        if (
+          err instanceof Error &&
+          "digest" in err &&
+          typeof (err as { digest?: unknown }).digest === "string" &&
+          (err as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+        ) {
+          throw err;
+        }
+        setErrorMessage("Sign-in request was interrupted. Please refresh to check your session.");
+      } finally {
+        submitLockRef.current = false;
+      }
+    });
+  };
+
+  const clearError = () => {
+    if (errorMessage) setErrorMessage(undefined);
+  };
 
   return (
-    <form action={formAction} className="space-y-5">
-      {displayError && <StatusBanner kind="error" message={displayError} />}
+    <form onSubmit={handleSubmit} className="space-y-5">
+      {errorMessage && !isPending && <StatusBanner kind="error" message={errorMessage} />}
 
       <div className="space-y-1.5">
         <label
@@ -27,6 +60,8 @@ export function LoginForm({ initialError }: { initialError?: string }) {
           type="email"
           required
           autoComplete="email"
+          defaultValue=""
+          onChange={clearError}
           placeholder="admin@dcsaparanaque.edu.ph"
           className={INPUT_CLASS}
         />
@@ -45,6 +80,8 @@ export function LoginForm({ initialError }: { initialError?: string }) {
           type="password"
           required
           autoComplete="current-password"
+          defaultValue=""
+          onChange={clearError}
           className={INPUT_CLASS}
         />
       </div>

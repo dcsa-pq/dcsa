@@ -33,7 +33,15 @@ export async function loginAction(
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error || !data.user) {
-    return { error: "Invalid email or password." };
+    const isBadCredentials =
+      !error ||
+      /invalid login credentials|invalid_credentials/i.test(error.message) ||
+      error.status === 400;
+    return {
+      error: isBadCredentials
+        ? "Invalid email or password."
+        : error.message || "Unable to sign in right now. Please try again.",
+    };
   }
 
   const { data: adminRow, error: allowlistError } = await supabase

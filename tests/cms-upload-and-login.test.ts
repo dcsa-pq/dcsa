@@ -82,6 +82,8 @@ import AdminAccountsPage from "@/app/admin/(dashboard)/accounts/page";
 import AdminDashboardLoading from "@/app/admin/(dashboard)/loading";
 import { ImagePickerField, SaveSectionFooter, StatusBanner } from "@/components/admin/AdminFormPrimitives";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { LoginForm } from "@/components/admin/LoginForm";
+import { loginAction } from "@/app/admin/actions/auth";
 
 describe("validateImageUpload", () => {
   it("rejects non-image, svg, oversized, and empty files", () => {
@@ -334,5 +336,29 @@ describe("AdminLoginPage & AdminDashboardLayout access control", () => {
     const dismissBtn = screen.getByRole("button", { name: /Dismiss save notice/i });
     fireEvent.click(dismissBtn);
     expect(screen.queryByText("Changes Saved")).not.toBeInTheDocument();
+  });
+
+  it("clears displayed login error when editing inputs and preserves non-credential Supabase error messages", async () => {
+    render(createElement(LoginForm, { initialError: "Invalid email or password." }));
+    expect(screen.getByText("Invalid email or password.")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Password/i), {
+      target: { value: "UpdatedPass123!" },
+    });
+    expect(screen.queryByText("Invalid email or password.")).not.toBeInTheDocument();
+
+    createSupabaseServerClientMock.mockResolvedValueOnce({
+      auth: {
+        signInWithPassword: vi.fn().mockResolvedValue({
+          data: { user: null },
+          error: { message: "Too many requests", status: 429 },
+        }),
+      },
+    });
+    const fd = new FormData();
+    fd.set("email", "admin@dcsa.edu.ph");
+    fd.set("password", "CorrectPass123!");
+    const res = await loginAction({}, fd);
+    expect(res.error).toBe("Too many requests");
   });
 });
