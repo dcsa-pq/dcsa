@@ -32,6 +32,23 @@ export const NEWS_CATEGORIES: Array<"All" | NewsCategory> = [
  */
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: "fourth-year-bsit-ojt-assessment-moa-orientation",
+    title: "4th-Year BSIT Students Attend OJT Assessment & MOA Orientation",
+    category: "BSIT",
+    publishedLabel: "November 29, 2026",
+    summary:
+      "Fourth-year BSIT students completed their On-the-Job Training assessment orientation and Memorandum of Agreement briefing at the DCSA Parañaque library.",
+    image: "/images/news-ojt-orientation.jpg",
+    imageAlt:
+      "4th-Year BSIT students gathered in the DCSA Parañaque campus library for their OJT assessment and Memorandum of Agreement orientation",
+    isSample: false,
+    paragraphs: [
+      "Fourth-year Bachelor of Science in Information Technology (BSIT) students at Datamex College of Saint Adeline – Parañaque gathered at the campus library for an On-the-Job Training (OJT) Assessment Orientation and Memorandum of Agreement (MOA) discussion.",
+      "The session walked graduating practicum candidates through assessment criteria, internship documentation standards, and the MOA requirements that formalize student placements with partner host organizations.",
+      "Faculty coordinators also addressed student questions on deployment timelines, workplace expectations, and required clearances ahead of their upcoming industry immersion.",
+    ],
+  },
+  {
     slug: "bonifacio-day-advisory-november-30-2026",
     title: "No Classes and Office Work on November 30, 2026 (Bonifacio Day)",
     category: "Campus Notices",
